@@ -1,16 +1,18 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-th="washi" data-jf="sans">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#e0457b">
+<meta name="theme-color" content="#f5f1e8">
 <meta name="referrer" content="no-referrer">
 <title>ヴィンセントの日本語(にほんご)</title>
-<meta name="claude:search" content="Application d'entraînement au japonais pour francophones débutants, de niveau JLPT N5 à N3. Séries d'exercices (grammaire, vocabulaire, kanji, écoute), discussions guidées, tableau des kana et examen blanc, avec furigana, audio et suivi du temps de travail. Fonctionne sur téléphone ; aussi appelée appli de révision du JLPT.">
+<meta name="claude:search" content="Application d'entraînement au japonais pour francophones débutants, de niveau JLPT N5 à N3. Séries d'exercices (grammaire, vocabulaire, kanji, écoute), discussions guidées, tableau des kana, examen blanc, statistiques et calendrier de régularité. Thèmes clairs et sombres au choix, furigana, audio, synchronisation entre appareils. Fonctionne sur téléphone ; aussi appelée appli de révision du JLPT.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>(function(){try{var d=document.documentElement,s=JSON.parse(localStorage.getItem('jp-ent')||'{}'),a=s.ap||{},t=a.th||'washi',DK={"washi": 0, "ai": 0, "matcha": 0, "sakura": 0, "yoru": 1, "sumi": 1},BG={"washi": "#f5f1e8", "ai": "#eef2f8", "matcha": "#eef3e9", "sakura": "#f9eff1", "yoru": "#15181e", "sumi": "#0b0c0f"};if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'yoru':'washi';else if(t==='jn'){var h=new Date().getHours();t=(h>=7&&h<19)?'washi':'yoru'}if(!(t in DK))t='washi';d.setAttribute('data-th',t);if(a.ac)d.setAttribute('data-ac',a.ac);if(DK[t])d.classList.add('dk');d.setAttribute('data-jf',a.jf||'sans');if(a.fs)d.style.setProperty('--fs',a.fs);if(a.zen)d.classList.add('zen');if(a.mo===0)d.classList.add('nomo');var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',BG[t])}catch(e){}})();</script>
 <style>
-:root{color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff;--s2:#f4f4f1;--bd:#d9d8d2;--bd2:#a8a79f;--t1:#1b1b1a;--t2:#5f5e5a;--okb:#e3f1e0;--okt:#1f5a1b;--kob:#f8e0dc;--kot:#8a2a1f;--inb:#dce8f8;--int:#1d4a86}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1c1b;--s2:#272726;--bd:#3d3d3b;--bd2:#6b6a66;--t1:#ececea;--t2:#a9a8a3;--okb:#1f3a1d;--okt:#a8dba3;--kob:#442220;--kot:#f2b3ab;--inb:#1f3556;--int:#aecbf2}}
-:root[data-theme="dark"]{--bg:#1c1c1b;--s2:#272726;--bd:#3d3d3b;--bd2:#6b6a66;--t1:#ececea;--t2:#a9a8a3;--okb:#1f3a1d;--okt:#a8dba3;--kob:#442220;--kot:#f2b3ab;--inb:#1f3556;--int:#aecbf2}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff;--s2:#f4f4f1;--bd:#d9d8d2;--bd2:#a8a79f;--t1:#1b1b1a;--t2:#5f5e5a;--okb:#e3f1e0;--okt:#1f5a1b;--kob:#f8e0dc;--kot:#8a2a1f;--inb:#dce8f8;--int:#1d4a86}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--t1);font:16px/1.7 system-ui,-apple-system,"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif}
 main{max-width:720px;margin:0 auto;padding:16px}
@@ -123,23 +125,193 @@ html,body{max-width:100%;overflow-x:hidden}main,#card,.sec,.pb,.xp,.row,.ctl,.in
 
 .fh .fu{display:none}.fh .sh .fu{display:inline}.fw,.u,.tap{cursor:pointer}
 .ctl button.rb{padding:4px 8px}.ctl button.ps{background:var(--inb);color:var(--int)}
-</style>
+
+/* ===================== Design v2 : clair, sobre, thèmes, accents ===================== */
+:root{--r:18px;--ff:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--jf:var(--ff);--sh2:0 2px 4px rgba(0,0,0,.12),0 12px 32px rgba(0,0,0,.16)}
+[data-jf="mincho"]{--jf:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif CJK JP",serif}
+[data-jf="kyokasho"]{--jf:"UD Digi Kyokasho N-R","UD デジタル 教科書体 N-R","Kyokasho ICA","Klee One","Hiragino Mincho ProN","Yu Mincho",serif}
+[data-jf="maru"]{--jf:"Zen Maru Gothic","Hiragino Maru Gothic ProN","M PLUS Rounded 1c","Yu Gothic UI",sans-serif}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--ff);-webkit-font-smoothing:antialiased;transition:background-color .3s,color .3s}
+body::selection,*::selection{background:var(--acs);color:var(--t1)}
+*{scrollbar-width:thin;scrollbar-color:var(--bd2) transparent}
+main{max-width:760px;padding:18px 16px 56px;position:relative;z-index:1;zoom:var(--fs,1)}
+.jp,.jpx,.u,.fw,.tap,.exp,.kc,.fpv,.chip,.inp input,#ti,.exbox,.bub .jp,.ecb button{font-family:var(--jf),var(--ff)}
+
+/* --- en-tête --- */
+#hd{margin:0 0 8px}
+.hdr{flex-wrap:nowrap;gap:12px}
+.tt{min-width:0;flex:1}
+.ttl{display:flex;align-items:center;gap:11px;font-size:19px;line-height:1.25;font-weight:700;letter-spacing:.01em;background:none;color:var(--t1);-webkit-text-fill-color:currentColor;font-family:var(--jf),var(--ff)}
+.ttl::before{content:"日";display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:11px;background:var(--seal);color:#fff;font:700 21px/1 var(--jf);transform:rotate(-5deg);box-shadow:0 3px 8px rgba(194,59,43,.32)}
+.ttl ruby{ruby-position:over}.ttl rt{font-size:9px;font-weight:500;color:var(--t2);letter-spacing:.04em}
+.hb{flex:none;flex-wrap:nowrap}
+button.ib{width:42px;height:42px;padding:0;display:grid;place-items:center;font-size:19px;line-height:1;border-radius:13px}
+.st{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.sc{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;line-height:1;color:var(--t2);background:var(--s2);border:1px solid var(--bd);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.sc i{font-style:normal;font-weight:700;color:var(--ac2);letter-spacing:.02em}
+.xp{height:5px;background:var(--bd);border-radius:3px;margin:10px 0 12px}
+.xp i{height:5px;background:linear-gradient(90deg,var(--ac),var(--gold));border-radius:3px}
+
+/* --- barre d'outils --- */
+.tb{flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tb .sm{margin-right:2px}
+.tb button{padding:4px 12px;min-height:32px;font-size:13px;border-radius:999px}
+#fub{margin-left:0}
+#bar{margin:0 0 6px!important;font-size:12.5px!important;letter-spacing:.02em}
+#bar+div{height:4px!important;background:var(--bd)!important;border-radius:2px!important;margin:0 0 14px!important}
+#pg{height:4px!important;background:linear-gradient(90deg,var(--ac),var(--gold))!important;border-radius:2px!important}
+
+/* --- cartes --- */
+#card{background:var(--s2);border:1px solid var(--bd);border-radius:var(--r);padding:22px;box-shadow:var(--sh);position:relative}
+.h1{font-size:21px;font-weight:700;margin:0 0 14px;letter-spacing:.005em}
+.sec{margin:0 0 30px}
+.sec h3{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--t2);margin:0 0 12px}
+.sec h3::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--ac);flex:none}
+.sm{color:var(--t2)}
+a{color:var(--ac2)}
+.ver{border-radius:14px;padding:14px 16px}
+.meta span{background:var(--bg)}
+
+/* --- boutons --- */
+button{background:var(--s2);border:1px solid var(--bd2);border-radius:12px;padding:9px 16px;min-height:40px;transition:transform .12s,box-shadow .18s,background-color .18s,border-color .18s,color .18s}
+button:hover{border-color:var(--ac)}
+button:active{transform:scale(.97);background:var(--acs)}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button:disabled{opacity:.45}button:disabled:hover{border-color:var(--bd2)}
+.on{background:var(--acs);border-color:var(--ac);color:var(--ac2);font-weight:600}
+.act button.on,.ecb button.on{background:var(--ac);border-color:var(--ac);color:var(--onac);box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.act button.on:hover{filter:brightness(1.06)}
+.act{gap:10px}
+.opt{background:var(--s2);border:1.5px solid var(--bd);border-radius:14px;padding:13px 16px;min-height:50px}
+.opt:hover{border-color:var(--ac);background:var(--acs)}
+.opt.sel{background:var(--acs);border-color:var(--ac);color:var(--ac2)}
+.opt.right{background:var(--okb);color:var(--okt);border-color:var(--okt)}.opt.wrong{background:var(--kob);color:var(--kot);border-color:var(--kot)}
+.lvb{border:1.5px solid var(--bd);border-radius:16px;padding:14px 16px;margin:0 0 10px}
+.lvb.on{background:var(--acs);border-color:var(--ac);color:var(--t1)}
+.lvb .sm{margin-top:2px}
+.chip{background:var(--s2);border-radius:12px;box-shadow:0 1px 0 rgba(0,0,0,.03)}.chip.sel{background:var(--acs);border-color:var(--ac);color:var(--ac2)}
+.chipbar{border-radius:14px;background:var(--bg)}
+.kc{border-radius:12px}.kc.on{background:var(--acs);color:var(--ac2)}
+.ctl button.ps{background:var(--acs);color:var(--ac2)}
+.mn{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px;margin:12px 0 4px}
+.mn button{text-align:left;padding:10px 14px}
+
+/* --- saisie --- */
+.inp input,#ti,textarea{background:var(--bg);border:1.5px solid var(--bd2);border-radius:12px;color:var(--t1)}
+.inp input:focus,#ti:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 4px var(--acs);outline:none}
+.ctl input[type=range]{accent-color:var(--ac)}
+input[type=checkbox],input[type=radio]{accent-color:var(--ac)}
+
+/* --- barres --- */
+.pb{height:8px;background:var(--bd);border-radius:4px}.pb i{height:8px;background:linear-gradient(90deg,var(--ac),var(--gold));border-radius:4px}
+.jb{margin:0 0 4px}.jh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+details{border-radius:14px;background:var(--s2);border-color:var(--bd)}
+.bub{border-radius:16px}.bub.u{background:var(--inb)}.bub.p{background:var(--bg)}
+.toast{border-radius:999px;box-shadow:var(--sh2);font-size:14px;max-width:min(92vw,520px);text-align:center}
+.exbox{border-radius:14px}
+mark.bad,mark.ok2{border-radius:5px;padding:0 3px}
+#card.glow{box-shadow:var(--sh),0 0 0 3px var(--okt)}#card.shake{box-shadow:var(--sh),0 0 0 3px var(--kot)}
+
+/* --- calendrier de régularité et statistiques --- */
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,13px);grid-auto-columns:13px;gap:4px;overflow-x:auto;padding:4px 2px 8px}
+.hc{border-radius:4px;background:var(--bd)}
+.hc.l1,.hc.l2,.hc.l3,.hc.l4{background:var(--ac)}.hc.l1{opacity:.3}.hc.l2{opacity:.55}.hc.l3{opacity:.78}.hc.l4{opacity:1}
+.hc.today{box-shadow:0 0 0 2px var(--t1)}
+.hleg{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--t2);margin:2px 0 0}.hleg .hc{width:13px;height:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 22px}
+.kpi{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:24px;line-height:1.2;font-weight:700;color:var(--t1)}.kpi span{font-size:12.5px;color:var(--t2)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:120px;margin:6px 0 2px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:10.5px;color:var(--t2);gap:3px}
+.bars i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--ac);min-height:3px}
+.hbar{display:grid;grid-template-columns:minmax(80px,32%) 1fr 44px;gap:10px;align-items:center;margin:0 0 8px;font-size:14px}
+.hbar .pb{margin:0}.hbar span:last-child{text-align:right;color:var(--t2);font-size:13px}
+
+/* --- Apparence --- */
+.thg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.thc{padding:0;text-align:left;border-radius:16px;overflow:hidden;border:2px solid var(--bd);min-height:0}
+.thc[aria-pressed="true"]{border-color:var(--ac);box-shadow:0 0 0 3px var(--acs)}
+.thp{height:64px;padding:10px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.thp i{display:block;height:9px;border-radius:5px}.thp i:first-child{width:62%}.thp i:last-child{width:38%}
+.thn{padding:8px 12px 10px;background:var(--s2)}.thn b{display:block;font-size:16px;font-weight:700;font-family:var(--jf),var(--ff)}.thn span{font-size:12.5px;color:var(--t2);line-height:1.4;display:block}
+.swr{display:flex;flex-wrap:wrap;gap:10px}
+.sw{width:46px;height:46px;border-radius:50%;padding:0;min-height:0;display:grid;place-items:center;font-size:17px;font-weight:700;border:3px solid var(--s2);box-shadow:0 0 0 2px var(--bd2)}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--t1)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border-radius:12px}
+.tgl{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;border-radius:14px;margin:0 0 8px;padding:12px 14px}
+.tgl small{display:block;color:var(--t2);font-size:12.5px;font-weight:400;line-height:1.45}
+.tgl .knob{flex:none;width:44px;height:26px;border-radius:13px;background:var(--bd2);position:relative;transition:background-color .2s}
+.tgl .knob::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.tgl[aria-pressed="true"] .knob{background:var(--ac)}.tgl[aria-pressed="true"] .knob::after{transform:translateX(18px)}
+.fpv{font-size:22px;line-height:1.9;padding:10px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--bd)}
+
+/* --- tampon, fête, pétales --- */
+.hanko{position:absolute;top:12px;right:14px;width:62px;height:62px;display:grid;place-items:center;border:3px solid var(--seal);border-radius:13px;color:var(--seal);font:800 34px/1 var(--jf);transform:rotate(-9deg);opacity:0;pointer-events:none;mix-blend-mode:multiply;animation:stamp 1.7s ease-out forwards;z-index:3;background:rgba(194,59,43,.05)}
+.dk .hanko{mix-blend-mode:normal;color:#ff9b8a;border-color:#ff9b8a;background:rgba(255,155,138,.08)}
+@keyframes stamp{0%{opacity:0;transform:scale(2.3) rotate(-20deg)}13%{opacity:.95;transform:scale(1) rotate(-9deg)}68%{opacity:.85}100%{opacity:0;transform:scale(1) rotate(-9deg)}}
+#fx,#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#fx{z-index:40}#petals{z-index:0}
+
+/* --- mode concentration : on cache le superflu pendant les exercices --- */
+.zen[data-m="front"] .tb,.zen[data-m="back"] .tb,.zen[data-m="shadow"] .tb,.zen[data-m="talk"] .tb,.zen[data-m="exq"] .tb,
+.zen[data-m="front"] .st,.zen[data-m="back"] .st,.zen[data-m="shadow"] .st,.zen[data-m="talk"] .st,.zen[data-m="exq"] .st,
+.zen[data-m="front"] .xp,.zen[data-m="back"] .xp,.zen[data-m="shadow"] .xp,.zen[data-m="talk"] .xp,.zen[data-m="exq"] .xp,
+.zen[data-m="front"] main>p.sm,.zen[data-m="back"] main>p.sm{display:none}
+
+/* --- mouvement réduit --- */
+.nomo *,.nomo *::before,.nomo *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* --- petits écrans --- */
+@media(max-width:480px){main{padding:14px 12px 48px}#card{padding:18px 15px;border-radius:16px}.ttl{font-size:17px;gap:9px}.ttl::before{width:34px;height:34px;font-size:19px}.h1{font-size:19px}.sc{font-size:12px;padding:5px 9px}}
+@media print{.tb,.hb,#petals,#fx,.hanko{display:none!important}body{background:#fff}#card{box-shadow:none}}
+
+.ctl button{min-height:36px;padding:5px 14px;border-radius:999px}.ctl button.rb{padding:5px 10px;font-size:13px}
+details.hlp{border:0;border-radius:12px;background:var(--bg);padding:2px 12px;margin:6px 0 12px}details.hlp summary{font-size:13px;font-weight:600;color:var(--t2);padding:8px 0}details.hlp[open]{padding-bottom:6px}
+
+/* thèmes (générés par themes.py) */
+:root{--bg:#f5f1e8;--s2:#fffdf9;--bd:#e8e0cf;--bd2:#c9bda4;--t1:#2a2622;--t2:#645c50;--okb:#e4efdf;--okt:#2a5925;--kob:#f8e3de;--kot:#8a2a1e;--inb:#e8edf5;--int:#264a7c;--ac:#b3382a;--ac2:#9a2f23;--acs:#f7e4e0;--onac:#ffffff;--gold:#b8860b;--sh:0 1px 2px rgba(50,35,10,.06),0 8px 24px rgba(50,35,10,.07);--seal:#c23b2b}
+:root[data-th="washi"]{color-scheme:light;--bg:#f5f1e8;--s2:#fffdf9;--bd:#e8e0cf;--bd2:#c9bda4;--t1:#2a2622;--t2:#645c50;--okb:#e4efdf;--okt:#2a5925;--kob:#f8e3de;--kot:#8a2a1e;--inb:#e8edf5;--int:#264a7c;--ac:#b3382a;--ac2:#9a2f23;--acs:#f7e4e0;--onac:#ffffff;--gold:#b8860b;--sh:0 1px 2px rgba(50,35,10,.06),0 8px 24px rgba(50,35,10,.07)}
+:root[data-th="ai"]{color-scheme:light;--bg:#eef2f8;--s2:#ffffff;--bd:#dde4ef;--bd2:#b7c3d6;--t1:#172033;--t2:#505d75;--okb:#e2f0e6;--okt:#245a33;--kob:#f9e4e2;--kot:#8a2a24;--inb:#e4ebf8;--int:#233e78;--ac:#2b4a8c;--ac2:#233e78;--acs:#e4ebf8;--onac:#ffffff;--gold:#a87c10;--sh:0 1px 2px rgba(50,35,10,.06),0 8px 24px rgba(50,35,10,.07)}
+:root[data-th="matcha"]{color-scheme:light;--bg:#eef3e9;--s2:#fbfdf8;--bd:#dce4d1;--bd2:#b3c1a3;--t1:#1f261b;--t2:#505c4a;--okb:#e1efd9;--okt:#265520;--kob:#f8e3de;--kot:#8a2a1e;--inb:#e4ecf6;--int:#264a7c;--ac:#466a2b;--ac2:#3a5a23;--acs:#e5efdc;--onac:#ffffff;--gold:#a07c12;--sh:0 1px 2px rgba(50,35,10,.06),0 8px 24px rgba(50,35,10,.07)}
+:root[data-th="sakura"]{color-scheme:light;--bg:#f9eff1;--s2:#fffafb;--bd:#f0dee2;--bd2:#d8bcc3;--t1:#2b2124;--t2:#68555b;--okb:#e5f1e0;--okt:#2a5925;--kob:#f8e0e0;--kot:#8a2a30;--inb:#e8ebf5;--int:#2c4a82;--ac:#a93f67;--ac2:#8f3556;--acs:#f8e3ea;--onac:#ffffff;--gold:#b07a14;--sh:0 1px 2px rgba(50,35,10,.06),0 8px 24px rgba(50,35,10,.07)}
+:root[data-th="yoru"]{color-scheme:dark;--bg:#15181e;--s2:#1e222a;--bd:#2e343f;--bd2:#4a5262;--t1:#e9e7e2;--t2:#a6abb6;--okb:#1d3526;--okt:#a9dcb4;--kob:#43242a;--kot:#f3b7bd;--inb:#1f3252;--int:#b5cdf6;--ac:#ee9a85;--ac2:#f4b4a3;--acs:#413639;--onac:#231512;--gold:#e0b04a;--sh:0 1px 2px rgba(0,0,0,.45),0 10px 28px rgba(0,0,0,.35)}
+:root[data-th="sumi"]{color-scheme:dark;--bg:#0b0c0f;--s2:#14161a;--bd:#24272e;--bd2:#3f4450;--t1:#ecebe7;--t2:#a0a5b0;--okb:#16301f;--okt:#a9dcb4;--kob:#3c2025;--kot:#f3b7bd;--inb:#1a2c4a;--int:#b5cdf6;--ac:#e6c27a;--ac2:#efd49b;--acs:#38332a;--onac:#1c1608;--gold:#e6c27a;--sh:0 1px 2px rgba(0,0,0,.45),0 10px 28px rgba(0,0,0,.35)}
+:root[data-ac="shu"]{--ac:#b3382a;--ac2:#9a2f23;--acs:#f7e4e0;--onac:#ffffff}
+:root[data-ac="ai"]{--ac:#2b4a8c;--ac2:#233e78;--acs:#e4ebf8;--onac:#ffffff}
+:root[data-ac="matcha"]{--ac:#466a2b;--ac2:#3a5a23;--acs:#e5efdc;--onac:#ffffff}
+:root[data-ac="sakura"]{--ac:#a93f67;--ac2:#8f3556;--acs:#f8e3ea;--onac:#ffffff}
+:root[data-ac="kin"]{--ac:#85600f;--ac2:#6b4d0c;--acs:#f7edd2;--onac:#ffffff}
+:root[data-ac="murasaki"]{--ac:#6a4a96;--ac2:#583c80;--acs:#ece4f6;--onac:#ffffff}
+:root[data-th="yoru"][data-ac="shu"]{--ac:#ee9a85;--ac2:#f4b4a3;--acs:#413639;--onac:#231512}
+:root[data-th="sumi"][data-ac="shu"]{--ac:#ee9a85;--ac2:#f4b4a3;--acs:#392c2c;--onac:#231512}
+:root[data-th="yoru"][data-ac="ai"]{--ac:#8fb0ee;--ac2:#b0c9f3;--acs:#313a4b;--onac:#0f1a2e}
+:root[data-th="sumi"][data-ac="ai"]{--ac:#8fb0ee;--ac2:#b0c9f3;--acs:#29303e;--onac:#0f1a2e}
+:root[data-th="yoru"][data-ac="matcha"]{--ac:#a4cf83;--ac2:#bfdda6;--acs:#353f39;--onac:#122008}
+:root[data-th="sumi"][data-ac="matcha"]{--ac:#a4cf83;--ac2:#bfdda6;--acs:#2c352c;--onac:#122008}
+:root[data-th="yoru"][data-ac="sakura"]{--ac:#f0a1bd;--ac2:#f5bdd1;--acs:#423843;--onac:#2a0f19}
+:root[data-th="sumi"][data-ac="sakura"]{--ac:#f0a1bd;--ac2:#f5bdd1;--acs:#392e36;--onac:#2a0f19}
+:root[data-th="yoru"][data-ac="kin"]{--ac:#e6c27a;--ac2:#efd49b;--acs:#403d38;--onac:#1c1608}
+:root[data-th="sumi"][data-ac="kin"]{--ac:#e6c27a;--ac2:#efd49b;--acs:#38332a;--onac:#1c1608}
+:root[data-th="yoru"][data-ac="murasaki"]{--ac:#bfa3ea;--ac2:#d3bff2;--acs:#39384b;--onac:#1c1230}
+:root[data-th="sumi"][data-ac="murasaki"]{--ac:#bfa3ea;--ac2:#d3bff2;--acs:#312e3d;--onac:#1c1230}</style>
 </head>
 <body>
 <main>
 <div id="hd"></div>
-<div class="tb"><span class="sm">Voix</span><button data-r="0.7">Lente</button><button data-r="0.9" class="on">Douce</button><button data-r="1">Normale</button><button id="fub" onclick="togFu()" style="margin-left:auto">Furigana : visibles</button></div>
+<div class="tb"><span class="sm">Voix</span><button data-r="0.7">Lente</button><button data-r="0.9" class="on">Douce</button><button data-r="1">Normale</button><button id="fub" onclick="togFu()">Furigana : visibles</button><button id="thb" onclick="thQuick()" aria-label="Passer en mode sombre" title="Clair / sombre">☾</button></div>
 <div id="bar" style="display:flex;justify-content:space-between;font-size:13px;color:var(--t2);margin-bottom:6px"></div>
 <div style="height:3px;background:var(--bd);border-radius:2px;margin:0 0 12px;overflow:hidden"><div id="pg" style="height:3px;background:var(--t2);border-radius:2px;width:0;max-width:100%;transition:width .3s"></div></div>
 <div id="card"></div>
 <p id="msg" class="sm"></p>
-<p class="sm">Sous chaque phrase japonaise : ▶ pour écouter, ↗ pour Google Traduction, la glissière pour choisir où commencer.</p>
+<p class="sm">Sous chaque phrase japonaise : ▶ pour écouter, ⏮ pour revenir au début, ↗ pour Google Traduction, la glissière pour choisir où commencer.</p>
 </main>
 <script>
 /* ===== Installation sur l'écran d'accueil : fichier unique, manifeste créé à l'ouverture ===== */
 const CAN=(()=>{try{return /^https?:/.test(location.protocol)&&window.top===window&&!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)}catch(e){return false}})();
 let DIP=null;
-(function(){try{if(!CAN)return;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e});
+(function(){try{if(!CAN)return;if(document.querySelector('link[rel="manifest"]')){window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e});return}window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e});
 const mkI=n=>{const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,n,n);g.addColorStop(0,'#e0457b');g.addColorStop(1,'#f08a24');x.fillStyle=g;x.fillRect(0,0,n,n);x.fillStyle='#fff';x.font='bold '+Math.round(n*.6)+'px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('日',n/2,n/2+n*.04);return c.toDataURL('image/png')};
 const i1=mkI(192),i2=mkI(512),base=location.href.split('#')[0].split('?')[0],
 m={name:'ヴィンセントの日本語',short_name:'ヴィンセント',start_url:base,scope:base.replace(/[^/]*$/,''),display:'standalone',background_color:'#ffffff',theme_color:'#e0457b',icons:[{src:i1,sizes:'192x192',type:'image/png',purpose:'any'},{src:i2,sizes:'512x512',type:'image/png',purpose:'any'}]};
@@ -1257,7 +1429,7 @@ card.innerHTML=H(q,'')+`<div class="ver ${ok?'ok':'ko'}">${ok?(R.self?'✓ Valid
 ${ex.length?`<div class="sec"><h3>Explication</h3>${ex.map(e=>`<p>${e}</p>`).join('')}</div>`:''}
 ${q.type==='choice'&&q.fmt==='ct'?`<div class="sec"><h3>Les deux expressions</h3>${q.opts.map(o=>`<p class="jp" style="margin:0 0 4px">${o.t}</p>`).join('')}</div>`:''}
 <div class="act">${!ok&&R.typed&&!R.gaveUp?`<button onclick="reportAns(this)">Signaler : ma réponse devrait être acceptée (sans point)</button>`:''}<button class="on" onclick="${r?'flip(recap)':'nxt()'}">${r?'Retour au récapitulatif':(last?'Voir le récapitulatif':'Question suivante')} →</button></div>`;enhance()}
-function recap(){mode='recap';head('Récapitulatif');pg.style.width='100%';const an=res.filter(Boolean);
+function recap(){mode='recap';setTimeout(()=>{try{lkWin()}catch(e){}},350);head('Récapitulatif');pg.style.width='100%';const an=res.filter(Boolean);
 if(!done){done=true;S.h.unshift({d:Date.now(),n:an.length,ok:sc()});S.h=S.h.slice(0,30);sv()}
 const st=seriesStats(Q.map(q=>({f:q.fmt}))),bad=an.some(r=>!r.ok);
 card.innerHTML=`<p style="font-size:18px;font-weight:600;margin:0 0 6px">${sc()} bonne${sc()>1?'s':''} réponse${sc()>1?'s':''} sur ${an.length}</p><p class="sm" style="margin:0 0 6px">Formats de cette série : ${Object.entries(st).map(([f,n])=>`${FMT[f]} (${n})`).join(', ')}.</p>${S.lastBuild&&S.lastBuild.got<S.lastBuild.asked?`<p class="sm">Tu avais demandé ${S.lastBuild.asked} questions : cette sélection n’en contient que ${S.lastBuild.got} de qualité. Ajoute des thèmes ou change de niveau pour en avoir plus.</p>`:''}${S.lastBuild&&S.lastBuild.dom?`<p class="sm">Cette sélection propose surtout des exercices « ${FMT[S.lastBuild.dom]} » : ajoute des thèmes ou des formats pour plus de variété.</p>`:''}<p class="sm" style="margin:0 0 22px">Touche une question pour revoir sa correction.</p>`+Q.map((q,i)=>{const r=res[i];if(!r)return '';return `<button class="opt" onclick="flip(()=>back(${i},true))"><span style="color:var(--${r.ok?'okt':'kot'})">${r.ok?'✓':'✗'}</span> ${i+1}. ${TN[q.th]} · ${FMT[q.fmt]}</button>`}).join('')+`<div class="act"><button class="on" onclick="launch()">Nouvelle série</button>${bad?`<button onclick="redo()">Refaire les ratées</button>`:''}<button onclick="flip(home)">Accueil</button></div>`}
@@ -2978,7 +3150,7 @@ function snU(p){const su=S.seenU||{};if(p.k==='t'){const x=T.find(z=>z[0]===p.id
 Object.keys(TN).forEach(t=>{if(!U[t])U[t]=[]});
 const fpc=v=>v.toFixed(1).replace('.',',');
 function hdr(){const g=S.g,p=jlpt(),w=Math.max(0,Math.min(100,p[5][0]));
-$('hd').innerHTML=`<div class="hdr"><div class="tt"><div class="ttl">ヴィンセントの日本語(にほんご)</div><div class="sm">Couverture N5 ${fpc(p[5][0])} % · N4 ${fpc(p[4][0])} % · N3 ${fpc(p[3][0])} % · ${g.streak||0} jour${g.streak>1?'s':''} d’affilée · aujourd’hui ${Math.min(g.dq,g.goal)}/${g.goal} · <span id="tgl">${tmLine()}</span></div></div><div class="hb"><button onclick="flip(home)">Accueil</button><button onclick="menu()">Menu</button></div></div><div class="xp"><i style="width:${w}%"></i></div>${S.menu?`<div class="mn"><button onclick="S.menu=0;hdr();flip(shadow)">Écoute-répète</button><button onclick="S.menu=0;hdr();flip(exHome)">試験 · Examen blanc</button><button onclick="S.menu=0;hdr();flip(talkHome)">Discussion</button><button onclick="S.menu=0;hdr();flip(kanjiList)">Kanji (N5)</button><button onclick="S.menu=0;hdr();flip(rulesIndex)">Règles de grammaire</button><button onclick="S.menu=0;hdr();flip(kanaTable)">Révision : kana</button><button onclick="S.menu=0;hdr();flip(methods)">Méthodes (sources)</button><button onclick="S.menu=0;hdr();flip(syncScreen)">Synchronisation (téléphone / ordi)</button><button onclick="S.menu=0;hdr();flip(reportsScreen)">Mes signalements${(S.rep||[]).length?' ('+(S.rep||[]).length+')':''}</button><button onclick="S.menu=0;hdr();flip(atelier)">Atelier et voix</button><button onclick="mute()">Son du jeu : ${S.mute?'non':'oui'}</button>${CAN?`<button onclick="inst()">Installer l’appli</button><button onclick="share()">Partager l’appli</button>`:''}</div>`:''}`}
+$('hd').innerHTML=`<div class="hdr"><div class="tt"><div class="ttl">ヴィンセントの<ruby>日本語<rt>にほんご</rt></ruby></div></div><div class="hb"><button class="ib" aria-label="Accueil" title="Accueil" onclick="flip(home)">⌂</button><button class="ib" aria-label="Menu" aria-expanded="${S.menu?'true':'false'}" title="Menu" onclick="menu()">${S.menu?'✕':'☰'}</button></div></div><div class="st"><span class="sc" title="Couverture du programme N5"><i>N5</i> ${fpc(p[5][0])} %</span><span class="sc" title="Couverture du programme N4"><i>N4</i> ${fpc(p[4][0])} %</span><span class="sc" title="Couverture du programme N3"><i>N3</i> ${fpc(p[3][0])} %</span><span class="sc" title="Jours d’affilée">🔥 ${g.streak||0} j</span><span class="sc" title="Questions du jour">🎯 ${Math.min(g.dq,g.goal)}/${g.goal}</span><span class="sc" title="Temps de travail actif du jour"><span id="tgl">${tmLine()}</span></span></div><div class="xp"><i style="width:${w}%"></i></div>${S.menu?`<div class="mn"><button onclick="S.menu=0;hdr();flip(shadow)">Écoute-répète</button><button onclick="S.menu=0;hdr();flip(exHome)">試験 · Examen blanc</button><button onclick="S.menu=0;hdr();flip(talkHome)">Discussion</button><button onclick="S.menu=0;hdr();flip(kanjiList)">Kanji (N5 à N3)</button><button onclick="S.menu=0;hdr();flip(rulesIndex)">Règles de grammaire</button><button onclick="S.menu=0;hdr();flip(kanaTable)">Révision : kana</button><button onclick="S.menu=0;hdr();flip(methods)">Méthodes (sources)</button><button onclick="S.menu=0;hdr();flip(statsScreen)">Mes statistiques</button><button onclick="S.menu=0;hdr();flip(lookScreen)">Apparence</button><button onclick="S.menu=0;hdr();flip(syncScreen)">Synchronisation (téléphone / ordi)</button><button onclick="S.menu=0;hdr();flip(reportsScreen)">Mes signalements${(S.rep||[]).length?' ('+(S.rep||[]).length+')':''}</button><button onclick="S.menu=0;hdr();flip(atelier)">Atelier et voix</button><button onclick="mute()">Son du jeu : ${S.mute?'non':'oui'}</button>${CAN?`<button onclick="inst()">Installer l’appli</button><button onclick="share()">Partager l’appli</button>`:''}</div>`:''}`}
 function enhance0(){card.querySelectorAll('.jp').forEach(e=>{if(e.dataset.u)return;e.dataset.u=1;
 const nodes=[],tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);while(tw.nextNode())nodes.push(tw.currentNode);
 const re=/([\u4e00-\u9fff々]+)\(([\u3040-\u309f\u30a0-\u30ff\u30fc]+)\)|([\u3040-\u309f\u30a0-\u30ff\u30fc])|([\s\S])/g;
@@ -3138,7 +3310,7 @@ function updSug(){const t=$('ti'),b=$('sg');if(!t||!b)return;SGL=suggest(t.value
 b.innerHTML=SGL.length?'<span class="sm">Suggestions (facultatives) :</span> '+SGL.map((s,i)=>s.cands.map((c,ci)=>`<button class="chip2" onclick="applySug(${i},${ci})">${s.from} → ${c}${s.kata?' <small>katakana</small>':(gloss(c)?' <small>'+gloss(c)+'</small>':'')}</button>`).join('')).join(''):''}
 function convertAll(){const t=$('ti');if(!t)return;let guard=0;while(guard++<40){const L=suggest(t.value);if(!L.length)break;const s=L[L.length-1],parts=t.value.split(/([\u4e00-\u9fff々]+\([^)]*\))/),p=parts[s.pi];parts[s.pi]=p.slice(0,s.off)+s.cands[0]+p.slice(s.off+s.len);t.value=parts.join('');if(guard>38)break}updSug();t.focus()}
 function applySug(i,ci){const s=SGL[i],t=$('ti');if(!s||!t)return;const parts=t.value.split(/([\u4e00-\u9fff々]+\([^)]*\))/),p=parts[s.pi];const pre=parts.slice(0,s.pi).join('').length+s.off+s.cands[ci].length;parts[s.pi]=p.slice(0,s.off)+s.cands[ci]+p.slice(s.off+s.len);t.value=parts.join('');updSug();t.focus();try{t.setSelectionRange(pre,pre)}catch(e){}}
-function inputBox(label,hide){return `<div class="inp"><p class="sm" style="margin:14px 0 6px">${label} :</p><div id="sg" class="sg"></div><input id="ti" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="romaji → kana"><div class="tools"><button onclick="convertAll()">漢字 : tout convertir</button><button onclick="togK()" id="kb" aria-label="Basculer entre hiragana et katakana">${KM?'ア katakana':'あ hiragana'}</button></div><p class="sm" style="margin:6px 0 10px">Quand ce que tu écris existe en kanji ou en katakana, des suggestions apparaissent au-dessus de la case. Appuie sur la touche Espace ou sur « tout convertir » pour tout passer en kanji d’un coup, ou touche une suggestion pour choisir mot par mot. Le bouton あ / ア change l’écriture à la main. Particules : は = ha, へ = he, を = wo. Petit っ : double la consonne. Voyelle longue : écris-la deux fois ou avec ou, ei.</p><div class="act"><button class="on" onclick="subText()">Valider</button>${hide?'':'<button onclick="giveUp()">Je ne sais pas</button>'}</div></div>`}
+function inputBox(label,hide){return `<div class="inp"><p class="sm" style="margin:14px 0 6px">${label} :</p><div id="sg" class="sg"></div><input id="ti" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="romaji → kana"><div class="tools"><button onclick="convertAll()">漢字 : tout convertir</button><button onclick="togK()" id="kb" aria-label="Basculer entre hiragana et katakana">${KM?'ア katakana':'あ hiragana'}</button></div><details class="hlp"><summary>Aide à la saisie</summary><p class="sm" style="margin:6px 0 4px">Quand ce que tu écris existe en kanji ou en katakana, des suggestions apparaissent au-dessus de la case. Appuie sur la touche Espace ou sur « tout convertir » pour tout passer en kanji d’un coup, ou touche une suggestion pour choisir mot par mot. Le bouton あ / ア change l’écriture à la main. Particules : は = ha, へ = he, を = wo. Petit っ : double la consonne. Voyelle longue : écris-la deux fois ou avec ou, ei.</p></details><div class="act"><button class="on" onclick="subText()">Valider</button>${hide?'':'<button onclick="giveUp()">Je ne sais pas</button>'}</div></div>`}
 function inputConv(ti){const v=ti.value;let pos=ti.selectionStart;if(pos===null||pos===undefined||pos>v.length)pos=v.length;const before=v.slice(0,pos),after=v.slice(pos),cb=r2k(before,false);if(cb!==before){ti.value=cb+after;try{ti.setSelectionRange(cb.length,cb.length)}catch(e){}}updSug()}
 function wireInput(ti){ti.addEventListener('input',()=>inputConv(ti));ti.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();convertAll();return}if(e.key==='Enter'){e.preventDefault();subText()}});setTimeout(()=>ti.focus(),50)}
 function toKanji(){updSug()}
@@ -3759,7 +3931,7 @@ nodes.forEach(nd=>{const p=nd.parentNode;if(!p||(p.closest&&p.closest('.fu,.inp,
 const f=document.createDocumentFragment();let last=0,m;while((m=FU_RE.exec(t))){if(m.index>last)f.appendChild(document.createTextNode(t.slice(last,m.index)));const w=document.createElement('span');w.className='fw';w.appendChild(document.createTextNode(m[1]));const fu=document.createElement('span');fu.className='fu';fu.textContent='('+m[2]+')';w.appendChild(fu);f.appendChild(w);last=m.index+m[0].length}
 if(last<t.length)f.appendChild(document.createTextNode(t.slice(last)));p.replaceChild(f,nd)})}
 document.addEventListener('click',ev=>{try{if(!S.fh)return;const t=ev.target,w=t&&t.closest&&t.closest('.u,.tap,.fw');if(w&&w.querySelector&&w.querySelector('.fu'))w.classList.toggle('sh')}catch(e){}},true);
-function enhance(){enhance0();try{tapify()}catch(e){}try{wrapFu()}catch(e){}try{const q=(typeof Q!=='undefined'&&Q)?Q[cx]:null;if(mode==='front'&&q&&q.big&&card.querySelectorAll)card.querySelectorAll('.opt').forEach(b=>{b.style.fontSize='34px'});if(mode==='front'&&q&&q.ecText&&!q.ecAuto){q.ecAuto=1;setTimeout(()=>{try{ecPlay()}catch(e){}},450)}}catch(e){}}
+function enhance(){enhance0();try{document.documentElement.setAttribute('data-m',mode)}catch(e){}try{tapify()}catch(e){}try{wrapFu()}catch(e){}try{const q=(typeof Q!=='undefined'&&Q)?Q[cx]:null;if(mode==='front'&&q&&q.big&&card.querySelectorAll)card.querySelectorAll('.opt').forEach(b=>{b.style.fontSize='34px'});if(mode==='front'&&q&&q.ecText&&!q.ecAuto){q.ecAuto=1;setTimeout(()=>{try{ecPlay()}catch(e){}},450)}}catch(e){}}
 
 /* ---------- (c) Signalement d’une réponse (aucun point accordé) ---------- */
 function reportAns(b){const q=q2(),r=res[cx];if(!r||r.ok||!r.typed)return;S.rep=S.rep||[];
@@ -3784,7 +3956,7 @@ if(now-tmSave>8000){tmSave=now;sv()}}catch(e){}}
 ['pointerdown','keydown','input','touchstart','click'].forEach(k=>document.addEventListener(k,tmTick,true));
 function tgBlock(){const s=tmSecs(),g=tmGoal(),m=Math.floor(s/60),pc=Math.min(100,100*s/(g*60)),st=tmStreak();
 const a=S.act||{},days=Object.keys(a).filter(k=>a[k]>=900).length;
-return `<div class="sec"><h3>Objectif de temps du jour</h3><div class="jb"><div class="jh"><b>${g===15?'Objectif 1 : 15 minutes':'Objectif 2 : 30 minutes'}</b><span id="tgl2">${m} min</span></div><div class="pb"><i style="width:${pc}%"></i></div></div><p class="sm" style="margin:6px 0 0">${g===30?'Les 15 minutes sont faites ✓ ; vise maintenant 30 minutes. ':''}Seul le travail actif compte (exercices, corrections, discussion, examen, écoute-répète, kanji, kana) ; la lecture des fiches de grammaire n’est pas comptée. Après 45 secondes sans toucher l’écran, le temps ne compte plus.</p><p class="sm" style="margin:4px 0 0"><b>${st}</b> jour${st>1?'s':''} d’affilée avec au moins 15 minutes · ${days} jour${days>1?'s':''} au total.</p></div>`}
+return `<div class="sec"><h3>Objectif de temps du jour</h3><div class="jb"><div class="jh"><b>${g===15?'Objectif 1 : 15 minutes':'Objectif 2 : 30 minutes'}</b><span id="tgl2">${m} min</span></div><div class="pb"><i style="width:${pc}%"></i></div></div><p class="sm" style="margin:6px 0 0">${g===30?'Les 15 minutes sont faites ✓ ; vise maintenant 30 minutes. ':''}Seul le travail actif compte (exercices, corrections, discussion, examen, écoute-répète, kanji, kana) ; la lecture des fiches de grammaire n’est pas comptée. Après 45 secondes sans toucher l’écran, le temps ne compte plus.</p><p class="sm" style="margin:4px 0 0"><b>${st}</b> jour${st>1?'s':''} d’affilée avec au moins 15 minutes · ${days} jour${days>1?'s':''} au total.</p>${heatBlock()}<div class="act" style="margin-top:6px"><button onclick="flip(statsScreen)">Mes statistiques</button></div></div>`}
 
 /* ---------- (e) JLPT : couverture (dénominateur fixe), examen blanc à part, crédit réduit pour les questions simplifiées ---------- */
 function mast(tags,ok,l,w){w=w===undefined?1:w;const d=today().slice(5),a=[.10,.14,.18,.22][l-1];(tags||[]).forEach(t=>{const e=S.tg[t]||(S.tg[t]={m:0,d:[]});e.m=ok?e.m+(1-e.m)*a*w:e.m*.55;if(ok&&w>=1&&!e.d.includes(d)){e.d.push(d);if(e.d.length>3)e.d.shift()}})}
@@ -3806,9 +3978,93 @@ function repClear(){if(!(S.rep||[]).length)return;if(!confirm('Vider la liste de
 function reportsScreen(){mode='reports';stopAudio();bar.innerHTML='<span>Mes signalements</span><span></span>';pg.style.width='0';const L=S.rep||[];
 card.innerHTML=`<p class="h1">Mes signalements</p><p class="sm">Ce sont les réponses que tu as jugées correctes alors que l’appli les a refusées. Elles ne donnent aucun point. Copie la liste et colle-la dans une conversation avec Claude : il vérifiera lesquelles sont vraiment correctes, et on pourra les ajouter à l’appli.</p>${L.length?`<div class="chat">${L.map(r=>`<div class="bub u ko"><p class="sm" style="margin:0">${r.d} · ${r.f==='talk'?'Discussion'+(r.sc?' : '+r.sc:''):'Exercice'}</p>${r.s?`<p class="jp" style="margin:2px 0 0">${r.s}</p>`:''}<p class="sm" style="margin:4px 0 0">Ma réponse :</p><p class="jp" style="margin:0">${r.u}</p><p class="sm" style="margin:4px 0 0">Attendu :</p><p class="jp" style="margin:0">${(r.a||[]).join(' ・ ')||'—'}</p></div>`).join('')}</div>`:'<p class="sm"><b>Aucun signalement pour l’instant.</b> Quand une réponse est refusée à tort, touche « Signaler » sous la correction.</p>'}<div class="act">${L.length?'<button class="on" onclick="repCopy()">Copier la liste pour Claude</button><button onclick="repClear()">Vider la liste</button>':''}<button onclick="flip(home)">Retour</button></div><div id="rcp"></div>`;enhance()}
 
+/* ===================== Apparence : thèmes, accents, police, taille, mode concentration, statistiques, fête ===================== */
+const LK_TH={"washi": {"n": "和紙", "fr": "Papier washi", "desc": "Chaud et très lisible", "dk": 0, "bg": "#f5f1e8", "s2": "#fffdf9", "t1": "#2a2622", "t2": "#645c50", "ac": "#b3382a", "bd": "#e8e0cf"}, "ai": {"n": "藍", "fr": "Indigo", "desc": "Frais et net", "dk": 0, "bg": "#eef2f8", "s2": "#ffffff", "t1": "#172033", "t2": "#505d75", "ac": "#2b4a8c", "bd": "#dde4ef"}, "matcha": {"n": "抹茶", "fr": "Thé matcha", "desc": "Doux et apaisant", "dk": 0, "bg": "#eef3e9", "s2": "#fbfdf8", "t1": "#1f261b", "t2": "#505c4a", "ac": "#466a2b", "bd": "#dce4d1"}, "sakura": {"n": "桜", "fr": "Cerisier", "desc": "Tendre et lumineux", "dk": 0, "bg": "#f9eff1", "s2": "#fffafb", "t1": "#2b2124", "t2": "#68555b", "ac": "#a93f67", "bd": "#f0dee2"}, "yoru": {"n": "夜", "fr": "Nuit", "desc": "Sombre adouci, jamais noir pur", "dk": 1, "bg": "#15181e", "s2": "#1e222a", "t1": "#e9e7e2", "t2": "#a6abb6", "ac": "#ee9a85", "bd": "#2e343f"}, "sumi": {"n": "墨", "fr": "Encre", "desc": "Très sombre (écrans OLED)", "dk": 1, "bg": "#0b0c0f", "s2": "#14161a", "t1": "#ecebe7", "t2": "#a0a5b0", "ac": "#e6c27a", "bd": "#24272e"}},LK_AC={"shu": {"n": "朱", "fr": "Vermillon", "l": "#b3382a", "d": "#ee9a85"}, "ai": {"n": "藍", "fr": "Indigo", "l": "#2b4a8c", "d": "#8fb0ee"}, "matcha": {"n": "抹茶", "fr": "Matcha", "l": "#466a2b", "d": "#a4cf83"}, "sakura": {"n": "桜", "fr": "Cerisier", "l": "#a93f67", "d": "#f0a1bd"}, "kin": {"n": "金", "fr": "Or", "l": "#85600f", "d": "#e6c27a"}, "murasaki": {"n": "紫", "fr": "Violet", "l": "#6a4a96", "d": "#bfa3ea"}};
+const LK_FF={sans:'var(--ff)',mincho:'"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif',kyokasho:'"UD Digi Kyokasho N-R","UD デジタル 教科書体 N-R","Kyokasho ICA","Klee One","Hiragino Mincho ProN","Yu Mincho",serif',maru:'"Zen Maru Gothic","Hiragino Maru Gothic ProN","M PLUS Rounded 1c","Yu Gothic UI",sans-serif'};
+const LK_FN={sans:['Gothique','Sobre et nette'],mincho:['Mincho','Élégante, avec empattements'],kyokasho:['Manuel scolaire','Tracés comme dans les cahiers'],maru:['Arrondie','Douce et amicale']};
+const LK_SZ=[['A−',0.92],['A',1],['A+',1.1],['A++',1.22]];
+const LK_SP={auto:{n:'自動',fr:'Automatique',desc:'Suit le mode clair / sombre de ton appareil',a:'washi',b:'yoru'},jn:{n:'昼夜',fr:'Jour et nuit',desc:'Clair de 7 h à 19 h, sombre le reste du temps',a:'washi',b:'yoru'}};
+function lkAp(){if(!S.ap)S.ap={};return S.ap}
+function lkRM(){try{return !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){return false}}
+function lkResolve(){const p=lkAp().th||'washi';if(p==='auto')return(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'yoru':'washi';if(p==='jn'){const h=new Date().getHours();return(h>=7&&h<19)?'washi':'yoru'}return LK_TH[p]?p:'washi'}
+function lookApply(){try{const a=lkAp(),t=lkResolve(),d=document.documentElement;d.setAttribute('data-th',t);if(a.ac)d.setAttribute('data-ac',a.ac);else d.removeAttribute('data-ac');
+d.classList.toggle('dk',!!LK_TH[t].dk);d.setAttribute('data-jf',a.jf||'sans');d.style.setProperty('--fs',String(a.fs||1));d.classList.toggle('zen',!!a.zen);d.classList.toggle('nomo',a.mo===0);
+document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.setAttribute('content',LK_TH[t].bg));lkPetals(!!a.pe&&a.mo!==0&&!lkRM());lkBtn()}catch(e){}}
+function lkBtn(){try{const b=$('thb');if(!b)return;const dk=!!LK_TH[lkResolve()].dk;b.textContent=dk?'☀':'☾';b.setAttribute('aria-label',dk?'Passer en mode clair':'Passer en mode sombre');b.title=dk?'Mode clair':'Mode sombre'}catch(e){}}
+function thQuick(){const a=lkAp(),t=lkResolve(),dk=!!LK_TH[t].dk;if(dk){if(!a.dk||a.dk!==t)a.dk=t;a.th=(a.lt&&LK_TH[a.lt]&&!LK_TH[a.lt].dk)?a.lt:'washi'}else{a.lt=t;a.th=(a.dk&&LK_TH[a.dk]&&LK_TH[a.dk].dk)?a.dk:'yoru'}sv();lookApply();if(mode==='look')lkRefresh()}
+function lkSet(k,v){lkAp()[k]=v;sv();lookApply();lkRefresh()}
+function lkTog(k,dflt){const a=lkAp(),cur=a[k]===undefined?dflt:a[k];a[k]=cur?0:1;sv();lookApply();lkRefresh()}
+function lkRefresh(){const y=window.scrollY||0;lookScreen();try{window.scrollTo(0,y)}catch(e){}}
+function lookScreen(){mode='look';stopAudio();bar.innerHTML='<span>Apparence</span><span></span>';pg.style.width='0';const a=lkAp(),cur=a.th||'washi',dkNow=!!LK_TH[lkResolve()].dk;
+const tc=(k,t)=>`<button class="thc" aria-pressed="${cur===k}" onclick="lkSet('th','${k}')"><div class="thp" style="background:${t.bg}"><i style="background:${t.s2};border:1px solid ${t.bd}"></i><i style="background:${t.ac}"></i></div><div class="thn"><b>${t.n}</b><span>${t.fr} · ${t.desc}</span></div></button>`;
+const sp=k=>{const s=LK_SP[k],A=LK_TH[s.a],B=LK_TH[s.b];return `<button class="thc" aria-pressed="${cur===k}" onclick="lkSet('th','${k}')"><div class="thp" style="background:linear-gradient(90deg,${A.bg} 50%,${B.bg} 50%)"><i style="background:linear-gradient(90deg,${A.s2} 50%,${B.s2} 50%);border:1px solid ${A.bd}"></i><i style="background:linear-gradient(90deg,${A.ac} 50%,${B.ac} 50%)"></i></div><div class="thn"><b>${s.n}</b><span>${s.fr} · ${s.desc}</span></div></button>`};
+const sw=Object.entries(LK_AC).map(([k,v])=>`<button class="sw" title="${v.fr}" aria-label="${v.fr}" aria-pressed="${a.ac===k}" style="background:${dkNow?v.d:v.l};color:${dkNow?'#111':'#fff'}" onclick="lkSet('ac','${k}')">${a.ac===k?'✓':v.n}</button>`).join('');
+const sz=LK_SZ.map(([l,v])=>`<button class="${(a.fs||1)===v?'on':''}" onclick="lkSet('fs',${v})">${l}</button>`).join('');
+const fn=Object.keys(LK_FN).map(k=>`<button class="${(a.jf||'sans')===k?'on':''}" style="font-family:${LK_FF[k]};text-align:left;padding:10px 14px" onclick="lkSet('jf','${k}')"><span style="font-size:20px;display:block">日本語を勉強する</span><span style="font:12.5px var(--ff);opacity:.8">${LK_FN[k][0]} · ${LK_FN[k][1]}</span></button>`).join('');
+const tg=(k,d,t,s)=>{const on=a[k]===undefined?!!d:!!a[k];return `<button class="tgl" aria-pressed="${on}" onclick="lkTog('${k}',${d?1:0})"><span><b>${t}</b><small>${s}</small></span><span class="knob"></span></button>`};
+card.innerHTML=`<p class="h1">Apparence</p><p class="sm" style="margin:-6px 0 18px">Choisis l’ambiance qui te repose les yeux. Tout s’applique tout de suite et reste enregistré sur cet appareil.</p>
+<div class="sec"><h3>Thème</h3><div class="thg">${['washi','ai','matcha','sakura'].map(k=>tc(k,LK_TH[k])).join('')}${['yoru','sumi'].map(k=>tc(k,LK_TH[k])).join('')}${sp('auto')}${sp('jn')}</div></div>
+<div class="sec"><h3>Couleur d’accent</h3><div class="swr"><button class="sw" title="Couleur du thème" aria-label="Couleur du thème" aria-pressed="${!a.ac}" style="background:var(--s2);color:var(--t1)" onclick="lkSet('ac','')">${!a.ac?'✓':'↺'}</button>${sw}</div></div>
+<div class="sec"><h3>Taille du texte</h3><div class="seg">${sz}</div><p class="fpv" style="margin-top:12px">日本語(にほんご)を勉強(べんきょう)します。<br><span class="sm" style="font-family:var(--ff);font-size:14px">Voici à quoi ressemblera le texte.</span></p></div>
+<div class="sec"><h3>Écriture du japonais</h3><div class="seg">${fn}</div><p class="sm" style="margin-top:8px">Selon ton appareil, certaines polices peuvent ne pas être installées : l’appli utilise alors une police voisine.</p></div>
+<div class="sec"><h3>Confort et ambiance</h3>
+${tg('zen',0,'Mode concentration','Cache la barre de voix et les compteurs pendant les exercices.')}
+${tg('mo',1,'Animations','Transitions douces. Désactivées automatiquement si ton appareil demande moins de mouvement.')}
+${tg('fx',1,'Tampon et confettis','Un tampon « 正 » à chaque bonne réponse, des confettis pour une belle série.')}
+${tg('pe',0,'Pétales de cerisier','Quelques pétales qui tombent doucement en arrière-plan.')}</div>
+<div class="sec"><h3>Aperçu</h3><div class="ver ok">✓ Bonne réponse : 猫(ねこ)は « chat ».</div><button class="opt">Une option de réponse</button><button class="opt sel">Option choisie</button><div class="act"><button class="on">Action principale</button><button>Action secondaire</button></div></div>
+<div class="act"><button onclick="flip(home)">Retour</button></div>`;try{enhance()}catch(e){}}
+
+/* ---------- Calendrier de régularité et statistiques ---------- */
+function heatBlock(){const a=S.act||{},W=16,now=new Date(),iso=x=>x.toISOString().slice(0,10),dow=(now.getUTCDay()+6)%7,start=now.getTime()-(dow+(W-1)*7)*864e5,tk=iso(now);let h='';
+for(let t=start;t<=now.getTime();t+=864e5){const k=iso(new Date(t)),m=Math.round((a[k]||0)/60),l=m<=0?0:m<5?1:m<15?2:m<30?3:4;h+=`<i class="hc${l?' l'+l:''}${k===tk?' today':''}" title="${k} : ${m} min"></i>`}
+return `<h3 style="margin-top:20px">Régularité · 16 dernières semaines</h3><div class="heat" role="img" aria-label="Calendrier de régularité des 16 dernières semaines">${h}</div><div class="hleg">moins <i class="hc"></i><i class="hc l1"></i><i class="hc l2"></i><i class="hc l3"></i><i class="hc l4"></i> plus</div>`}
+function lkDays(n){const o=[],d=Date.now();for(let i=n-1;i>=0;i--)o.push(new Date(d-i*864e5).toISOString().slice(0,10));return o}
+function statsScreen(){mode='stats';stopAudio();bar.innerHTML='<span>Statistiques</span><span></span>';pg.style.width='0';
+const fs=S.fs||{},ls=S.ls||{},st=S.st||{},a=S.act||{},vals=o=>Object.values(o);
+const tot=vals(fs).reduce((s,x)=>s+x.n,0),good=vals(fs).reduce((s,x)=>s+x.ok,0),mins=Math.round(vals(a).reduce((s,x)=>s+x,0)/60),days=Object.keys(a).filter(k=>a[k]>=60).length;
+let best=0,cu=0,pv=null;Object.keys(a).filter(k=>a[k]>=900).sort().forEach(k=>{const d=Date.parse(k);cu=(pv!==null&&d-pv===864e5)?cu+1:1;pv=d;if(cu>best)best=cu});
+const pct=x=>x.n?Math.round(100*x.ok/x.n):0,hb=(nm,x)=>`<div class="hbar"><span>${nm}</span><div class="pb"><i style="width:${pct(x)}%"></i></div><span>${pct(x)} %</span></div>`;
+const l14=lkDays(14).map(k=>[k,Math.round((a[k]||0)/60)]),mx=Math.max(15,...l14.map(x=>x[1])),wd=['D','L','M','M','J','V','S'];
+const bars=l14.map(([k,m])=>`<div title="${k} : ${m} min"><i style="height:${Math.max(3,Math.round(100*m/mx))}%;${m>=15?'':'opacity:.55'}"></i>${wd[new Date(k+'T12:00:00Z').getUTCDay()]}</div>`).join('');
+const FMn=(typeof FMT!=='undefined')?FMT:{},TNn=(typeof TN!=='undefined')?TN:{},LV=['Simple','Moyen','Difficile','Japonais'];
+const fmts=Object.entries(fs).filter(([k,x])=>x.n>0).sort((p,q)=>q[1].n-p[1].n).slice(0,8).map(([k,x])=>hb(FMn[k]||k,x)).join('');
+const lvs=Object.entries(ls).filter(([k,x])=>x.n>0).sort((p,q)=>p[0]-q[0]).map(([k,x])=>hb(LV[k-1]||('Niveau '+k),x)).join('');
+const weak=Object.entries(st).filter(([k,x])=>x.n>=4).sort((p,q)=>pct(p[1])-pct(q[1])).slice(0,5).map(([k,x])=>hb(TNn[k]||k,x)).join('');
+const ex=(S.ex||[]).slice(-3).reverse().map(x=>`<p class="sm" style="margin:0 0 6px">N${x.lv} · ${x.pass?'<b>réussi</b>':'<b>échoué</b>'} (${x.c}/${x.n}) · ${new Date(x.d).toLocaleDateString('fr-FR')}</p>`).join('');
+card.innerHTML=`<p class="h1">Mes statistiques</p>
+<div class="kpis"><div class="kpi"><b>${tot}</b><span>questions répondues</span></div><div class="kpi"><b>${tot?Math.round(100*good/tot):0} %</b><span>de réussite</span></div><div class="kpi"><b>${mins}</b><span>minutes de travail actif</span></div><div class="kpi"><b>${days}</b><span>jours d’étude</span></div><div class="kpi"><b>${best}</b><span>record de jours d’affilée (≥ 15 min)</span></div></div>
+<div class="sec"><h3>Temps de travail · 14 derniers jours</h3><div class="bars">${bars}</div><p class="sm" style="margin:6px 0 0">Les barres pleines ont atteint l’objectif de 15 minutes.</p></div>
+<div class="sec">${heatBlock()}</div>
+${tot?`<div class="sec"><h3>Réussite par niveau</h3>${lvs}</div><div class="sec"><h3>Réussite par type d’exercice</h3>${fmts}</div>${weak?`<div class="sec"><h3>Thèmes à retravailler</h3>${weak}</div>`:''}`:'<p class="sm"><b>Pas encore de données.</b> Fais une première série : tes statistiques apparaîtront ici.</p>'}
+${ex?`<div class="sec"><h3>Derniers examens blancs</h3>${ex}</div>`:''}
+<div class="act"><button onclick="flip(home)">Retour</button></div>`;try{enhance()}catch(e){}}
+
+/* ---------- Tampon, confettis, pétales ---------- */
+let lkLast=0,lkPet=null;
+function lkStamp(){const a=lkAp();if(a.fx===0||a.mo===0||lkRM())return;const n=Date.now();if(n-lkLast<900)return;lkLast=n;const h=document.createElement('div');h.className='hanko';h.textContent='正';h.setAttribute('aria-hidden','true');card.appendChild(h);setTimeout(()=>{try{h.remove()}catch(e){}},1800)}
+function lkWin(){const an=res.filter(Boolean);if(an.length>=5&&sc()/an.length>=.8)lkConfetti()}
+function lkConfetti(){try{const a=lkAp();if(a.fx===0||a.mo===0||lkRM())return;let c=document.getElementById('fx');if(c)c.remove();c=document.createElement('canvas');c.id='fx';c.setAttribute('aria-hidden','true');const W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext&&c.getContext('2d');if(!x)return;document.body.appendChild(c);
+const cs=[(getComputedStyle(document.documentElement).getPropertyValue('--ac')||'').trim()||'#b3382a','#c9971c','#c23b2b','#f4b6c8','#6fae7a','#ffffff'];
+const P=Array.from({length:120},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.38,vx:(Math.random()-.5)*12,vy:-Math.random()*14-3,r:Math.random()*5+3,a:Math.random()*6.28,va:(Math.random()-.5)*.4,c:cs[(Math.random()*cs.length)|0],p:Math.random()<.4})),t0=performance.now();
+const step=t=>{const dt=t-t0;x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.36;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.globalAlpha=Math.max(0,1-dt/2800);x.fillStyle=p.c;if(p.p){x.beginPath();x.ellipse(0,0,p.r*1.3,p.r*.7,0,0,6.28);x.fill()}else x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});if(dt<2800)requestAnimationFrame(step);else c.remove()};requestAnimationFrame(step)}catch(e){}}
+function lkPetals(on){try{if(!on){if(lkPet){lkPet.stop=1;lkPet.c.remove();lkPet=null}return}if(lkPet)return;const c=document.createElement('canvas');c.id='petals';c.setAttribute('aria-hidden','true');const x=c.getContext&&c.getContext('2d');if(!x)return;document.body.insertBefore(c,document.body.firstChild);const st={c,stop:0};lkPet=st;let W=0,H=0;const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener('resize',rs);
+const P=Array.from({length:16},()=>({x:Math.random()*W,y:Math.random()*H,r:5+Math.random()*5,vy:.5+Math.random()*.8,ph:Math.random()*6,a:Math.random()*6,va:(Math.random()-.5)*.03}));let last=0;
+const f=t=>{if(st.stop)return;requestAnimationFrame(f);if(document.hidden||t-last<33)return;last=t;x.clearRect(0,0,W,H);const dk=document.documentElement.classList.contains('dk');P.forEach(p=>{p.y+=p.vy;p.ph+=.02;p.x+=Math.sin(p.ph)*.7+.25;p.a+=p.va;if(p.y>H+12){p.y=-12;p.x=Math.random()*W}if(p.x>W+12)p.x=-12;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.globalAlpha=dk?.35:.5;x.fillStyle=dk?'#f0a1bd':'#f2a9bf';x.beginPath();x.ellipse(0,0,p.r,p.r*.55,0,0,6.28);x.fill();x.restore()})};requestAnimationFrame(f)}catch(e){}}
+
+/* ---------- Démarrage : thème, hors-ligne, installation ---------- */
+function lkInit(){try{lookApply();
+if('serviceWorker' in navigator&&/^https:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+addEventListener('offline',()=>toast('Hors ligne : tout fonctionne, la synchro reprendra au retour du réseau.'));
+addEventListener('online',()=>{toast('De retour en ligne.');try{syncNow(true)}catch(e){}});
+if(window.matchMedia){const mq=matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',()=>{if(lkAp().th==='auto')lookApply()})}
+setInterval(()=>{if(lkAp().th==='jn')lookApply()},600000);
+new MutationObserver(()=>{if(card.classList.contains('glow'))lkStamp()}).observe(card,{attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>{try{document.documentElement.setAttribute('data-m',mode)}catch(e){}}).observe(card,{childList:true});document.documentElement.setAttribute('data-m',mode)}catch(e){}}
+
 /* ===================== Synchronisation entre appareils : fusion + GitHub (gist privé) + code de progression ===================== */
 const SYK='jp-sync',SYF='jp-progress.json',SYD='Progression du japonais (ne pas modifier à la main)';
-const SY_LOCAL=['eng','fh','menu','km','mute','set'];
+const SY_LOCAL=['eng','fh','menu','km','mute','set','ap'];
 const SY_CAP={seenG:4000,ban:4000,miss:40,h:600,ex:300,rep:200,cv:200,d:3,err:50,patches:50};
 let syBusy=0,syTimer=0,syDirty=0;
 
@@ -3884,7 +4140,7 @@ card.innerHTML=`<p class="h1">Synchronisation entre appareils</p>
 
 document.querySelectorAll('.tb [data-r]').forEach(b=>b.onclick=()=>{rate=+b.dataset.r;document.querySelectorAll('.tb [data-r]').forEach(x=>x.classList.toggle('on',x===b));msg.textContent='Vitesse de la voix réglée. Certaines voix ignorent ce réglage.'});
 if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}
-boot();applyFu();home();syBoot();
+boot();applyFu();lkInit();home();syBoot();
 
 </script>
 </body>
