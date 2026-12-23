@@ -291,6 +291,16 @@ table.ext{width:100%;border-collapse:collapse;margin:12px 0}table.ext td{padding
 .trend{position:relative;display:flex;align-items:flex-end;gap:8px;height:110px;margin:8px 0 4px;padding:0 4px}.trend div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:11px;color:var(--t2);gap:3px}.trend i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--ac)}.trend u{position:absolute;left:0;right:0;border-top:2px dashed var(--kot);text-decoration:none;pointer-events:none}
 #ext.mid{color:var(--ac2)}#ext.lo{color:var(--kot)}
 
+/* --- mot à mot et fiches du dictionnaire complet --- */
+.gl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.gk{display:inline-flex;flex-direction:column;align-items:center;gap:1px;padding:5px 9px 6px;min-height:0;border:1px solid var(--bd);border-radius:11px;background:var(--bg);line-height:1.25;font-family:var(--ff)}
+.gk b{font-weight:600;font-size:16px;font-family:var(--jf),var(--ff)}.gk i{font-style:normal;font-size:12px;color:var(--t2);max-width:150px;text-align:center}
+.gk.p{background:transparent;border-style:dashed}.gk.p b{font-weight:500;font-size:14px}.gk.p i{font-size:11.5px}
+.gk:hover{border-color:var(--ac);background:var(--acs)}
+#glb.on{background:var(--acs);border-color:var(--ac);color:var(--ac2)}
+.dsn{margin:0 0 6px;padding-left:22px}.dsn li{margin:0 0 2px;font-size:17px}
+.kji{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding:8px 10px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)}.kji .jpx{font-size:30px;line-height:1.1}.kji>span{flex:1;min-width:0}
+
 /* thèmes (générés par themes.py) */
 :root{--bg:#f5f1e8;--s2:#fffdf9;--bd:#e8e0cf;--bd2:#c9bda4;--t1:#2a2622;--t2:#645c50;--okb:#e4efdf;--okt:#2a5925;--kob:#f8e3de;--kot:#8a2a1e;--inb:#e8edf5;--int:#264a7c;--ac:#b3382a;--ac2:#9a2f23;--acs:#f7e4e0;--onac:#ffffff;--gold:#b8860b;--sh:0 1px 2px rgba(50,35,10,.06),0 8px 24px rgba(50,35,10,.07);--seal:#c23b2b}
 :root[data-th="washi"]{color-scheme:light;--bg:#f5f1e8;--s2:#fffdf9;--bd:#e8e0cf;--bd2:#c9bda4;--t1:#2a2622;--t2:#645c50;--okb:#e4efdf;--okt:#2a5925;--kob:#f8e3de;--kot:#8a2a1e;--inb:#e8edf5;--int:#264a7c;--ac:#b3382a;--ac2:#9a2f23;--acs:#f7e4e0;--onac:#ffffff;--gold:#b8860b;--sh:0 1px 2px rgba(50,35,10,.06),0 8px 24px rgba(50,35,10,.07)}
@@ -321,7 +331,7 @@ table.ext{width:100%;border-collapse:collapse;margin:12px 0}table.ext td{padding
 <body>
 <main>
 <div id="hd"></div>
-<div class="tb"><span class="sm">Voix</span><button data-r="0.7">Lente</button><button data-r="0.9" class="on">Douce</button><button data-r="1">Normale</button><button id="fub" onclick="togFu()">Furigana : visibles</button><button id="thb" onclick="thQuick()" aria-label="Passer en mode sombre" title="Clair / sombre">☾</button></div>
+<div class="tb"><span class="sm">Voix</span><button data-r="0.7">Lente</button><button data-r="0.9" class="on">Douce</button><button data-r="1">Normale</button><button id="fub" onclick="togFu()">Furigana : visibles</button><button id="glb" onclick="togGl()">Mot à mot : non</button><button id="thb" onclick="thQuick()" aria-label="Passer en mode sombre" title="Clair / sombre">☾</button></div>
 <div id="bar" style="display:flex;justify-content:space-between;font-size:13px;color:var(--t2);margin-bottom:6px"></div>
 <div style="height:3px;background:var(--bd);border-radius:2px;margin:0 0 12px;overflow:hidden"><div id="pg" style="height:3px;background:var(--t2);border-radius:2px;width:0;max-width:100%;transition:width .3s"></div></div>
 <div id="card"></div>
@@ -3218,7 +3228,7 @@ const others=(q.type==='text'||q.type==='order')&&q.model.length>1&&q.fmt!=='cl'
 const trn=q.fr?S1('Traduction',`<p style="margin:0">${q.fr}</p>`):(q.tr?S1('Traduction du texte',`<p style="margin:0">${q.tr}</p>`):'');
 const ex=[q.n,q.exp].filter(Boolean).map(e=>`<p>${e}</p>`).join('');
 const voc=(q.voc||[]).map(v=>`${aud(v[0],18)}<p class="sm" style="margin:0 0 6px">= ${v[1]}</p>`).join('')+((q.vocab||[]).map(v=>`${aud(v[0],18)}<p class="sm" style="margin:0 0 6px">= ${v[1]}${v[2]?' : '+v[2]:''}</p>`).join(''));
-let rows='',ids=[];if(q.src&&q.fmt!=='in'&&q.fmt!=='ig'){SEGS=segs(q.src);rows=`<p class="sm" style="margin:0 0 6px">Passe la souris ou le doigt sur un morceau : il s’active. Touche-le pour voir sa prononciation, son sens et sa règle.</p><p class="segline">${SEGS.map((a,i)=>`<span class="seg" tabindex="0" title="${a.tip}" onclick="segShow(${i})" onkeydown="if(event.key==='Enter')segShow(${i})">${a.c}</span>`).join('')}</p><div id="sd"></div>`;SEGS.forEach(a=>a.r.forEach(i=>{if(!ids.includes(i))ids.push(i)}));detectRules(plain(q.src)).forEach(i=>{if(!ids.includes(i))ids.push(i)})}
+let rows='',ids=[];if(q.src&&q.fmt!=='in'&&q.fmt!=='ig'){SEGS=segs(q.src);rows=`<p class="sm" style="margin:0 0 2px">La phrase entière :</p><p class="jp seg-all" style="font-size:20px;margin:0 0 10px">${SEGS.map(a=>a.c).join('')}</p><p class="sm" style="margin:0 0 6px">Passe la souris ou le doigt sur un morceau : il s’active. Touche-le pour voir sa prononciation, son sens et sa règle.</p><p class="segline">${SEGS.map((a,i)=>`<span class="seg" tabindex="0" title="${a.tip}" onclick="segShow(${i})" onkeydown="if(event.key==='Enter')segShow(${i})">${a.c}</span>`).join('')}</p><div id="sd"></div>`;SEGS.forEach(a=>a.r.forEach(i=>{if(!ids.includes(i))ids.push(i)}));detectRules(plain(q.src)).forEach(i=>{if(!ids.includes(i))ids.push(i)})}
 card.innerHTML=H(q,'')+`<div class="ver ${ok?'ok':'ko'}">${ok?(R.self?'✓ Validé comme variante correcte':R.orth?'✓ Bonne réponse (orthographe à revoir : は, へ, を)':'✓ Bonne réponse'):'✗ Pas tout à fait'}</div>${nb}
 ${S1('La question',`<div class="qrep">${q.p.replace(/^<div class="meta">.*?<\/div>/,'')}</div>`)}
 ${S1('Ta réponse',yours)}
@@ -4014,14 +4024,14 @@ KJ.forEach(k=>k.ex.forEach(x=>add(x[0],x[1],'mot')));
 Object.entries(GL).forEach(([k,fr])=>{const s=dxPl(k);add(k,fr,(s.length>6||/(です|ます|ください|ですか|ませんか|ましょう)$/.test(s))?'expr':'mot')});
 IM.forEach(m=>add(m.jp,m.fr,'mot',{em:m.e}));
 DXI={E,K,F};return DXI}
-function dxLook(chunk){const D=dxBuild();chunk=chunk.replace(/[、。！？!?,.\s]+$/,'');if(!chunk)return null;let e=D.K[chunk];if(e)return{e};const f=D.F[chunk];if(f)return{e:f[0],form:f[1]};
+function dxLook0(chunk){const D=dxBuild();chunk=chunk.replace(/[、。！？!?,.\s]+$/,'');if(!chunk)return null;let e=D.K[chunk];if(e)return{e};const f=D.F[chunk];if(f)return{e:f[0],form:f[1]};
 const s=dxPl(chunk);e=D.K['~'+s];if(e)return{e};if(PARTD[s])return{p:PARTD[s],s};
 try{const a=analyzeVerb(chunk);if(a&&a.e)return{e:{k:a.e.d,s:dxPl(a.e.d),r:dxRd(a.e.d),fr:a.e.fr,t:'verbe',g:a.e.g,nt:a.e.nt,c:a.e.c},formTxt:a.form}}catch(x){}return null}
 function dxSegKana(str){const D=dxBuild(),out=[];let i=0;while(i<str.length){let found=null;for(let j=Math.min(str.length,i+9);j>i;j--){const w=str.slice(i,j),r=dxLook(w);if(r&&(r.p||(j-i>=2||r.e))){found={w,r,j};break}}if(found){out.push(found);i=found.j}else{const last=out[out.length-1];if(last&&last.unk)last.w+=str[i];else out.push({w:str[i],unk:1,j:i+1});i++}}return out}
 function dxExamples(e){if(!DXEX){DXEX=[];Object.keys(U).forEach(t=>U[t].forEach(u=>{const fu=plain(u[2]);DXEX.push({fu,s:fu.replace(/\([^)]*\)/g,''),fr:u[3]})}))}
 const key=e.t==='verbe'?dxPl(e.k).slice(0,-1)||dxPl(e.k):e.s;if(!key||key.length<1)return[];return DXEX.filter(x=>x.s.includes(key)).sort((a,b)=>a.s.length-b.s.length).slice(0,2)}
 function dxKanji(s){const ks=[...new Set([...s].filter(c=>/[\u4e00-\u9fff々]/.test(c)))];return ks.length?`<div class="act" style="margin:8px 0 0">${ks.map(c=>`<button onclick="dxClose();strokeScreen('${c}')" aria-label="Ordre des traits de ${c}">✍ ${c}</button>`).join('')}</div>`:''}
-function dxEntryHtml(r,showEx){const e=r.e;let h='';
+function dxEntryHtml0(r,showEx){const e=r.e;let h='';
 if(r.p){return `<div class="dh"><b class="dj">${r.s}</b></div><p class="sm" style="margin:2px 0 6px">${r.p[0]}</p><p class="dm">${r.p[1]}</p>`}
 h+=`<div class="dh"><b class="dj">${rb(e.k)}</b>${e.em?`<span class="dem">${e.em}</span>`:''}</div><p class="dm">${e.fr}</p><p class="sm" style="margin:0 0 6px">${e.t==='verbe'?'verbe'+(e.g?' du groupe '+e.g:'')+(e.nt?' · se construit avec '+e.nt:''):e.t==='expr'?'expression':'mot'}${r.form?` · <b>${rb(e.c&&e.c[r.form]||e.k)}</b> = ${DXFD[r.form]||r.form}`:r.formTxt?` · ${r.formTxt}`:''}</p>`;
 if(e.t==='verbe'&&e.c){h+=`<details class="dxc"><summary>Toutes les formes</summary><div class="dxg">${Object.keys(DXF).filter(f=>e.c[f]).map(f=>`<span class="sm">${DXF[f]}</span><span class="jp">${rb(e.c[f])}</span>`).join('')}</div></details>`}
@@ -4040,21 +4050,116 @@ dxSheet(`<div class="dh"><b class="dj">${rb(T[idx])}</b></div><p class="sm">Ce m
 document.addEventListener('click',ev=>{try{const t=ev.target,u=t&&t.closest&&t.closest('.u');if(!u||dxBlocked())return;if(u.closest('button,a,input,textarea,.ctl,.opt,.chip,.ecb,.seg,#dicop'))return;if(dxTap(u))ev.stopPropagation()}catch(e){}},true);
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')dxClose()});
 /* --- écran de recherche --- */
-function dxSearch(q){const D=dxBuild(),out=$('dxo');if(!out)return;q=(q||'').trim();DXQ=q;if(!q){out.innerHTML=dxIdle();return}
+function dxSearch(q){const D=dxBuild(),out=$('dxo');if(!out)return;q=(q||'').trim();DXQ=q;if(!JMD&&!JMDERR)bdLoad().then(()=>{if(DXQ===q)dxSearch(q)}).catch(()=>{});if(!q){out.innerHTML=dxIdle();return}
 const rom=/^[a-zA-Z'\-\s]+$/.test(q),kq=rom?r2k(q.replace(/\s+/g,''),true):q,kn=kq.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)),fq=dxNF(q);
 const jp=[],fr=[];D.E.forEach((e,i)=>{const s=e.s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)),r=e.r.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
 let sc=0;if(s===kn||r===kn||e.s===kq)sc=3;else if(r.startsWith(kn)||s.startsWith(kn)||e.s.startsWith(kq))sc=2;else if((kn.length>=2||/[\u4e00-\u9fff]/.test(kq))&&(r.includes(kn)||s.includes(kn)||e.s.includes(kq)))sc=1;if(sc)jp.push([sc,i]);
 const f=dxNF(e.fr);let sf=0;if(f===fq)sf=3;else if(f.startsWith(fq)||f.split(/[\s,;’']+/).includes(fq))sf=2;else if(fq.length>=3&&f.includes(fq))sf=1;if(sf)fr.push([sf,i])});
 const seen=new Set(),res=[...jp.sort((a,b)=>b[0]-a[0]||D.E[a[1]].s.length-D.E[b[1]].s.length),...fr.sort((a,b)=>b[0]-a[0]||D.E[a[1]].s.length-D.E[b[1]].s.length)].filter(x=>{if(seen.has(x[1]))return false;seen.add(x[1]);return true}).slice(0,40);
+const seenB=new Set(res.map(([s,i])=>D.E[i].s+'|'+hira(D.E[i].r))),big=bdSearch(q,kn,kq,fq,seenB),kd1=(JMD&&q.length===1&&!KJ.some(k=>k.k===q)&&JMD.kd[q])?JMD.kd[q]:null;
 const kj=KJ.filter(k=>k.k===q||dxNF(k.fr).split(/[\s,;’']+/).includes(fq)||(fq.length>=4&&dxNF(k.fr).includes(fq))).slice(0,6);
 out.innerHTML=(kj.length?`<h3 class="dxh">Kanji</h3><div class="act" style="margin:0 0 10px">${kj.map(k=>`<button class="dkj" onclick="strokeScreen('${k.k}')"><b class="jpx">${k.k}</b><span class="sm">${k.fr}</span></button>`).join('')}</div>`:'')+
-(res.length?`<h3 class="dxh">Mots</h3>${res.map(([s,i])=>{const e=D.E[i];return `<button class="dr" onclick="dxShowEntry(${i})"><b class="jp">${rb(e.k)}</b><span class="sm">${e.fr}${e.t==='verbe'?' · verbe':''}</span></button>`}).join('')}`:(kj.length?'':'<p class="sm">Aucun résultat. Essaie en kana, en romaji (je le convertis) ou en français.</p>'))+(rom&&kn!==q?`<p class="sm" style="margin-top:8px">Recherche en kana : ${kn}</p>`:'')}
+(kd1?`<div class="smr"><b class="jpx" style="font-size:30px">${q}</b><span>${kd1[0]}</span><span class="sm">${kd1[1]}${kd1[2]?' · '+kd1[2]:''}${kd1[3]?' · '+kd1[3]+' traits':''}</span></div>`:'')+(res.length?`<h3 class="dxh">Mots</h3>${res.map(([s,i])=>{const e=D.E[i];return `<button class="dr" onclick="dxShowEntry(${i})"><b class="jp">${rb(e.k)}</b><span class="sm">${e.fr}${e.t==='verbe'?' · verbe':''}</span></button>`}).join('')}`:'')+(big.length?`<h3 class="dxh">Dictionnaire complet</h3>${big.map(i=>{const e=bdEntry(i);return `<button class="dr" onclick="dxShowBig(${i})"><b class="jp">${rb(e.k)}</b><span class="sm">${e.senses[0]}${e.t==='verbe'?' · verbe':''}${e.common?'':' · peu courant'}</span></button>`}).join('')}`:'')+(!res.length&&!kj.length&&!big.length&&!JMD&&!JMDERR?'<p class="sm">Chargement du dictionnaire complet…</p>':'')+(!res.length&&!kj.length&&!big.length&&(JMD||JMDERR)?'<p class="sm">Aucun résultat. Essaie en kana, en romaji (je le convertis) ou en français.</p>':'')+(rom&&kn!==q?`<p class="sm" style="margin-top:8px">Recherche en kana : ${kn}</p>`:'')}
 let DXQ='';
 function dxIdle(){const D=dxBuild(),n=D.E.length,pool=D.E.filter(e=>e.t==='verbe'||e.t==='mot'),i=dxH(today())%pool.length,w=pool[i],wi=D.E.indexOf(w);
-return `<h3 class="dxh">Mot du jour</h3><button class="dr" onclick="dxShowEntry(${wi})"><b class="jp">${rb(w.k)}</b><span class="sm">${w.fr}</span></button><p class="sm" style="margin-top:14px">${n} mots, verbes (avec toutes leurs formes) et expressions. Pendant les exercices, touche un mot japonais pour voir son sens ; dans une question à répondre, les exemples sont masqués pour ne pas donner la réponse.</p>`}
+return `<h3 class="dxh">Mot du jour</h3><button class="dr" onclick="dxShowEntry(${wi})"><b class="jp">${rb(w.k)}</b><span class="sm">${w.fr}</span></button><p class="sm" style="margin-top:14px">${n} mots choisis pour toi (avec toutes les formes des verbes), plus le dictionnaire complet de 15 000 mots (JMdict français). Pendant les exercices, touche un mot japonais pour voir son sens ; dans une question à répondre, les exemples sont masqués pour ne pas donner la réponse.</p>`}
 function dicoScreen(q){mode='dico';stopAudio();skStop();dxClose();bar.innerHTML='<span>Mini-dico</span><span></span>';pg.style.width='0';
-card.innerHTML=`<p class="h1">Mini-dico</p><p class="sm" style="margin:-6px 0 12px">Cherche en japonais (kana, kanji), en romaji ou en français.</p><input id="dxq" class="dxq" type="search" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Ex. : manger, taberu, 食べる…" aria-label="Rechercher un mot" oninput="dxSearch(this.value)"><div id="dxo" style="margin-top:12px"></div><div class="act" style="margin-top:14px"><button onclick="flip(home)">Retour</button></div>`;
+card.innerHTML=`<p class="h1">Mini-dico</p><p class="sm" style="margin:-6px 0 12px">Cherche en japonais (kana, kanji), en romaji ou en français.</p><input id="dxq" class="dxq" type="search" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Ex. : manger, taberu, 食べる…" aria-label="Rechercher un mot" oninput="dxSearch(this.value)"><div id="dxo" style="margin-top:12px"></div><p class="sm" style="margin-top:16px">Sources : <b>JMdict</b> et <b>KANJIDIC2</b> © Groupe EDRDG, licence <a href="https://www.edrdg.org/edrdg/licence.html" target="_blank" rel="noopener">CC BY-SA 4.0</a> ; définitions en français issues des contributeurs de JMdict.</p><div class="act" style="margin-top:14px"><button onclick="flip(home)">Retour</button></div>`;
 const i=$('dxq');if(i&&q){i.value=q}dxSearch(q||'');if(i&&!q){try{i.focus()}catch(e){}}}
+
+/* ===================== Dictionnaire étendu (JMdict français + KANJIDIC2) et traduction mot à mot ===================== */
+let JMD=null,JMDP=null,JMDERR=0;
+const hira=s=>(s||'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const isKanaOnly=s=>/^[ぁ-ゟ゠-ヿー]+$/.test(s);
+function bdLoad(){if(JMD)return Promise.resolve(JMD);if(!JMDP)JMDP=Promise.all([fetch('dict.json').then(r=>{if(!r.ok)throw new Error('dict '+r.status);return r.json()}),fetch('kdic.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([rows,kd])=>{bdIndex(rows,kd);JMDERR=0;try{glApply()}catch(e){}return JMD}).catch(e=>{JMDP=null;JMDERR=1;throw e});return JMDP}
+function bdIndex(rows,kd){const K=new Map(),R=new Map(),nf=new Array(rows.length);
+rows.forEach((r,i)=>{r[0].split('|').forEach(s=>{if(s){let a=K.get(s);if(!a)K.set(s,a=[]);a.push(i)}});r[1].split('|').forEach(s=>{const h=hira(s);let a=R.get(h);if(!a)R.set(h,a=[]);if(a[a.length-1]!==i)a.push(i)});nf[i]=dxNF(r[3])});JMD={rows,K,R,nf,kd:kd||{}}}
+const JMDPOS={v1:'verbe (groupe 2)','v1-s':'verbe (groupe 2)',vk:'verbe irrégulier (来る)',vs:'nom + する (verbe)','vs-i':'verbe en する','vs-s':'verbe en する','vs-c':'verbe en する',vz:'verbe (groupe 2)','adj-i':'adjectif en い','adj-ix':'adjectif en い','adj-na':'adjectif en な','adj-no':'nom / adjectif (+ の)','adj-pn':'adjectif (devant un nom)',adv:'adverbe','adv-to':'adverbe (+ と)',n:'nom',prt:'particule',conj:'conjonction',int:'interjection',exp:'expression',pn:'pronom',ctr:'compteur',num:'nombre',pref:'préfixe',suf:'suffixe','aux-v':'verbe auxiliaire','aux-adj':'adjectif auxiliaire',cop:'copule','n-adv':'nom adverbial','n-t':'nom (temps)'};
+function bdPosTxt(p){const o=[];(p||'').split(',').forEach(c=>{const t=c.startsWith('v5')?'verbe (groupe 1)':JMDPOS[c];if(t&&!o.includes(t))o.push(t)});return o.slice(0,2).join(' · ')}
+function bdIsVerb(p){return /(^|,)(v1|v5|vk|vs-i|vs-s|vs-c|vz)/.test(p||'')}
+function bdFuri(s,r){if(!/[\u4e00-\u9fff々]/.test(s)||!r)return s;r=hira(r);let pre='',suf='',core=s;const m1=s.match(/^[ぁ-ゟー]+/);if(m1&&r.startsWith(m1[0])){pre=m1[0];core=core.slice(pre.length);r=r.slice(pre.length)}const m2=core.match(/[ぁ-ゟー]+$/);if(m2&&r.endsWith(m2[0])&&r.length>m2[0].length){suf=m2[0];core=core.slice(0,-suf.length);r=r.slice(0,-suf.length)}
+if(/[ぁ-ゟー]/.test(core))return s+'('+hira(r)+')';return pre+core+'('+r+')'+suf}
+function bdEntry(i,form){const r=JMD.rows[i],ks=r[0]?r[0].split('|'):[],rs=r[1].split('|'),surf=ks[0]||rs[0],yomi=rs[0];return{big:1,i,k:bdFuri(surf,yomi),s:surf,r:yomi,rs,ks,fr:r[3],senses:r[3].split(' ; '),pos:r[2],t:bdIsVerb(r[2])?'verbe':'mot',common:r[4]&1,usuk:!!(r[4]&2),form}}
+const JMDPK={'v1':['v1','v1-s'],'vk':['vk'],'vs':['vs','vs-i','vs-s','vs-c'],'adj-i':['adj-i','adj-ix'],'v5u':['v5u','v5u-s'],'v5k':['v5k','v5k-s'],'v5g':['v5g'],'v5s':['v5s'],'v5t':['v5t'],'v5n':['v5n'],'v5b':['v5b'],'v5m':['v5m'],'v5r':['v5r','v5r-i','v5aru']};
+function bdPosOK(row,kinds){const ps=row[2].split(',');return kinds.some(k=>(JMDPK[k]||[k]).some(c=>ps.includes(c)))}
+const JMDI={'い':'う','き':'く','ぎ':'ぐ','し':'す','ち':'つ','に':'ぬ','び':'ぶ','み':'む','り':'る'},JMDA={'わ':'う','か':'く','が':'ぐ','さ':'す','た':'つ','な':'ぬ','ば':'ぶ','ま':'む','ら':'る'},JMDE={'え':'う','け':'く','げ':'ぐ','せ':'す','て':'つ','ね':'ぬ','べ':'ぶ','め':'む','れ':'る'};
+const JMDV={'う':'v5u','く':'v5k','ぐ':'v5g','す':'v5s','つ':'v5t','ぬ':'v5n','ぶ':'v5b','む':'v5m','る':'v5r'};
+const JMDFT={pol:'forme polie',poln:'polie négative',past:'polie passée',pastn:'polie passée négative',vol:'invitation (ましょう)',te:'forme en て',ta:'passé court (た)',nai:'négatif court (ない)',naka:'passé négatif (なかった)',tai:'« vouloir » (たい)',taku:'« ne pas vouloir » (たくない)',pot:'potentiel ou passif',aku:'négatif (くない)',akatta:'passé (かった)',akute:'forme en くて',aku_adv:'adverbe (く)',sa:'nom d’adjectif (さ)',suru:'verbe en する'};
+const JMDFS={pol:'(poli)',poln:'(poli, nég.)',past:'(poli, passé)',pastn:'(poli, passé nég.)',vol:'(faisons)',te:'(forme en て)',ta:'(passé)',nai:'(négatif)',naka:'(passé nég.)',tai:'(vouloir)',taku:'(ne pas vouloir)',pot:'(potentiel)',aku:'(négatif)',akatta:'(passé)',akute:'(forme en て)',aku_adv:'(adverbe)',sa:'(nom en さ)',suru:''};
+function bdDeinfl(s){const out=[];const add=(base,form,pos)=>{if(base&&base!==s)out.push({base,form,pos})};
+const stemRules=(t,form)=>{if(!t)return;add(t+'る',form,['v1']);if(JMDI[t.slice(-1)])add(t.slice(0,-1)+JMDI[t.slice(-1)],form,[JMDV[JMDI[t.slice(-1)]]]);if(t==='し')add('する',form,['vs']);if(t==='き'||t==='来')add('くる',form,['vk']),add('来る',form,['vk']);if(t.endsWith('し')&&t.length>1)add(t.slice(0,-1),'suru',['vs']);if(t.endsWith('来')||t.endsWith('き')){}};
+[['ませんでした','pastn'],['ました','past'],['ません','poln'],['ましょう','vol'],['ます','pol']].forEach(([x,f])=>{if(s.endsWith(x))stemRules(s.slice(0,-x.length),f)});
+[['たくなかった','taku'],['たくない','taku'],['たい','tai']].forEach(([x,f])=>{if(s.endsWith(x))stemRules(s.slice(0,-x.length),f)});
+[['なかった','naka'],['ない','nai']].forEach(([x,f])=>{if(s.endsWith(x)){const t=s.slice(0,-x.length);if(!t)return;add(t+'る',f,['v1']);if(JMDA[t.slice(-1)])add(t.slice(0,-1)+JMDA[t.slice(-1)],f,[JMDV[JMDA[t.slice(-1)]]]);if(t==='し')add('する',f,['vs']);if(t==='こ'||t==='来')add('くる',f,['vk']),add('来る',f,['vk']);if(t.endsWith('し')&&t.length>1)add(t.slice(0,-1),'suru',['vs'])}});
+[['て','ta','te'],['で','da','te'],['た','ta','ta'],['だ','da','ta']].forEach(([x,k,f])=>{if(!s.endsWith(x))return;const t=s.slice(0,-1),vo=x==='て'||x==='た';if(!t)return;
+ if(vo){if(t.endsWith('っ')){const b=t.slice(0,-1);if(b.endsWith('行'))add(b+'く',f,['v5k']);['う','つ','る'].forEach(e=>add(b+e,f,[JMDV[e]]))}
+  if(t.endsWith('い')){const b=t.slice(0,-1);add(b+'く',f,['v5k']);add(t+'る',f,['v1'])}
+  if(t.endsWith('し')){const b=t.slice(0,-1);add(b+'す',f,['v5s']);if(!b)add('する',f,['vs']);if(b)add(b,'suru',['vs']);add(t+'る',f,['v1'])}
+  if(t==='き'||t==='来'||t.endsWith('来'))add(t.endsWith('来')?t.slice(0,-1)+'来る':'くる',f,['vk']);add(t+'る',f,['v1'])}
+ else{if(t.endsWith('ん')){const b=t.slice(0,-1);['ぬ','ぶ','む'].forEach(e=>add(b+e,f,[JMDV[e]]))}
+  if(t.endsWith('い')){const b=t.slice(0,-1);add(b+'ぐ',f,['v5g']);add(t+'る',f,['v1'])}}});
+if(s.endsWith('る')&&s.length>2&&JMDE[s.slice(-2,-1)])add(s.slice(0,-2)+JMDE[s.slice(-2,-1)],'pot',[JMDV[JMDE[s.slice(-2,-1)]]]);
+if(s.endsWith('られる')&&s.length>3)add(s.slice(0,-3)+'る','pot',['v1']);
+[['くなかった','akatta'],['くない','aku'],['かった','akatta'],['くて','akute'],['く','aku_adv'],['さ','sa']].forEach(([x,f])=>{if(s.endsWith(x)&&s.length>x.length){const t=s.slice(0,-x.length);add(t+'い',f,['adj-i']);if(t==='よ')add('いい',f,['adj-i'])}});
+return out}
+function bdScore(row){return((row[4]&2)?2:0)+((row[4]&1)?1:0)}
+function bdFind(plain,rd){if(!JMD)return[];let out=(JMD.K.get(plain)||[]).slice();if(!out.length&&isKanaOnly(plain))out=(JMD.R.get(hira(plain))||[]).slice();
+if(rd&&out.length>1){const h=hira(rd.replace(/[^ぁ-ゟ゠-ヿー]/g,''));const f=out.filter(i=>JMD.rows[i][1].split('|').some(r=>hira(r)===h));if(f.length)out=f}
+if(isKanaOnly(plain)&&out.length>1)out.sort((a,b)=>bdScore(JMD.rows[b])-bdScore(JMD.rows[a]));return out}
+function bdLookup(chunk){if(!JMD)return null;chunk=chunk.replace(/[、。！？!?,.\s]+$/,'');const plain=chunk.replace(/\([^)]*\)/g,''),rd=chunk.replace(/[\u4e00-\u9fff々]+\(([^)]*)\)/g,'$1');if(!plain)return null;
+let c=bdFind(plain,rd);if(c.length)return{c,form:null,base:plain};
+for(const d of bdDeinfl(plain)){const cc=bdFind(d.base,null).filter(i=>bdPosOK(JMD.rows[i],d.pos));if(cc.length)return{c:cc,form:d.form,base:d.base}}return null}
+/* adaptateur : même forme de résultat que le dico intégré */
+function bdAsLook(chunk){const r=bdLookup(chunk);if(!r)return null;const e=bdEntry(r.c[0],r.form);e.alts=r.c.slice(1,4).map(i=>bdEntry(i));return{e,form:null,formTxt:r.form?(JMDFT[r.form]||r.form):'',bigForm:r.form}}
+function dxLook(chunk){return dxLook0(chunk)||bdAsLook(chunk)}
+function bdKanjiInfo(s){const ks=[...new Set([...s].filter(c=>/[\u4e00-\u9fff々]/.test(c)))];if(!ks.length)return'';
+const rows=ks.map(c=>{const k=KJ.find(x=>x.k===c),d=JMD&&JMD.kd[c];let fr,on,kun,n=0;if(k){fr=k.fr;on=k.on;kun=k.kun;n=1}else if(d){fr=d[0];on=d[1];kun=d[2]}else return `<div class="kji"><b class="jpx">${c}</b><span class="sm">Pas de définition française pour ce kanji.</span></div>`;
+return `<div class="kji"><b class="jpx">${c}</b><span>${fr}<br><span class="sm">${on&&on!=='—'?on:''}${kun&&kun!=='—'?' · '+kun:''}${d&&d[3]?' · '+d[3]+' traits':''}</span></span>${n?`<button class="ib" aria-label="Ordre des traits de ${c}" onclick="dxClose();strokeScreen('${c}')">✍</button>`:''}</div>`}).join('');return `<h5 class="dxh">Kanji de ce mot</h5>${rows}`}
+function bdEntryHtml(r,showEx){const e=r.e,sn=e.senses||[e.fr];let h=`<div class="dh"><b class="dj">${rb(e.k)}</b></div>`;
+h+=`<ol class="dsn">${sn.slice(0,5).map(s=>`<li>${s}</li>`).join('')}</ol>`;
+const bf=r.bigForm||e.form;h+=`<p class="sm" style="margin:0 0 6px">${bdPosTxt(e.pos)||'mot'}${bf?` · <b>${rb(r.e.k.replace(/\([^)]*\)/g,'')===r.e.s?r.e.k:r.e.k)}</b> forme de base${r.formTxt?` · mot lu : ${r.formTxt}`:''}`:''}${!e.common?' · mot peu courant':''}</p>`;
+if(e.ks&&e.ks.length>1||e.rs&&e.rs.length>1)h+=`<p class="sm" style="margin:0 0 6px">Autres écritures : ${[...(e.ks||[]).slice(1),...(e.rs||[]).slice(e.ks&&e.ks.length?0:1)].filter(x=>x&&x!==e.s).join('、')}</p>`;
+h+=`<div class="act" style="margin:8px 0 0"><button class="on" onclick="playKana('${hira(e.r).replace(/'/g,'')}')">▶ Écouter</button><button onclick="dxClose();dicoScreen('${(e.s||'').replace(/'/g,'')}')">Voir dans le dico</button></div>`;
+if(r.alts&&r.alts.length)h+=`<h5 class="dxh">Autres mots possibles</h5>${r.alts.map(a=>`<button class="dr" onclick="dxShowBig(${a.i})"><b class="jp">${rb(a.k)}</b><span class="sm">${a.senses[0]}</span></button>`).join('')}`;
+h+=bdKanjiInfo(e.s);
+if(showEx){const ex=dxExamples({t:e.t,k:e.k,s:e.s});if(ex.length)h+=`<h5 class="dxh">Exemples</h5>${ex.map(x=>`<p class="jp" style="margin:0">${rb(x.fu)}</p><p class="sm" style="margin:0 0 6px">= ${x.fr}</p>`).join('')}`}
+return h}
+function bdExtra(e){if(!JMD||!e||!e.s)return'';const c=bdFind(e.s,e.r);let h='';if(c.length){const x=bdEntry(c[0]);h+=`<h5 class="dxh">Dictionnaire complet</h5><ol class="dsn">${x.senses.slice(0,4).map(s=>`<li>${s}</li>`).join('')}</ol><p class="sm" style="margin:0 0 4px">${bdPosTxt(x.pos)||'mot'}</p>`}return h+bdKanjiInfo(e.s)}
+function dxEntryHtml(r,showEx){if(r.e&&r.e.big)return bdEntryHtml(r,showEx);const h=dxEntryHtml0(r,showEx);if(r.p||!r.e)return h;const ex=bdExtra(r.e);if(!ex)return h;const i=h.indexOf('<h5 class="dxh">Exemples</h5>');return i>0?h.slice(0,i)+ex+h.slice(i):h+ex}
+function dxShowBig(i){if(!JMD)return;dxSheet(bdEntryHtml({e:bdEntry(i)},mode!=='front'))}
+/* ---------- recherche : mots du dico intégré puis JMdict ---------- */
+function bdSearch(q,kn,kq,fq,seenSet){if(!JMD)return[];const out=[],rows=JMD.rows;const exactK=JMD.K.get(kq)||[],exactR=JMD.R.get(hira(kn))||[];
+const sc=new Map();const bump=(i,v)=>{if(!sc.has(i)||sc.get(i)<v)sc.set(i,v)};exactK.forEach(i=>bump(i,100));exactR.forEach(i=>bump(i,95));
+const hq=hira(kn),mk=hq.length>=2||/[\u4e00-\u9fff]/.test(kq);
+for(let i=0;i<rows.length;i++){const r=rows[i];let v=0;
+ if(mk){for(const s of r[1].split('|')){const h=hira(s);if(h.startsWith(hq)){v=Math.max(v,60-Math.min(30,h.length-hq.length))}else if(hq.length>=2&&h.includes(hq))v=Math.max(v,25)}
+  if(r[0]&&(r[0].includes(kq)))v=Math.max(v,r[0].split('|').some(s=>s.startsWith(kq))?55:35)}
+ if(fq.length>=2){const f=JMD.nf[i];if(f===fq)v=Math.max(v,90);else if(new RegExp('(^|[ ,;\'’])'+fq.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(f))v=Math.max(v,fq.length>=4?50:40);else if(fq.length>=4&&f.includes(fq))v=Math.max(v,20)}
+ if(v)bump(i,v+(r[4]&1?5:0))}
+return[...sc.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0]).filter(i=>!seenSet.has(rows[i][0].split('|')[0]+'|'+hira(rows[i][1].split('|')[0]))).slice(0,50)}
+/* ---------- mot à mot : une traduction sous chaque phrase japonaise ---------- */
+const GLP={'は':'(thème)','が':'(sujet)','を':'(objet)','に':'à, dans','で':'à, avec','へ':'vers','と':'et, avec','も':'aussi','の':'de','か':'?','ね':'n’est-ce pas','よ':'(insiste)','や':'et','から':'depuis, parce que','まで':'jusqu’à','より':'que (comparaison)','ので':'comme, car','けど':'mais','でも':'mais, même','だけ':'seulement','しか':'ne… que','ぐらい':'environ','くらい':'environ','ずつ':'chacun','です':'est','でした':'était','ではありません':'n’est pas','じゃありません':'n’est pas','でしょう':'n’est-ce pas ?','ます':'(poli)','ました':'(poli, passé)','ません':'(poli, nég.)','ませんでした':'(poli, passé nég.)','ませんか':'voulez-vous… ?','ましょう':'faisons…','ください':'s’il vous plaît','たい':'vouloir','ない':'(négatif)','って':'(cite)','だ':'est','な':'(adj.)','ね。':'n’est-ce pas'};
+function glShort(r){if(r.p)return GLP[r.s]||'';const e=r.e;let g=e.big?(e.senses[0]||'').split(', ')[0]:e.fr;g=(g||'').replace(/\s+/g,' ');if(g.length>26)g=g.slice(0,24).replace(/[ ,;]+\S*$/,'')+'…';
+if(e.big&&e.alts&&e.alts.length&&isKanaOnly(e.s)&&!e.usuk){const g2=(e.alts[0].senses[0]||'').split(', ')[0];if(g2&&g2!==g&&g.length+g2.length<30)g+=' / '+g2}
+const f=r.bigForm?JMDFS[r.bigForm]:(r.form?(JMDFS[r.form]||''):'');return g+(f?' '+f:'')}
+function glLook(txt,len,seg){const plain=txt.replace(/\([^)]*\)/g,'');if(/^[ぁ-ゟ゠-ヿー]$/.test(plain)){return GLP[plain]?{p:1,s:plain,txt,g:GLP[plain]}:null}
+if(PARTD[plain]&&isKanaOnly(plain)){return {p:1,s:plain,txt,g:GLP[plain]||PARTD[plain][1].split('.')[0].slice(0,26)}}
+let r=null;try{r=dxLook(txt)}catch(e){r=null}if(!r)return null;if(r.e&&r.e.big&&isKanaOnly(plain)){if(plain.length<=2&&!r.e.common&&!r.e.usuk)return null}
+const g=glShort(r);if(!g)return null;return{txt,g,r}}
+function glTokens(text){const re=/([\u4e00-\u9fff々]+(?:\([^)]*\))?)|([ぁ-ゟ゠-ヿー])|(\S)/g,atoms=[];let m;while((m=re.exec(text))){atoms.push(m[1]?{s:m[1],t:'k'}:m[2]?{s:m[2],t:'a'}:{s:m[3],t:'o'})}
+const toks=[];for(let i=0;i<atoms.length;){if(atoms[i].t==='o'){i++;continue}let hit=null;
+ for(let len=Math.min(10,atoms.length-i);len>=1;len--){const seg=atoms.slice(i,i+len);if(seg.some(a=>a.t==='o'))continue;const txt=seg.map(a=>a.s).join(''),r=glLook(txt,len,seg);if(r){hit={len,r};break}}
+ if(hit){toks.push(hit.r);i+=hit.len}else i++}return toks}
+function glHtml(text){const toks=glTokens(text);if(!toks.length)return'';return toks.map(t=>`<button class="gk${t.p?' p':''}" data-w="${t.txt.replace(/"/g,'')}" aria-label="${t.txt.replace(/\([^)]*\)/g,'')} : ${t.g}"><b class="jp">${rb(t.txt)}</b><i>${t.g}</i></button>`).join('')}
+function glOn(){return !!lkAp().gl&&!/^ex/.test(mode)}
+function glApply(){try{const root=document.getElementById('card');if(!root)return;root.querySelectorAll('.gl[data-gl]').forEach(x=>{if(!glOn())x.remove()});root.querySelectorAll('.jp[data-glo]').forEach(x=>{if(!glOn())x.removeAttribute('data-glo')});
+if(!glOn())return;root.querySelectorAll('.jp').forEach(el=>{if(el.dataset.glo)return;if(el.closest('button,.opt,.chip,.ctl,.seg,.gl,#dicop,.bub.u,.fpv,.tgl'))return;const txt=el.textContent;if((txt.match(/[\u3040-\u30ff\u4e00-\u9fff]/g)||[]).length<2)return;
+ const h=glHtml(txt);if(!h)return;el.dataset.glo='1';const d=document.createElement('div');d.className='gl';d.setAttribute('data-gl','1');d.setAttribute('aria-label','Traduction mot à mot');d.innerHTML=h;el.after(d)})}catch(e){}}
+function glChip(b){const w=b.getAttribute('data-w');if(!w)return;const r=(typeof dxLook==='function')&&dxLook(w);if(r&&(r.e||r.p)){dxSheet(dxEntryHtml(r,mode!=='front'))}else{const p=w.replace(/\([^)]*\)/g,'');if(PARTD[p])dxSheet(dxEntryHtml({p:PARTD[p],s:p}))}}
+document.addEventListener('click',ev=>{try{const b=ev.target&&ev.target.closest&&ev.target.closest('.gk');if(b){ev.stopPropagation();glChip(b)}}catch(e){}},true);
+function togGl(){const a=lkAp();a.gl=a.gl?0:1;sv();glRefresh();glBtn();if(a.gl&&!JMD)bdLoad().catch(()=>{});toast(a.gl?'Mot à mot activé : la traduction de chaque mot s’affiche sous les phrases.':'Mot à mot désactivé.')}
+function glRefresh(){try{document.querySelectorAll('#card .gl[data-gl]').forEach(x=>x.remove());document.querySelectorAll('#card .jp[data-glo]').forEach(x=>x.removeAttribute('data-glo'))}catch(e){}glApply()}
+function glBtn(){try{const b=$('glb');if(!b)return;const on=!!lkAp().gl;b.textContent='Mot à mot : '+(on?'oui':'non');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')}catch(e){}}
 
 /* ===================== Séance intelligente : 10 questions choisies selon tes erreurs et tes points faibles ===================== */
 let SMART=null;
@@ -4169,7 +4274,7 @@ nodes.forEach(nd=>{const p=nd.parentNode;if(!p||(p.closest&&p.closest('.fu,.inp,
 const f=document.createDocumentFragment();let last=0,m;while((m=FU_RE.exec(t))){if(m.index>last)f.appendChild(document.createTextNode(t.slice(last,m.index)));const w=document.createElement('span');w.className='fw';w.appendChild(document.createTextNode(m[1]));const fu=document.createElement('span');fu.className='fu';fu.textContent='('+m[2]+')';w.appendChild(fu);f.appendChild(w);last=m.index+m[0].length}
 if(last<t.length)f.appendChild(document.createTextNode(t.slice(last)));p.replaceChild(f,nd)})}
 document.addEventListener('click',ev=>{try{if(!S.fh)return;const t=ev.target,w=t&&t.closest&&t.closest('.u,.tap,.fw');if(w&&w.querySelector&&w.querySelector('.fu'))w.classList.toggle('sh')}catch(e){}},true);
-function enhance(){enhance0();try{document.documentElement.setAttribute('data-m',mode)}catch(e){}try{tapify()}catch(e){}try{wrapFu()}catch(e){}try{const q=(typeof Q!=='undefined'&&Q)?Q[cx]:null;if(mode==='front'&&q&&q.big&&card.querySelectorAll)card.querySelectorAll('.opt').forEach(b=>{b.style.fontSize='34px'});if(mode==='front'&&q&&q.ecText&&!q.ecAuto){q.ecAuto=1;setTimeout(()=>{try{ecPlay()}catch(e){}},450)}}catch(e){}}
+function enhance(){enhance0();try{document.documentElement.setAttribute('data-m',mode)}catch(e){}try{tapify()}catch(e){}try{wrapFu()}catch(e){}try{glApply()}catch(e){}try{const q=(typeof Q!=='undefined'&&Q)?Q[cx]:null;if(mode==='front'&&q&&q.big&&card.querySelectorAll)card.querySelectorAll('.opt').forEach(b=>{b.style.fontSize='34px'});if(mode==='front'&&q&&q.ecText&&!q.ecAuto){q.ecAuto=1;setTimeout(()=>{try{ecPlay()}catch(e){}},450)}}catch(e){}}
 
 /* ---------- (c) Signalement d’une réponse (aucun point accordé) ---------- */
 function reportAns(b){const q=q2(),r=res[cx];if(!r||r.ok||!r.typed)return;S.rep=S.rep||[];
@@ -4234,7 +4339,7 @@ document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.setAttribute('c
 function lkBtn(){try{const b=$('thb');if(!b)return;const dk=!!LK_TH[lkResolve()].dk;b.textContent=dk?'☀':'☾';b.setAttribute('aria-label',dk?'Passer en mode clair':'Passer en mode sombre');b.title=dk?'Mode clair':'Mode sombre'}catch(e){}}
 function thQuick(){const a=lkAp(),t=lkResolve(),dk=!!LK_TH[t].dk;if(dk){if(!a.dk||a.dk!==t)a.dk=t;a.th=(a.lt&&LK_TH[a.lt]&&!LK_TH[a.lt].dk)?a.lt:'washi'}else{a.lt=t;a.th=(a.dk&&LK_TH[a.dk]&&LK_TH[a.dk].dk)?a.dk:'yoru'}sv();lookApply();if(mode==='look')lkRefresh()}
 function lkSet(k,v){lkAp()[k]=v;sv();lookApply();lkRefresh()}
-function lkTog(k,dflt){const a=lkAp(),cur=a[k]===undefined?dflt:a[k];a[k]=cur?0:1;sv();lookApply();lkRefresh()}
+function lkTog(k,dflt){const a=lkAp(),cur=a[k]===undefined?dflt:a[k];a[k]=cur?0:1;sv();lookApply();if(k==='gl'){glBtn();if(a.gl&&!JMD)bdLoad().catch(()=>{})}lkRefresh()}
 function lkRefresh(){const y=window.scrollY||0;lookScreen();try{window.scrollTo(0,y)}catch(e){}}
 function lookScreen(){mode='look';stopAudio();bar.innerHTML='<span>Apparence</span><span></span>';pg.style.width='0';const a=lkAp(),cur=a.th||'washi',dkNow=!!LK_TH[lkResolve()].dk;
 const tc=(k,t)=>`<button class="thc" aria-pressed="${cur===k}" onclick="lkSet('th','${k}')"><div class="thp" style="background:${t.bg}"><i style="background:${t.s2};border:1px solid ${t.bd}"></i><i style="background:${t.ac}"></i></div><div class="thn"><b>${t.n}</b><span>${t.fr} · ${t.desc}</span></div></button>`;
@@ -4253,6 +4358,7 @@ ${tg('zen',0,'Mode concentration','Cache la barre de voix et les compteurs penda
 ${tg('mo',1,'Animations','Transitions douces. Désactivées automatiquement si ton appareil demande moins de mouvement.')}
 ${tg('fx',1,'Tampon et confettis','Un tampon « 正 » à chaque bonne réponse, des confettis pour une belle série.')}
 ${tg('pe',0,'Pétales de cerisier','Quelques pétales qui tombent doucement en arrière-plan.')}
+${tg('gl',0,'Mot à mot','Affiche la traduction de chaque mot sous les phrases japonaises (réglable aussi avec le bouton « Mot à mot » en haut de l’écran).')}
 ${tg('dc',1,'Dico au toucher','Touche un mot japonais dans un exercice pour voir son sens. Désactivé pendant les examens blancs.')}</div>
 <div class="sec"><h3>Aperçu</h3><div class="ver ok">✓ Bonne réponse : 猫(ねこ)は « chat ».</div><button class="opt">Une option de réponse</button><button class="opt sel">Option choisie</button><div class="act"><button class="on">Action principale</button><button>Action secondaire</button></div></div>
 <div class="act"><button onclick="flip(home)">Retour</button></div>`;try{enhance()}catch(e){}}
@@ -4295,7 +4401,7 @@ const P=Array.from({length:16},()=>({x:Math.random()*W,y:Math.random()*H,r:5+Mat
 const f=t=>{if(st.stop)return;requestAnimationFrame(f);if(document.hidden||t-last<33)return;last=t;x.clearRect(0,0,W,H);const dk=document.documentElement.classList.contains('dk');P.forEach(p=>{p.y+=p.vy;p.ph+=.02;p.x+=Math.sin(p.ph)*.7+.25;p.a+=p.va;if(p.y>H+12){p.y=-12;p.x=Math.random()*W}if(p.x>W+12)p.x=-12;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.globalAlpha=dk?.35:.5;x.fillStyle=dk?'#f0a1bd':'#f2a9bf';x.beginPath();x.ellipse(0,0,p.r,p.r*.55,0,0,6.28);x.fill();x.restore()})};requestAnimationFrame(f)}catch(e){}}
 
 /* ---------- Démarrage : thème, hors-ligne, installation ---------- */
-function lkInit(){try{lookApply();
+function lkInit(){try{lookApply();glBtn();setTimeout(()=>{try{if(!(navigator.connection&&navigator.connection.saveData))bdLoad().catch(()=>{})}catch(e){}},4000);
 if('serviceWorker' in navigator&&window.isSecureContext&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 addEventListener('offline',()=>toast('Hors ligne : tout fonctionne, la synchro reprendra au retour du réseau.'));
 addEventListener('online',()=>{toast('De retour en ligne.');try{syncNow(true)}catch(e){}});
