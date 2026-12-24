@@ -313,6 +313,8 @@ table.ext{width:100%;border-collapse:collapse;margin:12px 0}table.ext td{padding
 .tq{border-bottom:2px dotted var(--ac,currentColor)}.txl{margin:12px 0 2px}.jpx.txl{font-size:20px}
 .txg{margin:0 0 6px}.txg summary{font-size:13px;opacity:.85;cursor:pointer}
 .tqa{border-bottom:1px dotted var(--ac,currentColor)}.txw{margin:2px 0 4px}
+.drw{display:flex;justify-content:center}.drw canvas{width:100%;max-width:340px;aspect-ratio:1/1;background:var(--inb);border:1px solid var(--bd,rgba(128,128,128,.4));border-radius:16px;touch-action:none;cursor:crosshair}
+.krg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.krb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:14px;min-height:72px}.krb .jpx{font-size:28px;line-height:1.1}.krb .sm{font-size:11px;text-align:center;line-height:1.2}
 
 /* thèmes (générés par themes.py) */
 :root{--bg:#f5f1e8;--s2:#fffdf9;--bd:#e8e0cf;--bd2:#c9bda4;--t1:#2a2622;--t2:#645c50;--okb:#e4efdf;--okt:#2a5925;--kob:#f8e3de;--kot:#8a2a1e;--inb:#e8edf5;--int:#264a7c;--ac:#b3382a;--ac2:#9a2f23;--acs:#f7e4e0;--onac:#ffffff;--gold:#b8860b;--sh:0 1px 2px rgba(50,35,10,.06),0 8px 24px rgba(50,35,10,.07);--seal:#c23b2b}
@@ -1418,7 +1420,7 @@ function goMiss(){const out=[];(S.miss||[]).slice(0,15).forEach(m=>{if(m.k==='u'
 function redo(){const w=Q.filter((q,i)=>res[i]&&!res[i].ok).map(q=>q.sp);if(!w.length)return toast('Aucune erreur dans cette série');startList(w)}
 function sc(){return res.filter(r=>r&&r.ok).length}
 function head(t){bar.innerHTML=`<span>${t}</span><span>Score : ${sc()} sur ${res.filter(Boolean).length}</span>`}
-function flip(f){stopAudio();card.classList.add('flip');setTimeout(()=>{f();card.classList.remove('flip');window.scrollTo(0,0)},220)}
+let FLIPT=0;function flip(f){stopAudio();const t=++FLIPT;card.classList.add('flip');setTimeout(()=>{if(t!==FLIPT)return;f();card.classList.remove('flip');window.scrollTo(0,0)},220)}
 function fb(ok,k){if(k!==undefined){const bs=[...card.querySelectorAll('button.opt')];if(bs[k])bs[k].classList.add(ok?'right':'wrong');const ci=Q[cx].opts?Q[cx].opts.findIndex(o=>o.ok):-1;if(!ok&&bs[ci])bs[ci].classList.add('right')}card.classList.add(ok?'glow':'shake');setTimeout(()=>card.classList.remove('glow','shake'),700);sfx(ok?'ok':'ko');try{navigator.vibrate&&navigator.vibrate(ok?25:[50,40,50])}catch(e){}}
 function front(){mode='front';lock=false;cx=ord[p];const q=Q[cx];head(`Question ${p+1} sur ${ord.length}`);pg.style.width=(p/ord.length*100)+'%';let h=q.p;
 if(q.type==='choice')h+=q.opts.map((o,k)=>`<button class="opt ${/[\u3040-\u30ff\u4e00-\u9fff]/.test(o.t)?'jp':''}" onclick="subChoice(${k})">${o.t}</button>`).join('');
@@ -3194,7 +3196,7 @@ function snU(p){const su=S.seenU||{};if(p.k==='t'){const x=T.find(z=>z[0]===p.id
 Object.keys(TN).forEach(t=>{if(!U[t])U[t]=[]});
 const fpc=v=>v.toFixed(1).replace('.',',');
 function hdr(){const g=S.g,p=jlpt(),w=Math.max(0,Math.min(100,p[5][0]));
-$('hd').innerHTML=`<div class="hdr"><div class="tt"><div class="ttl">ヴィンセントの<ruby>日本語<rt>にほんご</rt></ruby></div></div><div class="hb"><button class="ib" aria-label="Accueil" title="Accueil" onclick="flip(home)">⌂</button><button class="ib" aria-label="Menu" aria-expanded="${S.menu?'true':'false'}" title="Menu" onclick="menu()">${S.menu?'✕':'☰'}</button></div></div><div class="st"><span class="sc" title="Couverture du programme N5"><i>N5</i> ${fpc(p[5][0])} %</span><span class="sc" title="Couverture du programme N4"><i>N4</i> ${fpc(p[4][0])} %</span><span class="sc" title="Couverture du programme N3"><i>N3</i> ${fpc(p[3][0])} %</span><span class="sc" title="Jours d’affilée">🔥 ${g.streak||0} j</span><span class="sc" title="Questions du jour">🎯 ${Math.min(g.dq,g.goal)}/${g.goal}</span><span class="sc" title="Temps de travail actif du jour"><span id="tgl">${tmLine()}</span></span></div><div class="xp"><i style="width:${w}%"></i></div>${S.menu?`<div class="mn"><button onclick="S.menu=0;hdr();flip(shadow)">Écoute-répète</button><button onclick="S.menu=0;hdr();flip(exHome)">試験 · Examen blanc</button><button onclick="S.menu=0;hdr();flip(talkHome)">Discussion</button><button onclick="S.menu=0;hdr();flip(kanjiList)">Kanji (N5 à N3)</button><button onclick="S.menu=0;hdr();flip(rulesIndex)">Règles de grammaire</button><button onclick="S.menu=0;hdr();flip(kanaTable)">Révision : kana</button><button onclick="S.menu=0;hdr();flip(methods)">Méthodes (sources)</button><button onclick="S.menu=0;hdr();flip(smartScreen)">Séance intelligente</button><button onclick="S.menu=0;hdr();flip(mwScreen)">Mes mots${typeof mwBadge==='function'?mwBadge():''}</button><button onclick="S.menu=0;hdr();flip(txScreen)">Lire un texte</button><button onclick="S.menu=0;hdr();flip(dicoScreen)">Mini-dico</button><button onclick="S.menu=0;hdr();flip(statsScreen)">Mes statistiques</button><button onclick="S.menu=0;hdr();flip(lookScreen)">Apparence</button><button onclick="S.menu=0;hdr();flip(remindScreen)">Rappel quotidien</button><button onclick="S.menu=0;hdr();flip(syncScreen)">Synchronisation (téléphone / ordi)</button><button onclick="S.menu=0;hdr();flip(reportsScreen)">Mes signalements${(S.rep||[]).length?' ('+(S.rep||[]).length+')':''}</button><button onclick="S.menu=0;hdr();flip(atelier)">Atelier et voix</button><button onclick="mute()">Son du jeu : ${S.mute?'non':'oui'}</button>${CAN?`<button onclick="inst()">Installer l’appli</button><button onclick="share()">Partager l’appli</button>`:''}</div>`:''}`}
+$('hd').innerHTML=`<div class="hdr"><div class="tt"><div class="ttl">ヴィンセントの<ruby>日本語<rt>にほんご</rt></ruby></div></div><div class="hb"><button class="ib" aria-label="Accueil" title="Accueil" onclick="flip(home)">⌂</button><button class="ib" aria-label="Menu" aria-expanded="${S.menu?'true':'false'}" title="Menu" onclick="menu()">${S.menu?'✕':'☰'}</button></div></div><div class="st"><span class="sc" title="Couverture du programme N5"><i>N5</i> ${fpc(p[5][0])} %</span><span class="sc" title="Couverture du programme N4"><i>N4</i> ${fpc(p[4][0])} %</span><span class="sc" title="Couverture du programme N3"><i>N3</i> ${fpc(p[3][0])} %</span><span class="sc" title="Jours d’affilée">🔥 ${g.streak||0} j</span><span class="sc" title="Questions du jour">🎯 ${Math.min(g.dq,g.goal)}/${g.goal}</span><span class="sc" title="Temps de travail actif du jour"><span id="tgl">${tmLine()}</span></span></div><div class="xp"><i style="width:${w}%"></i></div>${S.menu?`<div class="mn"><button onclick="S.menu=0;hdr();flip(shadow)">Écoute-répète</button><button onclick="S.menu=0;hdr();flip(exHome)">試験 · Examen blanc</button><button onclick="S.menu=0;hdr();flip(talkHome)">Discussion</button><button onclick="S.menu=0;hdr();flip(kanjiList)">Kanji (N5 à N3)</button><button onclick="S.menu=0;hdr();flip(rulesIndex)">Règles de grammaire</button><button onclick="S.menu=0;hdr();flip(kanaTable)">Révision : kana</button><button onclick="S.menu=0;hdr();flip(methods)">Méthodes (sources)</button><button onclick="S.menu=0;hdr();flip(smartScreen)">Séance intelligente</button><button onclick="S.menu=0;hdr();flip(mwScreen)">Mes mots${typeof mwBadge==='function'?mwBadge():''}</button><button onclick="S.menu=0;hdr();flip(txScreen)">Lire un texte</button><button onclick="S.menu=0;hdr();flip(drScreen)">Dessiner un kanji</button><button onclick="S.menu=0;hdr();flip(dicoScreen)">Mini-dico</button><button onclick="S.menu=0;hdr();flip(statsScreen)">Mes statistiques</button><button onclick="S.menu=0;hdr();flip(lookScreen)">Apparence</button><button onclick="S.menu=0;hdr();flip(remindScreen)">Rappel quotidien</button><button onclick="S.menu=0;hdr();flip(syncScreen)">Synchronisation (téléphone / ordi)</button><button onclick="S.menu=0;hdr();flip(reportsScreen)">Mes signalements${(S.rep||[]).length?' ('+(S.rep||[]).length+')':''}</button><button onclick="S.menu=0;hdr();flip(atelier)">Atelier et voix</button><button onclick="mute()">Son du jeu : ${S.mute?'non':'oui'}</button>${CAN?`<button onclick="inst()">Installer l’appli</button><button onclick="share()">Partager l’appli</button>`:''}</div>`:''}`}
 function enhance0(){card.querySelectorAll('.jp').forEach(e=>{if(e.dataset.u)return;e.dataset.u=1;
 const nodes=[],tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);while(tw.nextNode())nodes.push(tw.currentNode);
 const re=/([\u4e00-\u9fff々]+)\(([\u3040-\u309f\u30a0-\u30ff\u30fc]+)\)|([\u3040-\u309f\u30a0-\u30ff\u30fc])|([\s\S])/g;
@@ -3978,10 +3980,10 @@ function exTarget(k){const f=EXKH[k][0],lvl=EX?(EX.lv===5?1:EX.lv===4?2:3):1;S.s
 let SKD=null,SKP=null,SKA=null,SKPAD=null;
 function skLoad(){if(SKD)return Promise.resolve(SKD);if(!SKP)SKP=fetch('strokes.json').then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(d=>{SKD=d;return d}).catch(e=>{SKP=null;throw e});return SKP}
 function skStop(){if(SKA){SKA.run++;SKA.dead=1}SKA=null;SKPAD=null}
-function skNav(k){const i=KJ.findIndex(x=>x.k===k);return i<0?['','']:[KJ[(i-1+KJ.length)%KJ.length].k,KJ[(i+1)%KJ.length].k]}
+function skNav(k){const i=KJ.findIndex(x=>x.k===k);return i<0?[KJ[KJ.length-1].k,KJ[0].k]:[KJ[(i-1+KJ.length)%KJ.length].k,KJ[(i+1)%KJ.length].k]}
 function skRand(){const k=KJ[Math.floor(Math.random()*KJ.length)].k;strokeScreen(k)}
 function strokeScreen(k){mode='stroke';stopAudio();skStop();bar.innerHTML='<span>Ordre des traits</span><span></span>';pg.style.width='0';
-const kk=KJ.find(x=>x.k===k)||{k,fr:'',on:'—',kun:'—',ex:[],n:0},[pv,nx]=skNav(k);
+let kk=KJ.find(x=>x.k===k);if(!kk){const dd=typeof JMD!=='undefined'&&JMD&&JMD.kd&&JMD.kd[k];if(dd)kk={k,fr:dd[0]||'',on:dd[1]||'—',kun:dd[2]||'—',ex:[],n:0};else{kk={k,fr:'',on:'—',kun:'—',ex:[],n:0};if(typeof JMD==='undefined'||!JMD)bdLoad().then(()=>{if(mode==='stroke')strokeScreen(k)}).catch(()=>{})}}const [pv,nx]=skNav(k);
 card.innerHTML=`<p class="h1">Ordre des traits</p>
 <div class="act" style="margin:0 0 10px"><button class="ib" aria-label="Kanji précédent" onclick="strokeScreen('${pv}')">◀</button><button class="ib" aria-label="Kanji suivant" onclick="strokeScreen('${nx}')">▶</button><button onclick="skRand()">🎲 Au hasard</button><button onclick="flip(kanjiList)">Liste des kanji</button></div>
 <div id="skb"><p class="sm">Chargement des tracés…</p></div>
@@ -4349,6 +4351,57 @@ ${TXT.lines.map((l,i)=>(l.unk?`<p class="jpx txl">${l.html}</p><div class="act" 
 ${TXT.words.length?`<div class="act" style="margin:0 0 6px"><button class="on" onclick="txAddAll(this)">＋ Tout ajouter à Mes mots</button></div>`+TXT.words.map(w=>`<div class="mwr"><div class="mwt"><b class="jpx">${rb(txEsc(w.k))}</b><span class="sm">${txEsc(w.s)}</span></div><div class="mwa"><button aria-label="Écouter" onclick="playKana('${txEsc(w.r).replace(/'/g,'')}')">▶</button>${mwBtn(w.k,w.r,w.s)}</div></div>`).join(''):'<p class="sm">Aucun mot à proposer.</p>'}</div>`;
 enhance()}
 function txAddAll(b){let n=0;TXT.words.forEach(w=>{if(mwPut(w))n++});sv();b.textContent='✓ '+n+' mot'+(n>1?'s':'')+' ajouté'+(n>1?'s':'');document.querySelectorAll('#txo .mwb').forEach(x=>{x.textContent='✓ Dans mes mots';x.classList.add('on2')})}
+
+/* ===================== Dessiner un kanji pour le retrouver ===================== */
+let KRC=null,KRP=null,DRW=null;
+function krLoad(){if(KRC)return Promise.resolve(KRC);if(!KRP)KRP=fetch('kreco.json').then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(j=>{const L=[];Object.keys(j).forEach(k=>{const s=j[k].split('|').map(t=>{const a=new Float32Array(16);for(let i=0;i<16;i++)a[i]=(t.charCodeAt(i)-48)/63;return a});L.push({k,n:s.length,s})});KRC=L;return L}).catch(e=>{KRP=null;throw e});return KRP}
+/* tracé dessiné → 8 points par trait, normalisés dans la boîte du dessin (même méthode que l'index) */
+function krNorm(strokes){const S=strokes.filter(s=>s&&s.length>1);if(!S.length)return null;let mnx=1e9,mny=1e9,mxx=-1e9,mxy=-1e9;
+ S.forEach(s=>s.forEach(p=>{if(p[0]<mnx)mnx=p[0];if(p[0]>mxx)mxx=p[0];if(p[1]<mny)mny=p[1];if(p[1]>mxy)mxy=p[1]}));
+ const sc=Math.max(mxx-mnx,mxy-mny,1e-6),cx=(mnx+mxx)/2,cy=(mny+mxy)/2;
+ return S.map(s=>{const L=[0];for(let i=1;i<s.length;i++)L.push(L[i-1]+Math.hypot(s[i][0]-s[i-1][0],s[i][1]-s[i-1][1]));const tot=L[L.length-1],a=new Float32Array(16);let j=0;
+  for(let k=0;k<8;k++){const t=tot*k/7;while(j<L.length-2&&L[j+1]<t)j++;const seg=(L[j+1]-L[j])||1,u=tot?Math.min(1,Math.max(0,(t-L[j])/seg)):0;
+   a[2*k]=((s[j][0]+u*(s[j+1][0]-s[j][0]))-cx)/sc+.5;a[2*k+1]=((s[j][1]+u*(s[j+1][1]-s[j][1]))-cy)/sc+.5}return a})}
+function krCost(a,b){let f=0,r=0;for(let k=0;k<8;k++){f+=Math.hypot(a[2*k]-b[2*k],a[2*k+1]-b[2*k+1]);r+=Math.hypot(a[2*k]-b[14-2*k],a[2*k+1]-b[15-2*k])}f/=8;r=r/8+.10;return f<r?f:r}
+function krHung(a,n){const INF=1e9,u=new Array(n+1).fill(0),v=new Array(n+1).fill(0),p=new Array(n+1).fill(0),way=new Array(n+1).fill(0);
+ for(let i=1;i<=n;i++){p[0]=i;let j0=0;const minv=new Array(n+1).fill(INF),used=new Array(n+1).fill(false);
+  do{used[j0]=true;const i0=p[j0];let delta=INF,j1=0;for(let j=1;j<=n;j++)if(!used[j]){const cur=a[i0-1][j-1]-u[i0]-v[j];if(cur<minv[j]){minv[j]=cur;way[j]=j0}if(minv[j]<delta){delta=minv[j];j1=j}}
+   for(let j=0;j<=n;j++){if(used[j]){u[p[j]]+=delta;v[j]-=delta}else minv[j]-=delta}j0=j1}while(p[j0]!==0);
+  do{const j1=way[j0];p[j0]=p[j1];j0=j1}while(j0)}
+ let tot=0;for(let j=1;j<=n;j++)tot+=a[p[j]-1][j-1];return tot}
+/* ordre des traits non exigé : on associe au mieux chaque trait dessiné à un trait du modèle (petite préférence pour l'ordre) */
+function krRecognize(strokes,max){if(!KRC)return[];const D=krNorm(strokes);if(!D)return[];const m=D.length,out=[],PEN=.22;
+ for(const c of KRC){const r=c.n;if(Math.abs(r-m)>(m<=3?1:2))continue;const n=Math.max(m,r),a=[];
+  for(let i=0;i<n;i++){const row=new Array(n);for(let j=0;j<n;j++)row[j]=(i<m&&j<r)?krCost(D[i],c.s[j])+.03*Math.abs(i/m-j/r):PEN;a.push(row)}
+  out.push({k:c.k,sc:krHung(a,n)/n+(r!==m?.01*Math.abs(r-m):0)})}
+ out.sort((x,y)=>x.sc-y.sc);return out.slice(0,max||24)}
+/* ---------- écran ---------- */
+function drScreen(){mode='draw';stopAudio();try{skStop()}catch(e){}bar.innerHTML='<span>Dessiner un kanji</span><span></span>';pg.style.width='0';
+card.innerHTML=`<p class="h1">Dessiner un kanji</p><p class="sm" style="margin:-6px 0 10px">Tu as vu un kanji que tu ne connais pas ? Dessine-le avec le doigt, trait par trait : je te propose les kanji qui ressemblent le plus. L’ordre des traits aide mais n’est pas obligatoire.</p>
+<div class="drw"><canvas id="drc" width="340" height="340" aria-label="Zone de dessin du kanji"></canvas></div>
+<div class="act" style="margin:8px 0"><button onclick="drUndo()">↶ Annuler un trait</button><button onclick="drClear()">Effacer</button><button onclick="flip(home)">Retour</button></div>
+<div id="dro"><p class="sm">Dessine un premier trait.</p></div>
+<p class="sm" style="margin-top:14px">Les kanji reconnus : les 2 066 kanji du dictionnaire (usuels et courants). Tracés : projet <b>KanjiVG</b> (© Ulrich Apel et contributeurs), licence <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</p>`;
+const c=$('drc'),x=c.getContext('2d');DRW={c,x,s:[],cur:null,rec:null};x.lineCap='round';x.lineJoin='round';c.style.touchAction='none';
+const pt=ev=>{const r=c.getBoundingClientRect();return[(ev.clientX-r.left)*c.width/r.width,(ev.clientY-r.top)*c.height/r.height]};
+c.addEventListener('pointerdown',ev=>{ev.preventDefault();try{c.setPointerCapture(ev.pointerId)}catch(e){}DRW.cur=[pt(ev)];drDraw()});
+c.addEventListener('pointermove',ev=>{if(!DRW||!DRW.cur)return;ev.preventDefault();DRW.cur.push(pt(ev));drDraw()});
+const end=ev=>{if(!DRW||!DRW.cur)return;if(DRW.cur.length>2||(DRW.cur.length>1&&Math.hypot(DRW.cur[0][0]-DRW.cur[DRW.cur.length-1][0],DRW.cur[0][1]-DRW.cur[DRW.cur.length-1][1])>8))DRW.s.push(DRW.cur);DRW.cur=null;drDraw();drFind()};
+c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);drDraw();
+krLoad().then(()=>{if(DRW&&DRW.s.length)drFind()}).catch(()=>{const o=$('dro');if(o)o.innerHTML='<p class="sm">Les données de reconnaissance n’ont pas pu se charger (connexion ?). Réessaie dans un instant.</p>'});
+bdLoad().catch(()=>{})}
+function drDraw(){const P=DRW;if(!P)return;const{c,x}=P,cs=getComputedStyle(document.documentElement);x.clearRect(0,0,c.width,c.height);
+ x.strokeStyle=(cs.getPropertyValue('--bd')||'#c8bda8').trim()||'#c8bda8';x.lineWidth=1;x.setLineDash([4,4]);x.beginPath();x.moveTo(170,6);x.lineTo(170,334);x.moveTo(6,170);x.lineTo(334,170);x.stroke();x.setLineDash([]);
+ x.lineWidth=12;x.strokeStyle=(cs.getPropertyValue('--t1')||'#222').trim()||'#222';[...P.s,...(P.cur?[P.cur]:[])].forEach(s=>{x.beginPath();s.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke()})}
+function drClear(){if(!DRW)return;DRW.s=[];DRW.cur=null;drDraw();const o=$('dro');if(o)o.innerHTML='<p class="sm">Dessine un premier trait.</p>'}
+function drUndo(){if(!DRW)return;DRW.s.pop();DRW.cur=null;drDraw();DRW.s.length?drFind():drClear()}
+function drFind(){const o=$('dro');if(!o||!DRW)return;if(!KRC){o.innerHTML='<p class="sm">Chargement…</p>';return}
+ const R=krRecognize(DRW.s,20),kd=(typeof JMD!=='undefined'&&JMD&&JMD.kd)||{};
+ if(!R.length){o.innerHTML='<p class="sm">Je ne trouve rien qui ressemble. Efface et recommence, en dessinant plus grand et trait par trait.</p>';return}
+ o.innerHTML=`<p class="sm" style="margin:0 0 6px">${DRW.s.length} trait${DRW.s.length>1?'s':''} · touche le bon kanji :</p><div class="krg">${R.map((r,i)=>{const d=kd[r.k],fr=(KJ.find(q=>q.k===r.k)||{}).fr||(d&&d[0])||'';return `<button class="krb" onclick="krOpen('${r.k}')" aria-label="${r.k} ${fr.split(',')[0]}"><b class="jpx">${r.k}</b><span class="sm">${fr.split(/[,;]/)[0].slice(0,16)}</span></button>`}).join('')}</div>`}
+function krOpen(k){bdLoad().catch(()=>{}).then(()=>{let info='';try{info=bdKanjiInfo(k)}catch(e){}
+ dxSheet(`<div class="dh"><b class="dj">${k}</b></div>${info||''}<div class="act" style="margin:10px 0 0"><button class="on" onclick="dxClose();strokeScreen('${k}')">Ordre des traits</button><button onclick="krCopy('${k}',this)">Copier</button><button onclick="dxClose();dicoScreen('${k}')">Dans le dico</button></div>`)})}
+function krCopy(k,b){try{navigator.clipboard.writeText(k).then(()=>{b.textContent='✓ Copié'},()=>{b.textContent='Copie impossible'})}catch(e){b.textContent='Copie impossible'}}
 
 /* ===================== Rappel quotidien : fichier calendrier (.ics) et lien Google Agenda ===================== */
 const RMD=[['MO','Lun'],['TU','Mar'],['WE','Mer'],['TH','Jeu'],['FR','Ven'],['SA','Sam'],['SU','Dim']];
