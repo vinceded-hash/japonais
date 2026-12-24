@@ -304,11 +304,15 @@ table.ext{width:100%;border-collapse:collapse;margin:12px 0}table.ext td{padding
 .ftb{font:inherit;font-size:12px;margin-left:4px;padding:3px 9px;border-radius:999px;border:1px solid var(--bd,currentColor);background:var(--inb);color:var(--t1);cursor:pointer;white-space:nowrap}
 .mwb{font:inherit}.mwb.on2{opacity:.75}
 .mwr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--bd,rgba(128,128,128,.25))}
-.mwt{display:flex;flex-direction:column;min-width:0}.mwt .jp{font-size:19px}.mwa{display:flex;gap:6px;align-items:center;flex-shrink:0}.mwa select{max-width:104px;font-size:12px}
+.mwt{display:flex;flex-direction:column;min-width:0}.mwt .jpx{font-size:19px}.mwa{display:flex;gap:6px;align-items:center;flex-shrink:0}.mwa select{max-width:104px;font-size:12px}
 .mwch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.mwch button{padding:4px 10px;border-radius:999px;font-size:13px}
 #card select{font:inherit;font-size:14px;color:var(--t1);background:var(--inb);border:1px solid var(--bd,rgba(128,128,128,.4));border-radius:12px;padding:7px 10px;min-height:36px}
 .mwa select{font-size:12px;padding:5px 6px;min-height:32px}
 .mwa button{min-width:36px;min-height:32px;padding:4px 8px}
+#txi{width:100%;box-sizing:border-box;font:inherit;font-family:var(--jf),var(--ff);font-size:16px;color:var(--t1);background:var(--inb);border:1px solid var(--bd,rgba(128,128,128,.4));border-radius:14px;padding:10px 12px;resize:vertical}
+.tq{border-bottom:2px dotted var(--ac,currentColor)}.txl{margin:12px 0 2px}.jpx.txl{font-size:20px}
+.txg{margin:0 0 6px}.txg summary{font-size:13px;opacity:.85;cursor:pointer}
+.tqa{border-bottom:1px dotted var(--ac,currentColor)}.txw{margin:2px 0 4px}
 
 /* thèmes (générés par themes.py) */
 :root{--bg:#f5f1e8;--s2:#fffdf9;--bd:#e8e0cf;--bd2:#c9bda4;--t1:#2a2622;--t2:#645c50;--okb:#e4efdf;--okt:#2a5925;--kob:#f8e3de;--kot:#8a2a1e;--inb:#e8edf5;--int:#264a7c;--ac:#b3382a;--ac2:#9a2f23;--acs:#f7e4e0;--onac:#ffffff;--gold:#b8860b;--sh:0 1px 2px rgba(50,35,10,.06),0 8px 24px rgba(50,35,10,.07);--seal:#c23b2b}
@@ -3190,7 +3194,7 @@ function snU(p){const su=S.seenU||{};if(p.k==='t'){const x=T.find(z=>z[0]===p.id
 Object.keys(TN).forEach(t=>{if(!U[t])U[t]=[]});
 const fpc=v=>v.toFixed(1).replace('.',',');
 function hdr(){const g=S.g,p=jlpt(),w=Math.max(0,Math.min(100,p[5][0]));
-$('hd').innerHTML=`<div class="hdr"><div class="tt"><div class="ttl">ヴィンセントの<ruby>日本語<rt>にほんご</rt></ruby></div></div><div class="hb"><button class="ib" aria-label="Accueil" title="Accueil" onclick="flip(home)">⌂</button><button class="ib" aria-label="Menu" aria-expanded="${S.menu?'true':'false'}" title="Menu" onclick="menu()">${S.menu?'✕':'☰'}</button></div></div><div class="st"><span class="sc" title="Couverture du programme N5"><i>N5</i> ${fpc(p[5][0])} %</span><span class="sc" title="Couverture du programme N4"><i>N4</i> ${fpc(p[4][0])} %</span><span class="sc" title="Couverture du programme N3"><i>N3</i> ${fpc(p[3][0])} %</span><span class="sc" title="Jours d’affilée">🔥 ${g.streak||0} j</span><span class="sc" title="Questions du jour">🎯 ${Math.min(g.dq,g.goal)}/${g.goal}</span><span class="sc" title="Temps de travail actif du jour"><span id="tgl">${tmLine()}</span></span></div><div class="xp"><i style="width:${w}%"></i></div>${S.menu?`<div class="mn"><button onclick="S.menu=0;hdr();flip(shadow)">Écoute-répète</button><button onclick="S.menu=0;hdr();flip(exHome)">試験 · Examen blanc</button><button onclick="S.menu=0;hdr();flip(talkHome)">Discussion</button><button onclick="S.menu=0;hdr();flip(kanjiList)">Kanji (N5 à N3)</button><button onclick="S.menu=0;hdr();flip(rulesIndex)">Règles de grammaire</button><button onclick="S.menu=0;hdr();flip(kanaTable)">Révision : kana</button><button onclick="S.menu=0;hdr();flip(methods)">Méthodes (sources)</button><button onclick="S.menu=0;hdr();flip(smartScreen)">Séance intelligente</button><button onclick="S.menu=0;hdr();flip(mwScreen)">Mes mots${typeof mwBadge==='function'?mwBadge():''}</button><button onclick="S.menu=0;hdr();flip(dicoScreen)">Mini-dico</button><button onclick="S.menu=0;hdr();flip(statsScreen)">Mes statistiques</button><button onclick="S.menu=0;hdr();flip(lookScreen)">Apparence</button><button onclick="S.menu=0;hdr();flip(remindScreen)">Rappel quotidien</button><button onclick="S.menu=0;hdr();flip(syncScreen)">Synchronisation (téléphone / ordi)</button><button onclick="S.menu=0;hdr();flip(reportsScreen)">Mes signalements${(S.rep||[]).length?' ('+(S.rep||[]).length+')':''}</button><button onclick="S.menu=0;hdr();flip(atelier)">Atelier et voix</button><button onclick="mute()">Son du jeu : ${S.mute?'non':'oui'}</button>${CAN?`<button onclick="inst()">Installer l’appli</button><button onclick="share()">Partager l’appli</button>`:''}</div>`:''}`}
+$('hd').innerHTML=`<div class="hdr"><div class="tt"><div class="ttl">ヴィンセントの<ruby>日本語<rt>にほんご</rt></ruby></div></div><div class="hb"><button class="ib" aria-label="Accueil" title="Accueil" onclick="flip(home)">⌂</button><button class="ib" aria-label="Menu" aria-expanded="${S.menu?'true':'false'}" title="Menu" onclick="menu()">${S.menu?'✕':'☰'}</button></div></div><div class="st"><span class="sc" title="Couverture du programme N5"><i>N5</i> ${fpc(p[5][0])} %</span><span class="sc" title="Couverture du programme N4"><i>N4</i> ${fpc(p[4][0])} %</span><span class="sc" title="Couverture du programme N3"><i>N3</i> ${fpc(p[3][0])} %</span><span class="sc" title="Jours d’affilée">🔥 ${g.streak||0} j</span><span class="sc" title="Questions du jour">🎯 ${Math.min(g.dq,g.goal)}/${g.goal}</span><span class="sc" title="Temps de travail actif du jour"><span id="tgl">${tmLine()}</span></span></div><div class="xp"><i style="width:${w}%"></i></div>${S.menu?`<div class="mn"><button onclick="S.menu=0;hdr();flip(shadow)">Écoute-répète</button><button onclick="S.menu=0;hdr();flip(exHome)">試験 · Examen blanc</button><button onclick="S.menu=0;hdr();flip(talkHome)">Discussion</button><button onclick="S.menu=0;hdr();flip(kanjiList)">Kanji (N5 à N3)</button><button onclick="S.menu=0;hdr();flip(rulesIndex)">Règles de grammaire</button><button onclick="S.menu=0;hdr();flip(kanaTable)">Révision : kana</button><button onclick="S.menu=0;hdr();flip(methods)">Méthodes (sources)</button><button onclick="S.menu=0;hdr();flip(smartScreen)">Séance intelligente</button><button onclick="S.menu=0;hdr();flip(mwScreen)">Mes mots${typeof mwBadge==='function'?mwBadge():''}</button><button onclick="S.menu=0;hdr();flip(txScreen)">Lire un texte</button><button onclick="S.menu=0;hdr();flip(dicoScreen)">Mini-dico</button><button onclick="S.menu=0;hdr();flip(statsScreen)">Mes statistiques</button><button onclick="S.menu=0;hdr();flip(lookScreen)">Apparence</button><button onclick="S.menu=0;hdr();flip(remindScreen)">Rappel quotidien</button><button onclick="S.menu=0;hdr();flip(syncScreen)">Synchronisation (téléphone / ordi)</button><button onclick="S.menu=0;hdr();flip(reportsScreen)">Mes signalements${(S.rep||[]).length?' ('+(S.rep||[]).length+')':''}</button><button onclick="S.menu=0;hdr();flip(atelier)">Atelier et voix</button><button onclick="mute()">Son du jeu : ${S.mute?'non':'oui'}</button>${CAN?`<button onclick="inst()">Installer l’appli</button><button onclick="share()">Partager l’appli</button>`:''}</div>`:''}`}
 function enhance0(){card.querySelectorAll('.jp').forEach(e=>{if(e.dataset.u)return;e.dataset.u=1;
 const nodes=[],tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);while(tw.nextNode())nodes.push(tw.currentNode);
 const re=/([\u4e00-\u9fff々]+)\(([\u3040-\u309f\u30a0-\u30ff\u30fc]+)\)|([\u3040-\u309f\u30a0-\u30ff\u30fc])|([\s\S])/g;
@@ -4225,9 +4229,8 @@ function mwBadge(){try{const n=mwDue().length;return n?' ('+n+' à réviser)':''
 /* bouton « ＋ Mes mots » placé dans les fiches du dico */
 function mwBtn(k,r,s){try{S.mw=S.mw||{};const o=S.mw[mwKey(k,r)];const has=o&&mwAct(o);const d=encodeURIComponent(JSON.stringify({k,r,s}));
 return `<button class="mwb${has?' on2':''}" data-w="${d}" onclick="mwAdd(this)">${has?'✓ Dans mes mots':'＋ Mes mots'}</button>`}catch(e){return''}}
-function mwAdd(b){let w;try{w=JSON.parse(decodeURIComponent(b.dataset.w))}catch(e){return}S.mw=S.mw||{};const id=mwKey(w.k,w.r),o=S.mw[id];
-if(o&&mwAct(o)){b.textContent='✓ Dans mes mots';return}
-S.mw[id]={k:w.k,r:w.r,s:w.s,l:S.mwl||0,b:0,d:mwDay(),a:Date.now(),n:0,x:(o&&o.x)||0};sv();b.textContent='✓ Dans mes mots';b.classList.add('on2')}
+function mwPut(w){S.mw=S.mw||{};const id=mwKey(w.k,w.r),o=S.mw[id];if(o&&mwAct(o))return false;S.mw[id]={k:w.k,r:w.r,s:w.s,l:S.mwl||0,b:0,d:mwDay(),a:Date.now(),n:0,x:(o&&o.x)||0};return true}
+function mwAdd(b){let w;try{w=JSON.parse(decodeURIComponent(b.dataset.w))}catch(e){return}mwPut(w);sv();b.textContent='✓ Dans mes mots';b.classList.add('on2')}
 /* ---------- écran principal ---------- */
 let MWF=0,MWV=[],MW=null;
 function mwLes(sel){let h='';for(let i=10;i<=25;i++)h+=`<option value="${i}"${sel===i?' selected':''}>Leçon ${i}</option>`;return`<option value="0"${!sel?' selected':''}>Sans leçon</option>${h}`}
@@ -4243,7 +4246,7 @@ card.innerHTML=`<p class="h1">Mes mots</p>
 <div class="sec"><h3>Leçon en cours</h3><p class="sm" style="margin:0 0 6px">Les mots que tu ajoutes reçoivent cette étiquette (Minna no Nihongo).</p><select id="mwl" onchange="S.mwl=+this.value;sv()" aria-label="Leçon en cours">${mwLes(S.mwl||0)}</select></div>
 <div class="sec"><h3>Ma liste</h3>
 ${used.length?`<div class="mwch"><button class="${MWF?'':'on'}" onclick="MWF=0;mwScreen()">Toutes</button>${used.map(l=>`<button class="${MWF===l?'on':''}" onclick="MWF=${l};mwScreen()">L${l}</button>`).join('')}</div>`:''}
-${L.length?L.map((w,i)=>`<div class="mwr"><div class="mwt"><b class="jp">${rb(w.k)}</b><span class="sm">${mwEsc(w.s)}</span></div><div class="mwa"><select aria-label="Leçon du mot" onchange="mwSetL(${i},this.value)">${mwLes(w.l||0)}</select><button aria-label="Écouter" onclick="playKana('${mwEsc(w.r).replace(/'/g,'')}')">▶</button><button aria-label="Retirer de mes mots" onclick="mwDel(${i})">🗑</button></div></div>`).join(''):`<p class="sm">Ta liste est vide. Touche un mot dans une question ou une correction pour ouvrir sa fiche, puis appuie sur « ＋ Mes mots ». Tu peux aussi chercher un mot dans le dico.</p>`}
+${L.length?L.map((w,i)=>`<div class="mwr"><div class="mwt"><b class="jpx">${rb(w.k)}</b><span class="sm">${mwEsc(w.s)}</span></div><div class="mwa"><select aria-label="Leçon du mot" onchange="mwSetL(${i},this.value)">${mwLes(w.l||0)}</select><button aria-label="Écouter" onclick="playKana('${mwEsc(w.r).replace(/'/g,'')}')">▶</button><button aria-label="Retirer de mes mots" onclick="mwDel(${i})">🗑</button></div></div>`).join(''):`<p class="sm">Ta liste est vide. Touche un mot dans une question ou une correction pour ouvrir sa fiche, puis appuie sur « ＋ Mes mots ». Tu peux aussi chercher un mot dans le dico.</p>`}
 ${L.length>80?`<p class="sm">Les 80 plus récents sont affichés (${L.length} au total).</p>`:''}</div>
 <div class="act"><button onclick="flip(dicoScreen)">Ouvrir le dico</button><button onclick="flip(home)">Retour</button></div>`}
 function mwSetL(i,v){const id=MWV[i];if(!id||!S.mw[id])return;S.mw[id].l=+v;sv();if(MWF)mwScreen()}
@@ -4277,6 +4280,75 @@ card.innerHTML=`<p class="h1">${stopped?'Séance arrêtée':'Séance terminée �
 <div class="sec"><div class="smr"><b>${done} réponse${done>1?'s':''}</b><span class="sm">✓ ${m.ok} su${m.ok>1?'s':''} · ≈ ${m.mid} presque · ✗ ${m.ko} à revoir</span></div>
 <p class="sm" style="margin:10px 0 0">${due?'Il reste '+due+' mot'+(due>1?'s':'')+' à réviser aujourd’hui.':'Plus rien à réviser aujourd’hui : les mots ratés reviennent vite, les mots sus reviennent plus tard.'}</p></div>
 <div class="act">${due?'<button class="on" onclick="mwStart(MWF)">Continuer</button>':''}<button onclick="mwScreen()">Ma liste</button><button onclick="flip(home)">Accueil</button></div>`;MW=null}
+
+/* ===================== Lire un texte : furigana automatiques + mot à mot + audio + mots à retenir ===================== */
+const TXK=/[\u4e00-\u9fff々]/,TXP=/[\s、。！？!?「」『』（）()・,.:：;；…―]/;
+const txEsc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function txRuns(f){const r=[],re=/([\u4e00-\u9fff々]+)\(([^)]*)\)/g;let m;while((m=re.exec(f)))r.push([m[1],m[2]]);return r}
+function txApply(surf,base){const runs=txRuns(base),ks=surf.match(/[\u4e00-\u9fff々]+/g)||[];
+if(!runs.length||runs.length!==ks.length||ks.some((k,i)=>k!==runs[i][0]))return null;let n=0;return surf.replace(/[\u4e00-\u9fff々]+/g,()=>{const r=runs[n++];return r[0]+'('+r[1]+')'})}
+/* 来る : la lecture du kanji change avec la terminaison */
+function txKuru(sp){if(sp[0]!=='来')return null;const n=sp[1]||'';const r=/^[まてたよ]/.test(n)?'き':/^[なこい]/.test(n)?'こ':/^[るれ]/.test(n)?'く':null;return r?'来('+r+')'+sp.slice(1):null}
+/* un mot du dico qui commence à la position i : le plus long d'abord ; dico intégré (vérifié) avant le grand dico */
+const txPl=f=>f.replace(/\([^)]*\)/g,'');
+function txCur(sp){let d=null;try{d=dxLook0(sp)}catch(e){}if(!d||d.p||!d.e)return null;const e=d.e;let fu=null;
+ if(d.form&&e.c&&e.c[d.form])fu=e.c[d.form];
+ else if(!d.form&&!d.formTxt)fu=e.k;
+ else{const kr=(e.k&&/来/.test(e.k))?txKuru(sp):null;fu=kr||txApply(sp,e.k)}
+ if(!fu||txPl(fu)!==sp)return null;return{fu,amb:null,exact:!d.form&&!d.formTxt}}
+function txBig(sp){let r=null;try{r=bdLookup(sp)}catch(e){}if(!r)return null;
+ const top=r.c.slice().sort((a,b)=>bdScore(JMD.rows[b])-bdScore(JMD.rows[a])),best=bdScore(JMD.rows[top[0]]);
+ const same=top.filter(i=>bdScore(JMD.rows[i])===best),yomis=[...new Set(same.map(i=>JMD.rows[i][1].split('|')[0]))];
+ const row=JMD.rows[top[0]],yomi=row[1].split('|')[0];let fu=null;
+ if(!r.form)fu=bdFuri(sp,yomi);else{const kr=r.base==='来る'||r.base==='くる'?txKuru(sp):null;fu=kr||txApply(sp,bdFuri(r.base,yomi))}
+ if(!fu||txPl(fu)!==sp)return null;return{fu,amb:yomis.length>1?yomis:null}}
+/* lectures de référence : tirées des phrases vérifiées de l'appli et du dico intégré */
+let TXV=null;
+function txVerBuild(skip){const m=new Map();const add=(k,r,w)=>{let e=m.get(k);if(!e)m.set(k,e={});e[r]=(e[r]||0)+w};const re=/([\u4e00-\u9fff々]+)\(([^)]+)\)/g;
+ const scan=(fu,w)=>{re.lastIndex=0;let x;while((x=re.exec(fu))){const nx=fu[x.index+x[0].length]||'',n1=/[ぁ-ゟ]/.test(nx)?nx:'';add(x[1],x[2],w);add(x[1]+'|'+n1,x[2],w)}};
+ Object.keys(U).forEach(t=>U[t].forEach(u=>{const fu=plain(u[2]);if(skip&&skip(fu))return;scan(fu,1)}));
+ if(!skip){try{const D=dxBuild();(D.E||[]).forEach(e=>{if(e&&e.k)scan(e.k,1)})}catch(e){}}
+ return m}
+function txTop(m,run,min){const e=m.get(run);if(!e)return null;const a=Object.entries(e).sort((x,y)=>y[1]-x[1]);if(a[0][1]<(min||1))return null;if(a.length===1)return a[0][0];return a[0][1]>=2*a[1][1]?a[0][0]:null}
+function txV(){return TXV||(TXV=txVerBuild())}
+const txN1=(line,k)=>{const c=line[k]||'';return /[ぁ-ゟ]/.test(c)?c:''};
+const txMin=(VM,run)=>run.length>=2?1:(Object.keys(VM.get(run)||{}).length>1?5:2);
+function txAtt(VM,run,n1,rd){const c=VM.get(run+'|'+n1);if(c&&c[rd]>=txMin(VM,run))return true;const g=VM.get(run);return !!(run.length>=2&&g&&Object.keys(g).length===1&&g[rd])}
+function txMatch(line,i,VM){VM=VM||txV();const N=line.length;let h=null;
+ for(let L=Math.min(12,N-i);L>=1&&!h;L--){const sp=line.slice(i,i+L);if(TXP.test(sp))continue;const c=txCur(sp);if(c)h={L,fu:c.fu,amb:null,sp,src:c.exact?'ver':'big'};else{const g=txBig(sp);if(g)h={L,fu:g.fu,amb:g.amb,sp,src:'big'}}}
+ const R=(line.slice(i).match(/^[\u4e00-\u9fff々]+/)||[''])[0],kl=h?(h.sp.match(/^[\u4e00-\u9fff々]+/)||[''])[0].length:0;
+ const inner=h&&/[ぁ-ゟ][\u4e00-\u9fff々]/.test(h.sp);
+ for(let L2=R.length;L2>=1&&!inner;L2--){const run=R.slice(0,L2);const rd=L2>=2?txTop(VM,run):txTop(VM,run+'|'+txN1(line,i+L2),txMin(VM,run));if(rd&&L2>=kl&&(L2>=2||!h||h.src==='big'||kl<=1))return{L:L2,fu:run+'('+rd+')',amb:null,sp:run,src:'ver'}}
+ if(h&&h.src==='big'&&/[\u4e00-\u9fff々][ぁ-ゟー]+[\u4e00-\u9fff々]+\(/.test(h.fu)){return h}
+ if(h&&h.src==='big'){let all=1;h.fu=h.fu.replace(/([\u4e00-\u9fff々]+)\(([^)]*)\)/g,(m0,run,rd,off,whole)=>{const nx=whole[off+m0.length]||'',n1=/[ぁ-ゟ]/.test(nx)?nx:'';if(txAtt(VM,run,n1,rd))return m0;const t=txTop(VM,run+'|'+n1,txMin(VM,run));if(t)return run+'('+t+')';all=0;return m0});if(all)h.src='ver'}
+ return h}
+function txFuri(line,VM){let fu='',html='',unk=0,amb=0,big=0,ambl=[],bigw=[],i=0;const N=line.length;
+while(i<N){const ch=line[i];if(!TXK.test(ch)){fu+=ch;html+=txEsc(ch);i++;continue}
+ const h=txMatch(line,i,VM);if(h){fu+=h.fu;const hh=rb(txEsc(h.fu));if(h.amb){amb++;ambl.push(h.sp+' : '+h.amb.join(' / '))}if(h.src==='big'||h.amb){big++;if(h.src==='big'&&bigw.indexOf(h.fu)<0)bigw.push(h.fu);html+='<span class="tqa" title="'+(h.amb?'Autres lectures possibles : '+txEsc(h.amb.join('、')):'Lecture automatique : à vérifier')+'">'+hh+'</span>'}else html+=hh;i+=h.L}else{fu+=ch;html+='<span class="tq" title="Lecture non trouvée">'+ch+'</span>';unk++;i++}}
+return{fu,html,unk,amb,big,ambl,bigw,plain:line}}
+let TXT={v:'',lines:[],words:[]};
+function txScreen(){mode='tx';stopAudio();bar.innerHTML='<span>Lire un texte</span><span></span>';pg.style.width='0';
+card.innerHTML=`<p class="h1">Lire un texte</p><p class="sm" style="margin:-6px 0 10px">Colle ici une phrase ou un texte en japonais (site, message, manga, chanson…). Je l’affiche avec les furigana, le sens mot à mot et l’audio, et je te propose les mots à retenir.</p>
+<textarea id="txi" rows="6" maxlength="1500" placeholder="ここに日本語を貼り付けます" aria-label="Texte japonais à analyser">${txEsc(TXT.v)}</textarea>
+<div class="act"><button class="on" onclick="txGo()">Analyser</button><button onclick="txClear()">Effacer</button><button onclick="flip(home)">Retour</button></div><div id="txo"></div>`;if(TXT.v)txGo()}
+function txClear(){TXT={v:'',lines:[],words:[]};txScreen()}
+async function txGo(){const ta=$('txi'),o=$('txo');if(!ta||!o)return;const v=ta.value.trim();TXT.v=ta.value;stopAudio();
+if(!v){o.innerHTML='<p class="sm">Colle d’abord un texte japonais.</p>';return}
+if(!/[\u3040-\u30ff\u4e00-\u9fff]/.test(v)){o.innerHTML='<p class="sm">Je ne vois pas de japonais dans ce texte (hiragana, katakana ou kanji).</p>';return}
+o.innerHTML='<p class="sm">Analyse en cours…</p>';
+try{await bdLoad()}catch(e){o.innerHTML='<p class="sm">Le dictionnaire complet n’a pas pu se charger (connexion ?). Réessaie dans un instant.</p>';return}
+const lines=v.split(/\n+/).map(x=>x.trim()).filter(Boolean).slice(0,40);TXT.lines=lines.map(l=>txFuri(l));
+let unk=0;TXT.lines.forEach(l=>unk+=l.unk);
+const seen=new Set(),words=[];
+TXT.lines.forEach(l=>{let toks=[];try{toks=glTokens(l.fu)}catch(e){}toks.forEach(t=>{if(t.p)return;const pl=t.txt.replace(/\([^)]*\)/g,'');if(pl.length<2&&!TXK.test(pl))return;let r=null;try{r=bdLookup(pl)}catch(e){}if(!r)return;const idx=r.c.slice().sort((a,b)=>bdScore(JMD.rows[b])-bdScore(JMD.rows[a]))[0];if(seen.has(idx))return;seen.add(idx);const e=bdEntry(idx);words.push({k:e.k,r:hira(e.r),s:e.senses.slice(0,2).join(' ; ')})})});
+TXT.words=words.slice(0,40);
+o.innerHTML=`<div class="sec"><h3>Le texte</h3>
+${TXT.lines.map((l,i)=>(l.unk?`<p class="jpx txl">${l.html}</p><div class="act" style="margin:2px 0 4px"><button onclick="playKana(TXT.lines[${i}].plain.replace(/'/g,''))">▶ Écouter (voix de l’appareil)</button></div>`:`<p class="jp txl" style="font-size:20px">${txEsc(l.fu)}</p>`)+(l.bigw.length?`<p class="sm txw">⚠ Lecture automatique à vérifier : ${l.bigw.map(w=>'<b class="jpx">'+rb(txEsc(w))+'</b>').join('、')}</p>`:'')+(l.ambl.length?`<p class="sm txw">⚠ Plusieurs lectures possibles : ${txEsc(l.ambl.join(' · '))}. J’ai pris la première ; vérifie avec le contexte.</p>`:'')+`<details class="txg"><summary>Mot à mot</summary><div class="gl">${(()=>{try{return glHtml(l.fu)}catch(e){return''}})()}</div></details>`).join('')}
+<p class="sm">${TXT.lines.length} ligne${TXT.lines.length>1?'s':''}. ${unk?`⚠ ${unk} kanji sans lecture trouvée (soulignés en pointillés) : l’audio de ces lignes utilise la voix de l’appareil.`:'Tous les kanji ont une lecture.'} Les mots sans avertissement viennent de mes listes vérifiées ; les autres viennent du gros dictionnaire. Les lectures sont proposées automatiquement à partir du dictionnaire : vérifie en cas de doute.</p></div>
+<div class="sec"><h3>Mots à retenir (${TXT.words.length})</h3>
+${TXT.words.length?`<div class="act" style="margin:0 0 6px"><button class="on" onclick="txAddAll(this)">＋ Tout ajouter à Mes mots</button></div>`+TXT.words.map(w=>`<div class="mwr"><div class="mwt"><b class="jpx">${rb(txEsc(w.k))}</b><span class="sm">${txEsc(w.s)}</span></div><div class="mwa"><button aria-label="Écouter" onclick="playKana('${txEsc(w.r).replace(/'/g,'')}')">▶</button>${mwBtn(w.k,w.r,w.s)}</div></div>`).join(''):'<p class="sm">Aucun mot à proposer.</p>'}</div>`;
+enhance()}
+function txAddAll(b){let n=0;TXT.words.forEach(w=>{if(mwPut(w))n++});sv();b.textContent='✓ '+n+' mot'+(n>1?'s':'')+' ajouté'+(n>1?'s':'');document.querySelectorAll('#txo .mwb').forEach(x=>{x.textContent='✓ Dans mes mots';x.classList.add('on2')})}
 
 /* ===================== Rappel quotidien : fichier calendrier (.ics) et lien Google Agenda ===================== */
 const RMD=[['MO','Lun'],['TU','Mar'],['WE','Mer'],['TH','Jeu'],['FR','Ven'],['SA','Sam'],['SU','Dim']];
