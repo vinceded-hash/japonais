@@ -315,6 +315,9 @@ table.ext{width:100%;border-collapse:collapse;margin:12px 0}table.ext td{padding
 .tqa{border-bottom:1px dotted var(--ac,currentColor)}.txw{margin:2px 0 4px}
 .drw{display:flex;justify-content:center}.drw canvas{width:100%;max-width:340px;aspect-ratio:1/1;background:var(--inb);border:1px solid var(--bd,rgba(128,128,128,.4));border-radius:16px;touch-action:none;cursor:crosshair}
 .krg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.krb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:14px;min-height:72px}.krb .jpx{font-size:28px;line-height:1.1}.krb .sm{font-size:11px;text-align:center;line-height:1.2}
+.plc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.plc div{display:flex;flex-direction:column;gap:2px;padding:8px 4px;border-radius:14px;background:var(--inb)}.plc b{font-size:20px}
+.plg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.plg label{display:flex;flex-direction:column;gap:4px}.plg select,.plg input{width:100%;box-sizing:border-box}
+#card input[type=date]{font:inherit;font-size:14px;color:var(--t1);background:var(--inb);border:1px solid var(--bd,rgba(128,128,128,.4));border-radius:12px;padding:7px 10px;min-height:36px}
 
 /* thèmes (générés par themes.py) */
 :root{--bg:#f5f1e8;--s2:#fffdf9;--bd:#e8e0cf;--bd2:#c9bda4;--t1:#2a2622;--t2:#645c50;--okb:#e4efdf;--okt:#2a5925;--kob:#f8e3de;--kot:#8a2a1e;--inb:#e8edf5;--int:#264a7c;--ac:#b3382a;--ac2:#9a2f23;--acs:#f7e4e0;--onac:#ffffff;--gold:#b8860b;--sh:0 1px 2px rgba(50,35,10,.06),0 8px 24px rgba(50,35,10,.07);--seal:#c23b2b}
@@ -3182,7 +3185,7 @@ S.miss=(S.miss||[]).filter(m=>!(m.id===q.sp.id&&(m.qi||0)===(q.sp.qi||0)));
 if(!ok){S.miss.unshift({k:q.sp.k,id:q.sp.id,t:q.sp.t,l:q.sp.l,f:q.sp.f,qi:q.sp.qi});S.miss=S.miss.slice(0,40);S.gm=S.gm||{};if(q.sp.k==='g'&&GU[q.sp.id])S.gm[q.sp.id]=GU[q.sp.id];if(q.sp.k==='x'&&GQ[q.sp.id])S.gm[q.sp.id]=GQ[q.sp.id];Object.keys(S.gm).forEach(k=>{if(!S.miss.some(m=>m.id===k))delete S.gm[k]})}
 if(q.sp.k==='g'||q.sp.k==='x'){S.seenG=S.seenG||[];S.seenG.push(q.sp.id);if(S.seenG.length>3500)S.seenG=S.seenG.slice(-3000)}
 S.tc=S.tc||{};(q.tags||[]).forEach(t=>{S.tc[t]=(S.tc[t]||0)+1});if(q.sit!==undefined){const k=q.sp.id+'~'+q.sit;S.seenU[k]=(S.seenU[k]||0)+1}
-mast(q.tags,ok,q.lv,(q.sp&&q.sp.sc===1)?.5:1);snap();game(ok,q.lv);sv()}
+mast(q.tags,ok,q.lv,(q.sp&&q.sp.sc===1)?.5:1);snap();game(ok,q.lv);try{wkAdd(ok)}catch(e){}sv()}
 function game(ok,l){const g=S.g,d=today();if(g.day!==d){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);g.streak=g.day===y?g.streak+1:1;g.day=d;g.dq=0}
 g.dq++;lastXp=0;if(ok){combo++;if([3,5,8,12].includes(combo))setTimeout(()=>{sfx('combo');toast(`${combo} bonnes réponses d’affilée !`)},350)}else combo=0;
 if(g.dq===g.goal)setTimeout(()=>{sfx('lvl');toast('Objectif du jour atteint !')},900);hdr()}
@@ -3196,7 +3199,7 @@ function snU(p){const su=S.seenU||{};if(p.k==='t'){const x=T.find(z=>z[0]===p.id
 Object.keys(TN).forEach(t=>{if(!U[t])U[t]=[]});
 const fpc=v=>v.toFixed(1).replace('.',',');
 function hdr(){const g=S.g,p=jlpt(),w=Math.max(0,Math.min(100,p[5][0]));
-$('hd').innerHTML=`<div class="hdr"><div class="tt"><div class="ttl">ヴィンセントの<ruby>日本語<rt>にほんご</rt></ruby></div></div><div class="hb"><button class="ib" aria-label="Accueil" title="Accueil" onclick="flip(home)">⌂</button><button class="ib" aria-label="Menu" aria-expanded="${S.menu?'true':'false'}" title="Menu" onclick="menu()">${S.menu?'✕':'☰'}</button></div></div><div class="st"><span class="sc" title="Couverture du programme N5"><i>N5</i> ${fpc(p[5][0])} %</span><span class="sc" title="Couverture du programme N4"><i>N4</i> ${fpc(p[4][0])} %</span><span class="sc" title="Couverture du programme N3"><i>N3</i> ${fpc(p[3][0])} %</span><span class="sc" title="Jours d’affilée">🔥 ${g.streak||0} j</span><span class="sc" title="Questions du jour">🎯 ${Math.min(g.dq,g.goal)}/${g.goal}</span><span class="sc" title="Temps de travail actif du jour"><span id="tgl">${tmLine()}</span></span></div><div class="xp"><i style="width:${w}%"></i></div>${S.menu?`<div class="mn"><button onclick="S.menu=0;hdr();flip(shadow)">Écoute-répète</button><button onclick="S.menu=0;hdr();flip(exHome)">試験 · Examen blanc</button><button onclick="S.menu=0;hdr();flip(talkHome)">Discussion</button><button onclick="S.menu=0;hdr();flip(kanjiList)">Kanji (N5 à N3)</button><button onclick="S.menu=0;hdr();flip(rulesIndex)">Règles de grammaire</button><button onclick="S.menu=0;hdr();flip(kanaTable)">Révision : kana</button><button onclick="S.menu=0;hdr();flip(methods)">Méthodes (sources)</button><button onclick="S.menu=0;hdr();flip(smartScreen)">Séance intelligente</button><button onclick="S.menu=0;hdr();flip(mwScreen)">Mes mots${typeof mwBadge==='function'?mwBadge():''}</button><button onclick="S.menu=0;hdr();flip(txScreen)">Lire un texte</button><button onclick="S.menu=0;hdr();flip(drScreen)">Dessiner un kanji</button><button onclick="S.menu=0;hdr();flip(dicoScreen)">Mini-dico</button><button onclick="S.menu=0;hdr();flip(statsScreen)">Mes statistiques</button><button onclick="S.menu=0;hdr();flip(lookScreen)">Apparence</button><button onclick="S.menu=0;hdr();flip(remindScreen)">Rappel quotidien</button><button onclick="S.menu=0;hdr();flip(syncScreen)">Synchronisation (téléphone / ordi)</button><button onclick="S.menu=0;hdr();flip(reportsScreen)">Mes signalements${(S.rep||[]).length?' ('+(S.rep||[]).length+')':''}</button><button onclick="S.menu=0;hdr();flip(atelier)">Atelier et voix</button><button onclick="mute()">Son du jeu : ${S.mute?'non':'oui'}</button>${CAN?`<button onclick="inst()">Installer l’appli</button><button onclick="share()">Partager l’appli</button>`:''}</div>`:''}`}
+$('hd').innerHTML=`<div class="hdr"><div class="tt"><div class="ttl">ヴィンセントの<ruby>日本語<rt>にほんご</rt></ruby></div></div><div class="hb"><button class="ib" aria-label="Accueil" title="Accueil" onclick="flip(home)">⌂</button><button class="ib" aria-label="Menu" aria-expanded="${S.menu?'true':'false'}" title="Menu" onclick="menu()">${S.menu?'✕':'☰'}</button></div></div><div class="st"><span class="sc" title="Couverture du programme N5"><i>N5</i> ${fpc(p[5][0])} %</span><span class="sc" title="Couverture du programme N4"><i>N4</i> ${fpc(p[4][0])} %</span><span class="sc" title="Couverture du programme N3"><i>N3</i> ${fpc(p[3][0])} %</span><span class="sc" title="Jours d’affilée">🔥 ${g.streak||0} j</span><span class="sc" title="Questions du jour">🎯 ${Math.min(g.dq,g.goal)}/${g.goal}</span><span class="sc" title="Temps de travail actif du jour"><span id="tgl">${tmLine()}</span></span></div><div class="xp"><i style="width:${w}%"></i></div>${S.menu?`<div class="mn"><button onclick="S.menu=0;hdr();flip(shadow)">Écoute-répète</button><button onclick="S.menu=0;hdr();flip(exHome)">試験 · Examen blanc</button><button onclick="S.menu=0;hdr();flip(talkHome)">Discussion</button><button onclick="S.menu=0;hdr();flip(kanjiList)">Kanji (N5 à N3)</button><button onclick="S.menu=0;hdr();flip(rulesIndex)">Règles de grammaire</button><button onclick="S.menu=0;hdr();flip(kanaTable)">Révision : kana</button><button onclick="S.menu=0;hdr();flip(methods)">Méthodes (sources)</button><button onclick="S.menu=0;hdr();flip(smartScreen)">Séance intelligente</button><button onclick="S.menu=0;hdr();flip(mwScreen)">Mes mots${typeof mwBadge==='function'?mwBadge():''}</button><button onclick="S.menu=0;hdr();flip(txScreen)">Lire un texte</button><button onclick="S.menu=0;hdr();flip(drScreen)">Dessiner un kanji</button><button onclick="S.menu=0;hdr();flip(plScreen)">Plan de route${typeof plBadge==='function'?plBadge():''}</button><button onclick="S.menu=0;hdr();flip(dicoScreen)">Mini-dico</button><button onclick="S.menu=0;hdr();flip(statsScreen)">Mes statistiques</button><button onclick="S.menu=0;hdr();flip(lookScreen)">Apparence</button><button onclick="S.menu=0;hdr();flip(remindScreen)">Rappel quotidien</button><button onclick="S.menu=0;hdr();flip(syncScreen)">Synchronisation (téléphone / ordi)</button><button onclick="S.menu=0;hdr();flip(reportsScreen)">Mes signalements${(S.rep||[]).length?' ('+(S.rep||[]).length+')':''}</button><button onclick="S.menu=0;hdr();flip(atelier)">Atelier et voix</button><button onclick="mute()">Son du jeu : ${S.mute?'non':'oui'}</button>${CAN?`<button onclick="inst()">Installer l’appli</button><button onclick="share()">Partager l’appli</button>`:''}</div>`:''}`}
 function enhance0(){card.querySelectorAll('.jp').forEach(e=>{if(e.dataset.u)return;e.dataset.u=1;
 const nodes=[],tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);while(tw.nextNode())nodes.push(tw.currentNode);
 const re=/([\u4e00-\u9fff々]+)\(([\u3040-\u309f\u30a0-\u30ff\u30fc]+)\)|([\u3040-\u309f\u30a0-\u30ff\u30fc])|([\s\S])/g;
@@ -4402,6 +4405,87 @@ function drFind(){const o=$('dro');if(!o||!DRW)return;if(!KRC){o.innerHTML='<p c
 function krOpen(k){bdLoad().catch(()=>{}).then(()=>{let info='';try{info=bdKanjiInfo(k)}catch(e){}
  dxSheet(`<div class="dh"><b class="dj">${k}</b></div>${info||''}<div class="act" style="margin:10px 0 0"><button class="on" onclick="dxClose();strokeScreen('${k}')">Ordre des traits</button><button onclick="krCopy('${k}',this)">Copier</button><button onclick="dxClose();dicoScreen('${k}')">Dans le dico</button></div>`)})}
 function krCopy(k,b){try{navigator.clipboard.writeText(k).then(()=>{b.textContent='✓ Copié'},()=>{b.textContent='Copie impossible'})}catch(e){b.textContent='Copie impossible'}}
+
+/* ===================== Plan de route : JLPT, départ, rythme conseillé, bilan hebdomadaire ===================== */
+const PLDEF={dep:'2027-10-01',job:'2027-04-28',tgt:85};
+const plDN=iso=>Math.floor(Date.parse(iso+'T00:00:00Z')/864e5),plIso=n=>new Date(n*864e5).toISOString().slice(0,10);
+const plFmt=iso=>new Date(iso+'T12:00:00Z').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const plF1=x=>(Math.round(x*10)/10).toString().replace('.',',');
+/* compteur de réponses par jour (alimenté par record()) */
+function wkAdd(ok){S.wk=S.wk||{};const d=today(),e=S.wk[d]||(S.wk[d]={n:0,o:0});e.n++;if(ok)e.o++;const ks=Object.keys(S.wk);if(ks.length>140){ks.sort().slice(0,ks.length-120).forEach(k=>delete S.wk[k])}}
+/* JLPT : premier dimanche de juillet et de décembre (dates calculées, à vérifier sur jlpt.jp) */
+function plFirstSun(y,m){const d=new Date(Date.UTC(y,m,1));while(d.getUTCDay()!==0)d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10)}
+function plSessions(){const y=new Date().getFullYear(),t=plDN(today()),L=[];for(let k=y;k<=y+2;k++)[[6,'Juillet'],[11,'Décembre']].forEach(([m,n])=>{const d=plFirstSun(k,m);if(plDN(d)>=t)L.push({d,lab:n+' '+k})});return L.slice(0,4)}
+function plCfg(){S.pl=S.pl||{};const p=S.pl,ses=plSessions();let lv=p.lv;
+ if(!lv){const j=jlpt();lv=[5,4,3].find(l=>j[l][0]<(p.tgt||PLDEF.tgt))||3}
+ let ex=p.ex;if(ex===undefined||ex===null){const f=ses.find(s=>plDN(s.d)-plDN(today())>=30);ex=f?f.d:''}
+ return{dep:p.dep||PLDEF.dep,job:p.job||PLDEF.job,lv,ex,tgt:p.tgt||PLDEF.tgt}}
+function plSet(k,v){S.pl=S.pl||{};const c=plCfg();S.pl.lv=c.lv;S.pl.ex=c.ex;S.pl.tgt=c.tgt;S.pl.dep=c.dep;S.pl.job=c.job;S.pl[k]=(k==='lv'||k==='tgt')?+v:v;sv();plScreen()}
+/* rythme observé : points de couverture gagnés par semaine sur les 28 derniers jours (ou tout l'historique) */
+function plPace(lv){const col={5:1,4:2,3:3}[lv],cv=(S.cv||[]).filter(r=>r&&r[0]);if(cv.length<2)return null;const t=plDN(today());let w=cv.filter(r=>t-plDN(r[0])<=28);if(w.length<2)w=cv;
+ const a=w[0],b=w[w.length-1],days=plDN(b[0])-plDN(a[0]);if(days<5)return null;const pts=b[col]-a[col];
+ let min=0;for(let d=plDN(a[0]);d<=plDN(b[0]);d++)min+=((S.act||{})[plIso(d)]||0)/60;return{perWeek:pts/(days/7),pts,days,min}}
+function plLast7(off){const t=plDN(today())-off,r={min:0,days:0,n:0,o:0};for(let i=0;i<7;i++){const k=plIso(t-i),m=((S.act||{})[k]||0)/60;r.min+=m;if(m>=1)r.days++;const w=(S.wk||{})[k];if(w){r.n+=w.n;r.o+=w.o}}return r}
+function plCovAt(lv,dayN){const col={5:1,4:2,3:3}[lv];let v=null;(S.cv||[]).forEach(r=>{if(r&&plDN(r[0])<=dayN)v=r[col]});return v}
+function plAnalyse(){const c=plCfg(),j=jlpt(),cur=j[c.lv][0],t=plDN(today()),pace=plPace(c.lv),exN=c.ex?plDN(c.ex):null,need=Math.max(0,c.tgt-cur),weeks=exN!==null?Math.max(0,(exN-t)/7):null;
+ const r={c,cur,need,weeks,pace,needWeek:(weeks&&weeks>.1)?need/weeks:null};
+ if(pace&&pace.perWeek>.05&&need>0){r.etaDays=Math.ceil(need/pace.perWeek*7);r.eta=plIso(t+r.etaDays)}
+ const act=pace&&pace.pts>=1&&pace.min>=10?pace.min/pace.pts:null;r.costPt=act;
+ if(need>0&&r.needWeek!==null){const cost=act||25,perDay=r.needWeek*cost/6;r.recMin=Math.max(10,Math.min(90,Math.round(perDay/5)*5));r.recBasis=act?'d’après ton rythme réel':'estimation de départ (elle se précisera avec ton historique)'}
+ const ex=(S.ex||[]).filter(e=>e.lv===c.lv).slice(-1)[0];r.exam=ex||null;return r}
+function plChart(a){const c=a.c,col={5:1,4:2,3:3}[c.lv],cv=(S.cv||[]).filter(r=>r&&r[0]).map(r=>[plDN(r[0]),r[col]]),t=plDN(today());
+ const marks=[[c.ex?plDN(c.ex):null,'JLPT'],[plDN(c.job),'Fin du travail'],[plDN(c.dep),'Départ']].filter(m=>m[0]!==null&&m[0]>=t-30);
+ const x0=Math.min(cv.length?cv[0][0]:t,t-14),x1=Math.max(t+30,...marks.map(m=>m[0]));const W=340,H=170,L=30,R=8,T=12,B=26,X=d=>L+(d-x0)/(x1-x0)*(W-L-R),Y=v=>T+(100-v)/100*(H-T-B);
+ let g=[0,25,50,75,100].map(v=>`<line x1="${L}" y1="${Y(v)}" x2="${W-R}" y2="${Y(v)}" stroke="currentColor" opacity=".13"/><text x="${L-4}" y="${Y(v)+3}" font-size="9" text-anchor="end" fill="currentColor" opacity=".7">${v}</text>`).join('');
+ g+=`<line x1="${L}" y1="${Y(c.tgt)}" x2="${W-R}" y2="${Y(c.tgt)}" stroke="var(--ac,#b5382a)" stroke-dasharray="4 3" opacity=".8"/><text x="${W-R}" y="${Y(c.tgt)-3}" font-size="9" text-anchor="end" fill="var(--ac,#b5382a)">objectif ${c.tgt} %</text>`;
+ if(cv.length)g+=`<polyline fill="none" stroke="var(--ac,#b5382a)" stroke-width="2.2" stroke-linejoin="round" points="${cv.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}"/>`;
+ const last=cv.length?cv[cv.length-1]:[t,a.cur];g+=`<circle cx="${X(last[0])}" cy="${Y(last[1])}" r="3.5" fill="var(--ac,#b5382a)"/>`;
+ if(a.pace&&a.pace.perWeek>.05){const tn=Math.min(x1,t+Math.ceil((100-last[1])/a.pace.perWeek*7));const yv=Math.min(100,last[1]+(tn-t)/7*a.pace.perWeek);g+=`<line x1="${X(last[0])}" y1="${Y(last[1])}" x2="${X(tn)}" y2="${Y(yv)}" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 3" opacity=".7"/>`}
+ g+=marks.map((m,i)=>`<line x1="${X(m[0])}" y1="${T}" x2="${X(m[0])}" y2="${H-B}" stroke="currentColor" opacity=".45"/><text x="${X(m[0])-3}" y="${H-B+11+(i%2)*10}" font-size="9" text-anchor="${X(m[0])>W-60?'end':'start'}" fill="currentColor">${m[1]}</text>`).join('');
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe de ta couverture JLPT ${c.lv} avec objectif et échéances" style="width:100%;height:auto;display:block;color:var(--t1)">${g}</svg>`}
+function plWeekKey(){const t=plDN(today()),dow=(new Date(t*864e5).getUTCDay()+6)%7;return plIso(t-dow)}
+function plBadge(){try{const dow=(new Date(plDN(today())*864e5).getUTCDay()+6)%7;return(dow<=1&&(S.pl||{}).seen!==plWeekKey())?' · bilan de la semaine prêt':''}catch(e){return''}}
+function plAdvice(a,w1,w0){const L=[];
+ if(w1.days<4)L.push('Vise au moins 4 jours actifs par semaine : mieux vaut 15 minutes souvent que 2 heures une fois.');
+ if(w1.n>=20&&w1.o/w1.n<.65)L.push('Ta précision est basse cette semaine : ralentis, relis les corrections et lance une « Séance intelligente » pour revoir tes erreurs.');
+ if(w1.n>=20&&w1.o/w1.n>.9)L.push('Excellente précision : tu peux passer à un niveau de difficulté plus élevé.');
+ if(w0.min>0&&w1.min<w0.min*.6)L.push('Tu as moins travaillé que la semaine dernière : même 10 minutes par jour relancent la mémoire.');
+ const last=(S.ex||[]).slice(-1)[0];if(!last||plDN(today())-plDN(last.d)>30)L.push('Aucun examen blanc depuis plus d’un mois : fais-en un en « Officiel (durée réelle) » pour mesurer où tu en es.');
+ if(a.need>0&&a.eta&&a.c.ex&&plDN(a.eta)>plDN(a.c.ex))L.push('À ce rythme tu seras prêt après l’examen visé : augmente un peu le temps quotidien ou vise la session suivante.');
+ if(!L.length)L.push('Rythme solide : continue comme ça.');return L}
+function plScreen(){mode='plan';stopAudio();bar.innerHTML='<span>Plan de route</span><span></span>';pg.style.width='0';S.pl=S.pl||{};S.pl.seen=plWeekKey();
+ const a=plAnalyse(),c=a.c,t=plDN(today()),dl=iso=>{const n=plDN(iso)-t;return n<0?'passé':n===0?'aujourd’hui':n+' j'},ses=plSessions();
+ const w1=plLast7(0),w0=plLast7(7),pc=w1.n?Math.round(100*w1.o/w1.n):null,pc0=w0.n?Math.round(100*w0.o/w0.n):null;
+ const cv1=plCovAt(c.lv,t),cv0=plCovAt(c.lv,t-7),gain=(cv1!==null&&cv0!==null)?cv1-cv0:null;
+ const st=Object.entries(S.st||{}).filter(([k,v])=>v.n>=10).map(([k,v])=>[k,v.ok/v.n,v.n]).sort((x,y)=>x[1]-y[1]).slice(0,3);
+ const j=jlpt(),mil=[5,4,3].map(l=>{const p=plPace(l),need=Math.max(0,c.tgt-j[l][0]);return{l,cur:j[l][0],eta:need<=0?'atteint':(p&&p.perWeek>.05?plFmt(plIso(t+Math.ceil(need/p.perWeek*7))):'—')}});
+ let verdict='';
+ if(c.ex){const dd=plDN(c.ex)-t;if(a.need<=0)verdict=`<b>Objectif atteint</b> : ta couverture N${c.lv} est à ${plF1(a.cur)} % (objectif ${c.tgt} %). Continue de réviser pour la garder.`;
+  else if(dd<0)verdict='Cet examen est passé : choisis la session suivante.';
+  else{verdict=`Couverture N${c.lv} : <b>${plF1(a.cur)} %</b> → objectif ${c.tgt} % avant le ${plFmt(c.ex)} (${Math.round(a.weeks)} semaine${Math.round(a.weeks)>1?'s':''}).<br>Il faut gagner <b>${plF1(a.needWeek)} point${a.needWeek>=2?'s':''} par semaine</b>.`;
+   if(a.pace)verdict+=` Ton rythme réel : ${a.pace.perWeek>=0?'+':''}${plF1(a.pace.perWeek)} par semaine.`;
+   if(a.eta){const late=plDN(a.eta)-plDN(c.ex);verdict+=`<br>À ce rythme, tu atteins l’objectif vers le <b>${plFmt(a.eta)}</b> : ${late>7?'<b>'+Math.round(late/7)+' semaine'+(Math.round(late/7)>1?'s':'')+' de retard</b>':late<-7?'<b>'+Math.round(-late/7)+' semaine'+(Math.round(-late/7)>1?'s':'')+' d’avance</b>':'dans les temps'}.`}
+   else verdict+='<br>Pas encore assez d’historique pour prévoir une date : travaille quelques jours et reviens ici.';
+   if(a.recMin)verdict+=`<br>Rythme conseillé : <b>environ ${a.recMin} min par jour, 6 jours sur 7</b> — ${a.recBasis}.`}}
+ else verdict='Choisis un examen visé pour obtenir ton plan.';
+ const exm=a.exam?`<p class="sm" style="margin:8px 0 0">Dernier examen blanc N${c.lv} : ${a.exam.sc?Math.round(a.exam.sc[0])+' / 180':a.exam.c+' / '+a.exam.n} (${plFmt(a.exam.d)})${a.exam.pass?' · seuil atteint ✓':''}.</p>`:'';
+ card.innerHTML=`<p class="h1">Plan de route</p>
+<div class="sec"><div class="plc"><div><b>${dl(c.job)}</b><span class="sm">fin du travail</span></div><div><b>${dl(c.dep)}</b><span class="sm">départ au Japon</span></div><div><b>${c.ex?dl(c.ex):'—'}</b><span class="sm">JLPT visé</span></div></div></div>
+<div class="sec"><h3>Ton objectif</h3><div class="plg">
+<label class="sm">Niveau<select onchange="plSet('lv',this.value)"><option value="5"${c.lv===5?' selected':''}>N5</option><option value="4"${c.lv===4?' selected':''}>N4</option><option value="3"${c.lv===3?' selected':''}>N3</option></select></label>
+<label class="sm">Session<select onchange="plSet('ex',this.value)">${ses.map(s=>`<option value="${s.d}"${c.ex===s.d?' selected':''}>${s.lab}</option>`).join('')}<option value=""${!c.ex?' selected':''}>Aucune</option></select></label>
+<label class="sm">Couverture visée<select onchange="plSet('tgt',this.value)">${[70,80,85,90].map(v=>`<option value="${v}"${c.tgt===v?' selected':''}>${v} %</option>`).join('')}</select></label>
+<label class="sm">Fin du travail<input type="date" value="${c.job}" onchange="plSet('job',this.value)"></label>
+<label class="sm">Départ<input type="date" value="${c.dep}" onchange="plSet('dep',this.value)"></label></div></div>
+<div class="sec"><h3>Où tu en es</h3><p style="margin:0">${verdict}</p>${exm}<div style="margin-top:10px">${plChart(a)}</div><p class="sm" style="margin:2px 0 0">Courbe : couverture N${c.lv} · pointillé : prévision à ton rythme actuel.</p></div>
+<div class="sec"><h3>Bilan des 7 derniers jours</h3><div class="smr"><b>${w1.days} jour${w1.days>1?'s':''} actif${w1.days>1?'s':''} · ${Math.round(w1.min)} min</b><span class="sm">semaine précédente : ${w0.days} j · ${Math.round(w0.min)} min</span></div>
+<p style="margin:8px 0 0">${w1.n?`${w1.n} réponse${w1.n>1?'s':''}, <b>${pc} %</b> justes${pc0!==null?' (semaine précédente : '+pc0+' %)':''}.`:'Aucune réponse enregistrée cette semaine.'}${gain!==null?` Couverture N${c.lv} : ${gain>=0?'+':''}${plF1(gain)} point${Math.abs(gain)>=2?'s':''}.`:''}</p>
+${st.length?`<p class="sm" style="margin:8px 0 0">Thèmes les plus fragiles (depuis le début) : ${st.map(x=>(TN[x[0]]||x[0])+' ('+Math.round(100*x[1])+' %)').join(' · ')}</p>`:''}
+<h3 style="margin-top:14px">Conseils pour la semaine</h3><ul class="sm" style="margin:0;padding-left:18px">${plAdvice(a,w1,w0).map(x=>'<li>'+x+'</li>').join('')}</ul>
+<div class="act" style="margin-top:10px"><button class="on" onclick="flip(smartScreen)">Séance intelligente</button><button onclick="flip(mwScreen)">Mes mots</button><button onclick="flip(exHome)">Examen blanc</button></div></div>
+<div class="sec"><h3>Quand seras-tu prêt ?</h3><p class="sm" style="margin:0 0 6px">À ton rythme actuel, pour atteindre ${c.tgt} % de couverture :</p>${mil.map(m=>`<div class="smr"><b>N${m.l}</b><span class="sm">${plF1(m.cur)} % · ${m.eta}</span></div>`).join('')}</div>
+<div class="sec"><h3>À savoir sur le JLPT</h3><p class="sm" style="margin:0">Il a lieu deux fois par an, le premier dimanche de juillet et de décembre : les dates affichées sont calculées avec cette règle, vérifie-les sur <a href="https://www.jlpt.jp/e/" target="_blank" rel="noopener">jlpt.jp</a> avant de t’inscrire. À Paris, l’inscription passe par l’Inalco ; les inscriptions ouvrent plusieurs mois avant. Au Japon, d’après des articles récents, le JLPT est surtout ouvert aux résidents : vérifie ce point avant de compter sur la session de décembre 2027.</p></div>
+<div class="act"><button onclick="flip(home)">Retour</button></div>`}
 
 /* ===================== Rappel quotidien : fichier calendrier (.ics) et lien Google Agenda ===================== */
 const RMD=[['MO','Lun'],['TU','Mar'],['WE','Mer'],['TH','Jeu'],['FR','Ven'],['SA','Sam'],['SU','Dim']];
