@@ -300,6 +300,8 @@ table.ext{width:100%;border-collapse:collapse;margin:12px 0}table.ext td{padding
 #glb.on{background:var(--acs);border-color:var(--ac);color:var(--ac2)}
 .dsn{margin:0 0 6px;padding-left:22px}.dsn li{margin:0 0 2px;font-size:17px}
 .kji{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding:8px 10px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)}.kji .jpx{font-size:30px;line-height:1.1}.kji>span{flex:1;min-width:0}
+.tap.tk{border-bottom:1px dotted color-mix(in srgb,var(--t2) 55%,transparent)}
+.ftb{font:inherit;font-size:12px;margin-left:4px;padding:3px 9px;border-radius:999px;border:1px solid var(--bd,currentColor);background:var(--inb);color:var(--t1);cursor:pointer;white-space:nowrap}
 
 /* thèmes (générés par themes.py) */
 :root{--bg:#f5f1e8;--s2:#fffdf9;--bd:#e8e0cf;--bd2:#c9bda4;--t1:#2a2622;--t2:#645c50;--okb:#e4efdf;--okt:#2a5925;--kob:#f8e3de;--kot:#8a2a1e;--inb:#e8edf5;--int:#264a7c;--ac:#b3382a;--ac2:#9a2f23;--acs:#f7e4e0;--onac:#ffffff;--gold:#b8860b;--sh:0 1px 2px rgba(50,35,10,.06),0 8px 24px rgba(50,35,10,.07);--seal:#c23b2b}
@@ -3324,7 +3326,7 @@ const html=`<div class="sdp"><p class="jp" style="font-size:20px;margin:0 0 4px"
 return {c:c0,tip:tip.replace(/"/g,'’'),html,r:R}}
 function segs(src){return src.replace(/\[([^\]|]*)(\|[^\]]*)?\]/g,'$1').split('/').filter(Boolean).map(seg)}
 let SEGS=[];
-function segShow(i){const a=SEGS[i],d=$('sd');if(!a||!d)return;document.querySelectorAll&&card.querySelectorAll('.seg').forEach((x,k)=>x.classList.toggle('on',k===i));d.innerHTML=a.html;enhance();if(d.scrollIntoView)d.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function segShow(i){const a=SEGS[i],d=$('sd');if(!a||!d)return;document.querySelectorAll&&card.querySelectorAll('.seg').forEach((x,k)=>x.classList.toggle('on',k===i));d.innerHTML=a.html+`<div class="sdp sdfull" style="margin-top:10px"><p class="sm" style="margin:0 0 4px">Toute la phrase (le morceau touché est en gras) :</p><p class="jp" style="font-size:18px;margin:0 0 4px">${SEGS.map((x,k)=>k===i?'<b>'+x.c+'</b>':x.c).join('')}</p></div>`;enhance();if(d.scrollIntoView)d.scrollIntoView({behavior:'smooth',block:'nearest'})}
 
 /* ===================== Suggestions kanji / katakana (jamais automatiques) ===================== */
 const KANAONLY=new Set(['すみません','ありがとう','ありがとうございます','ごめんなさい','おはよう','こんにちは','こんばんは','さようなら','いただきます','ごちそうさま','ただいま','おかえりなさい','いってきます','いってらっしゃい','おやすみなさい','よろしく','おねがいします','はじめまして','ください','どうぞ','いらっしゃいませ','ありません','あります','います','いません','かもしれません','ましょう','ませんか','たいです','です','でした','ここ','そこ','あそこ','どこ','だれ','いつ','どれ','それ','これ','あれ','とても','たくさん','すこし','ゆっくり','まっすぐ','いくら','でも','しかし','そして','それから','たぶん','きっと','もう','まだ','また','もっと','ぜひ','ので','のに','から','まで','より','けど','ですか','ますか','ません','ました','います','だから','どうして','なぜ','ちょっと','ずっと','よく','いつも','ときどき','あまり','ぜんぜん','とても','おいしい','かわいい','すごい','やばい','いい','よい','ない']);
@@ -3357,10 +3359,21 @@ card.innerHTML=`<p class="h1">Les kana</p><div class="act" style="margin:0 0 12p
 
 /* ===================== Écoute des mots japonais intégrés aux explications ===================== */
 function tapify(){if(!document.createTreeWalker)return;const tw=document.createTreeWalker(card,NodeFilter.SHOW_TEXT),nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
-const re=/([\u4e00-\u9fff々]+)\(([\u3040-\u309f\u30a0-\u30ff\u30fc]+)\)/g;
-nodes.forEach(nd=>{const p=nd.parentNode;if(!p||(p.closest&&p.closest('.jp,button,.u,.tap,.seg,.chip,.chip2,.jpx,.who,input,textarea,.ctl')))return;const t=nd.nodeValue;re.lastIndex=0;if(!re.test(t))return;re.lastIndex=0;
-const f=document.createDocumentFragment();let last=0,m;while((m=re.exec(t))){f.appendChild(document.createTextNode(t.slice(last,m.index)));const sp=document.createElement('span');sp.className='tap';sp.dataset.r=m[2];sp.title='Toucher pour écouter';sp.appendChild(document.createTextNode(m[1]));{const fu=document.createElement('span');fu.className='fu';fu.textContent='('+m[2]+')';sp.appendChild(fu)}sp.onclick=ev=>{ev.stopPropagation();playKana(sp.dataset.r)};f.appendChild(sp);last=m.index+m[0].length}
-f.appendChild(document.createTextNode(t.slice(last)));p.replaceChild(f,nd)})}
+const re=/([\u4e00-\u9fff々]+)\(([\u3040-\u309f\u30a0-\u30ff\u30fc]+)\)|([\u3040-\u309f\u30a0-\u30ff\u30fc]+)/g,pair=/[\u4e00-\u9fff々]+\([\u3040-\u309f\u30a0-\u30ff\u30fc]+\)/,kana=/[\u3040-\u309f\u30a0-\u30ff]/;
+const blk=el=>el.closest('p,li,div,td')||el;
+nodes.forEach(nd=>{const p=nd.parentNode;if(!p||(p.closest&&p.closest('.jp,button,.u,.tap,.seg,.chip,.chip2,.jpx,.who,input,textarea,.ctl,#dicop,.gl')))return;const t=nd.nodeValue;if(!kana.test(t))return;
+const ctx=pair.test(t)||pair.test(blk(p).textContent||'');if(!ctx)return;re.lastIndex=0;
+const f=document.createDocumentFragment();let last=0,m,any=0;while((m=re.exec(t))){any=1;f.appendChild(document.createTextNode(t.slice(last,m.index)));const sp=document.createElement('span');sp.className='tap';
+if(m[1]){sp.dataset.r=m[2];sp.appendChild(document.createTextNode(m[1]));const fu=document.createElement('span');fu.className='fu';fu.textContent='('+m[2]+')';sp.appendChild(fu)}else{sp.dataset.r=m[3];sp.classList.add('tk');sp.appendChild(document.createTextNode(m[3]))}
+sp.title='Toucher pour écouter';sp.onclick=ev=>{ev.stopPropagation();playKana(sp.dataset.r)};f.appendChild(sp);last=m.index+m[0].length}
+if(!any)return;f.appendChild(document.createTextNode(t.slice(last)));p.replaceChild(f,nd)});
+try{fullTap()}catch(e){}}
+/* Bouton « phrase entière » : lit d'une traite tous les morceaux japonais d'un bloc d'explication */
+function fullTap(){const seen=new Set();card.querySelectorAll('.tap').forEach(t=>{const b=t.closest('p,li,div,td');if(!b||seen.has(b)||b.closest('.jp,.ctl,.seg,#dicop,.gl'))return;seen.add(b);
+if(b.querySelector(':scope > .ftb'))return;const taps=[...b.querySelectorAll('.tap')];if(taps.filter(x=>x.closest('p,li,div,td')===b).length<2)return;
+const bt=document.createElement('button');bt.className='ftb';bt.type='button';bt.textContent='🔊 phrase entière';bt.title='Écouter toute la phrase d’une traite';
+bt.onclick=ev=>{ev.stopPropagation();const kk=[];let prev=null;taps.forEach(x=>{if(x.closest('p,li,div,td')!==b)return;kk.push(x.dataset.r)});playKana(kk.join(''))};b.appendChild(document.createTextNode(' '));b.appendChild(bt)})}
+
 function enhance(){enhance0();try{tapify()}catch(e){}try{const q=(typeof Q!=='undefined'&&Q)?Q[cx]:null;if(mode==='front'&&q&&q.big&&card.querySelectorAll)card.querySelectorAll('.opt').forEach(b=>{b.style.fontSize='34px'});if(mode==='front'&&q&&q.ecText&&!q.ecAuto){q.ecAuto=1;setTimeout(()=>{try{ecPlay()}catch(e){}},450)}}catch(e){}}
 
 /* ===================== Son robuste : voix de l'appareil, adresses en ligne multiples, diagnostic ===================== */
