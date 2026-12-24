@@ -5,5 +5,7 @@ Ce fichier est dérivé du projet KanjiVG (https://kanjivg.tagaini.net/ ; https:
 (https://creativecommons.org/licenses/by-sa/3.0/).
 
 Modifications : seuls les tracés (attributs « d » des éléments path, dans l'ordre des traits) et la position des
-numéros de traits ont été extraits de 535 kanji, puis regroupés dans un fichier JSON.
+numéros de traits ont été extraits de 2 066 kanji (release r20260714 de KanjiVG ; script mkstrokes.py), puis regroupés dans un fichier JSON.
 Ce fichier de données reste soumis à la même licence CC BY-SA 3.0. Le reste de l'application n'en est pas dérivé.
+
+L'index de reconnaissance (kreco.json) est dérivé des mêmes tracés (8 points échantillonnés par trait, coordonnées quantifiées) ; il est distribué sous la même licence CC BY-SA 3.0.
