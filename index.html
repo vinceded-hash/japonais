@@ -328,6 +328,8 @@ table.ext{width:100%;border-collapse:collapse;margin:12px 0}table.ext td{padding
 #hfo .hfb button{font:inherit;font-size:34px;color:#fff;background:#262c3a;border:2px solid #4a5268;border-radius:20px;min-height:96px}#hfo .hfb .hfbig{background:#ffd25a;color:#0e1014;border-color:#ffd25a;font-size:44px}
 #hfo .hfend{margin:auto;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;font-size:22px}#hfo .hfend b{font-size:34px}#hfo .hfend button{font:inherit;font-size:22px;color:#fff;background:#262c3a;border:2px solid #4a5268;border-radius:16px;padding:16px 28px;min-width:240px}
 body.hfon{overflow:hidden}
+.vjp{border-top:1px solid var(--bd,rgba(128,128,128,.25));padding-top:6px}.vjf{margin:0 0 2px;font-size:15px}
+#card input[type=search]{font:inherit;font-size:15px;color:var(--t1);background:var(--inb);border:1px solid var(--bd,rgba(128,128,128,.4));border-radius:12px;padding:9px 12px;min-height:40px}
 
 /* thèmes (générés par themes.py) */
 :root{--bg:#f5f1e8;--s2:#fffdf9;--bd:#e8e0cf;--bd2:#c9bda4;--t1:#2a2622;--t2:#645c50;--okb:#e4efdf;--okt:#2a5925;--kob:#f8e3de;--kot:#8a2a1e;--inb:#e8edf5;--int:#264a7c;--ac:#b3382a;--ac2:#9a2f23;--acs:#f7e4e0;--onac:#ffffff;--gold:#b8860b;--sh:0 1px 2px rgba(50,35,10,.06),0 8px 24px rgba(50,35,10,.07);--seal:#c23b2b}
@@ -3209,7 +3211,7 @@ function snU(p){const su=S.seenU||{};if(p.k==='t'){const x=T.find(z=>z[0]===p.id
 Object.keys(TN).forEach(t=>{if(!U[t])U[t]=[]});
 const fpc=v=>v.toFixed(1).replace('.',',');
 function hdr(){const g=S.g,p=jlpt(),w=Math.max(0,Math.min(100,p[5][0]));
-$('hd').innerHTML=`<div class="hdr"><div class="tt"><div class="ttl">ヴィンセントの<ruby>日本語<rt>にほんご</rt></ruby></div></div><div class="hb"><button class="ib" aria-label="Accueil" title="Accueil" onclick="flip(home)">⌂</button><button class="ib" aria-label="Menu" aria-expanded="${S.menu?'true':'false'}" title="Menu" onclick="menu()">${S.menu?'✕':'☰'}</button></div></div><div class="st"><span class="sc" title="Couverture du programme N5"><i>N5</i> ${fpc(p[5][0])} %</span><span class="sc" title="Couverture du programme N4"><i>N4</i> ${fpc(p[4][0])} %</span><span class="sc" title="Couverture du programme N3"><i>N3</i> ${fpc(p[3][0])} %</span><span class="sc" title="Jours d’affilée">🔥 ${g.streak||0} j</span><span class="sc" title="Questions du jour">🎯 ${Math.min(g.dq,g.goal)}/${g.goal}</span><span class="sc" title="Temps de travail actif du jour"><span id="tgl">${tmLine()}</span></span></div><div class="xp"><i style="width:${w}%"></i></div>${S.menu?`<div class="mn"><button onclick="S.menu=0;hdr();flip(shadow)">Écoute-répète</button><button onclick="S.menu=0;hdr();flip(exHome)">試験 · Examen blanc</button><button onclick="S.menu=0;hdr();flip(talkHome)">Discussion</button><button onclick="S.menu=0;hdr();flip(kanjiList)">Kanji (N5 à N3)</button><button onclick="S.menu=0;hdr();flip(rulesIndex)">Règles de grammaire</button><button onclick="S.menu=0;hdr();flip(kanaTable)">Révision : kana</button><button onclick="S.menu=0;hdr();flip(methods)">Méthodes (sources)</button><button onclick="S.menu=0;hdr();flip(smartScreen)">Séance intelligente</button><button onclick="S.menu=0;hdr();flip(mwScreen)">Mes mots${typeof mwBadge==='function'?mwBadge():''}</button><button onclick="S.menu=0;hdr();flip(txScreen)">Lire un texte</button><button onclick="S.menu=0;hdr();flip(drScreen)">Dessiner un kanji</button><button onclick="S.menu=0;hdr();flip(plScreen)">Plan de route${typeof plBadge==='function'?plBadge():''}</button><button onclick="S.menu=0;hdr();flip(hfScreen)">Mode voiture (main libre)</button><button onclick="S.menu=0;hdr();flip(dicoScreen)">Mini-dico</button><button onclick="S.menu=0;hdr();flip(statsScreen)">Mes statistiques</button><button onclick="S.menu=0;hdr();flip(lookScreen)">Apparence</button><button onclick="S.menu=0;hdr();flip(remindScreen)">Rappel quotidien</button><button onclick="S.menu=0;hdr();flip(syncScreen)">Synchronisation (téléphone / ordi)</button><button onclick="S.menu=0;hdr();flip(reportsScreen)">Mes signalements${(S.rep||[]).length?' ('+(S.rep||[]).length+')':''}</button><button onclick="S.menu=0;hdr();flip(atelier)">Atelier et voix</button><button onclick="mute()">Son du jeu : ${S.mute?'non':'oui'}</button>${CAN?`<button onclick="inst()">Installer l’appli</button><button onclick="share()">Partager l’appli</button>`:''}</div>`:''}`}
+$('hd').innerHTML=`<div class="hdr"><div class="tt"><div class="ttl">ヴィンセントの<ruby>日本語<rt>にほんご</rt></ruby></div></div><div class="hb"><button class="ib" aria-label="Accueil" title="Accueil" onclick="flip(home)">⌂</button><button class="ib" aria-label="Menu" aria-expanded="${S.menu?'true':'false'}" title="Menu" onclick="menu()">${S.menu?'✕':'☰'}</button></div></div><div class="st"><span class="sc" title="Couverture du programme N5"><i>N5</i> ${fpc(p[5][0])} %</span><span class="sc" title="Couverture du programme N4"><i>N4</i> ${fpc(p[4][0])} %</span><span class="sc" title="Couverture du programme N3"><i>N3</i> ${fpc(p[3][0])} %</span><span class="sc" title="Jours d’affilée">🔥 ${g.streak||0} j</span><span class="sc" title="Questions du jour">🎯 ${Math.min(g.dq,g.goal)}/${g.goal}</span><span class="sc" title="Temps de travail actif du jour"><span id="tgl">${tmLine()}</span></span></div><div class="xp"><i style="width:${w}%"></i></div>${S.menu?`<div class="mn"><button onclick="S.menu=0;hdr();flip(shadow)">Écoute-répète</button><button onclick="S.menu=0;hdr();flip(exHome)">試験 · Examen blanc</button><button onclick="S.menu=0;hdr();flip(talkHome)">Discussion</button><button onclick="S.menu=0;hdr();flip(kanjiList)">Kanji (N5 à N3)</button><button onclick="S.menu=0;hdr();flip(rulesIndex)">Règles de grammaire</button><button onclick="S.menu=0;hdr();flip(kanaTable)">Révision : kana</button><button onclick="S.menu=0;hdr();flip(methods)">Méthodes (sources)</button><button onclick="S.menu=0;hdr();flip(smartScreen)">Séance intelligente</button><button onclick="S.menu=0;hdr();flip(mwScreen)">Mes mots${typeof mwBadge==='function'?mwBadge():''}</button><button onclick="S.menu=0;hdr();flip(txScreen)">Lire un texte</button><button onclick="S.menu=0;hdr();flip(drScreen)">Dessiner un kanji</button><button onclick="S.menu=0;hdr();flip(plScreen)">Plan de route${typeof plBadge==='function'?plBadge():''}</button><button onclick="S.menu=0;hdr();flip(vjScreen)">Vie au Japon (phrases)</button><button onclick="S.menu=0;hdr();flip(hfScreen)">Mode voiture (main libre)</button><button onclick="S.menu=0;hdr();flip(dicoScreen)">Mini-dico</button><button onclick="S.menu=0;hdr();flip(statsScreen)">Mes statistiques</button><button onclick="S.menu=0;hdr();flip(lookScreen)">Apparence</button><button onclick="S.menu=0;hdr();flip(remindScreen)">Rappel quotidien</button><button onclick="S.menu=0;hdr();flip(syncScreen)">Synchronisation (téléphone / ordi)</button><button onclick="S.menu=0;hdr();flip(reportsScreen)">Mes signalements${(S.rep||[]).length?' ('+(S.rep||[]).length+')':''}</button><button onclick="S.menu=0;hdr();flip(atelier)">Atelier et voix</button><button onclick="mute()">Son du jeu : ${S.mute?'non':'oui'}</button>${CAN?`<button onclick="inst()">Installer l’appli</button><button onclick="share()">Partager l’appli</button>`:''}</div>`:''}`}
 function enhance0(){card.querySelectorAll('.jp').forEach(e=>{if(e.dataset.u)return;e.dataset.u=1;
 const nodes=[],tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);while(tw.nextNode())nodes.push(tw.currentNode);
 const re=/([\u4e00-\u9fff々]+)\(([\u3040-\u309f\u30a0-\u30ff\u30fc]+)\)|([\u3040-\u309f\u30a0-\u30ff\u30fc])|([\s\S])/g;
@@ -4497,8 +4499,109 @@ ${st.length?`<p class="sm" style="margin:8px 0 0">Thèmes les plus fragiles (dep
 <div class="sec"><h3>À savoir sur le JLPT</h3><p class="sm" style="margin:0">Il a lieu deux fois par an, le premier dimanche de juillet et de décembre : les dates affichées sont calculées avec cette règle, vérifie-les sur <a href="https://www.jlpt.jp/e/" target="_blank" rel="noopener">jlpt.jp</a> avant de t’inscrire. À Paris, l’inscription passe par l’Inalco ; les inscriptions ouvrent plusieurs mois avant. Au Japon, d’après des articles récents, le JLPT est surtout ouvert aux résidents : vérifie ce point avant de compter sur la session de décembre 2027.</p></div>
 <div class="act"><button onclick="flip(home)">Retour</button></div>`}
 
+/* ===================== Vie au Japon : carnet de phrases (hors ligne) ===================== */
+const VJ=[
+{id:'srf',n:'Surf',e:'🏄',p:[
+['今日(きょう)は波(なみ)がありますか。','Y a-t-il des vagues aujourd’hui ?','On dit « 波がある » pour « il y a de la houle ».'],
+['波(なみ)の高(たか)さはどのくらいですか。','Quelle est la hauteur des vagues ?',''],
+['初心者(しょしんしゃ)でもできるポイントはありますか。','Y a-t-il un spot où même un débutant peut surfer ?','「ポイント」 désigne un spot de surf.'],
+['この近(ちか)くにサーフショップはありますか。','Y a-t-il un surf shop près d’ici ?',''],
+['サーフボードを借(か)りたいです。','Je voudrais louer une planche de surf.',''],
+['ウェットスーツは一日(いちにち)いくらですか。','Combien coûte la combinaison pour une journée ?',''],
+['満潮(まんちょう)は何時(なんじ)ですか。','À quelle heure est la marée haute ?','Marée basse : 干潮(かんちょう).'],
+['離岸流(りがんりゅう)があるので、気(き)をつけてください。','Il y a un courant d’arrachement, faites attention.','Phrase que vous pouvez entendre d’un sauveteur ou d’un surfeur local.'],
+['駐車場(ちゅうしゃじょう)とシャワーはありますか。','Y a-t-il un parking et des douches ?','']]},
+{id:'trv',n:'Travail',e:'💼',p:[
+['アルバイトを探(さが)しています。','Je cherche un petit boulot (temps partiel).','アルバイト = job à temps partiel ou saisonnier.'],
+['履歴書(りれきしょ)を持(も)ってきました。','J’ai apporté mon CV.',''],
+['日本語(にほんご)はまだ勉強中(べんきょうちゅう)ですが、頑張(がんば)ります。','Je suis encore en train d’apprendre le japonais, mais je ferai de mon mieux.','Une phrase très appréciée en entretien.'],
+['週(しゅう)に五日(いつか)働(はたら)けます。','Je peux travailler cinq jours par semaine.',''],
+['時給(じきゅう)はいくらですか。','Quel est le salaire horaire ?',''],
+['社会保険(しゃかいほけん)に入(はい)れますか。','Pourrais-je être affilié à la sécurité sociale (assurance sociale) ?',''],
+['来週(らいしゅう)の金曜日(きんようび)、休(やす)みをいただけますか。','Pourrais-je avoir congé vendredi prochain ?','Formule polie pour demander un jour de congé.'],
+['遅(おく)れてすみません。電車(でんしゃ)が止(と)まっていました。','Désolé du retard. Le train était arrêté.',''],
+['お先(さき)に失礼(しつれい)します。','Je m’en vais, à demain.','Se dit en quittant le travail avant les autres.']]},
+{id:'log',n:'Logement',e:'🏠',p:[
+['部屋(へや)を探(さが)しています。','Je cherche un logement (une chambre, un appartement).',''],
+['家賃(やちん)はいくらですか。','Combien est le loyer ?',''],
+['敷金(しききん)と礼金(れいきん)はありますか。','Y a-t-il une caution (shikikin) et une « reikin » ?','La reikin est un cadeau non remboursable au propriétaire : à demander avant de signer.'],
+['駅(えき)から歩(ある)いて何分(なんぷん)ですか。','Combien de minutes à pied depuis la gare ?',''],
+['ペットを飼(か)ってもいいですか。','Peut-on avoir un animal de compagnie ?',''],
+['内見(ないけん)をしたいのですが。','Je voudrais visiter le logement.',''],
+['保証人(ほしょうにん)は必要(ひつよう)ですか。','Faut-il un garant ?','Souvent, une société de garantie remplace le garant.'],
+['水道(すいどう)とガスは、いつから使(つか)えますか。','À partir de quand peut-on utiliser l’eau et le gaz ?',''],
+['ごみの出(だ)し方(かた)を教(おし)えてください。','Pouvez-vous m’expliquer comment sortir les poubelles ?','Le tri est strict et varie selon la commune.']]},
+{id:'adm',n:'Mairie et banque',e:'🏛',p:[
+['転入届(てんにゅうとどけ)を出(だ)したいのですが。','Je voudrais déposer ma déclaration d’arrivée dans la commune.','À faire à la mairie dans les 14 jours suivant l’emménagement.'],
+['在留(ざいりゅう)カードを持(も)ってきました。','J’ai apporté ma carte de séjour.',''],
+['銀行(ぎんこう)の口座(こうざ)を作(つく)りたいです。','Je voudrais ouvrir un compte en banque.',''],
+['国民健康保険(こくみんけんこうほけん)に入(はい)りたいです。','Je voudrais m’affilier à l’assurance maladie nationale.',''],
+['年金(ねんきん)の手続(てつづ)きについて教(おし)えてください。','Pouvez-vous m’expliquer les démarches pour la retraite (pension) ?',''],
+['マイナンバーカードは、どこで申請(しんせい)できますか。','Où peut-on demander la carte My Number ?',''],
+['印鑑(いんかん)が必要(ひつよう)ですか。サインでもいいですか。','Faut-il un sceau personnel ? Une signature suffit-elle ?',''],
+['この書類(しょるい)の書(か)き方(かた)を教(おし)えてください。','Pouvez-vous m’expliquer comment remplir ce document ?',''],
+['荷物(にもつ)を海外(かいがい)に送(おく)りたいです。','Je voudrais envoyer un colis à l’étranger.','À la poste (郵便局(ゆうびんきょく)).']]},
+{id:'vie',n:'Quotidien',e:'🛒',p:[
+['袋(ふくろ)は要(い)りません。','Je n’ai pas besoin de sac.','Au konbini, les sacs sont payants.'],
+['お箸(はし)をください。','Des baguettes, s’il vous plaît.',''],
+['クレジットカードは使(つか)えますか。','Peut-on payer par carte bancaire ?',''],
+['おすすめは何(なん)ですか。','Qu’est-ce que vous recommandez ?',''],
+['卵(たまご)のアレルギーがあります。','Je suis allergique aux œufs.','Remplacez 卵 par le nom de l’aliment.'],
+['お会計(かいけい)をお願(ねが)いします。','L’addition, s’il vous plaît.',''],
+['持(も)ち帰(かえ)りでお願(ねが)いします。','À emporter, s’il vous plaît.',''],
+['お水(みず)をください。','De l’eau, s’il vous plaît.',''],
+['ワイファイはありますか。','Y a-t-il du Wi-Fi ?','']]},
+{id:'urg',n:'Urgence et santé',e:'🚑',p:[
+['助(たす)けてください。','Aidez-moi, s’il vous plaît.',''],
+['救急車(きゅうきゅうしゃ)を呼(よ)んでください。','Appelez une ambulance, s’il vous plaît.','Au Japon : 119 = ambulance et pompiers, 110 = police.'],
+['病院(びょういん)はどこですか。','Où est l’hôpital ?',''],
+['頭(あたま)が痛(いた)いです。','J’ai mal à la tête.',''],
+['熱(ねつ)があります。','J’ai de la fièvre.',''],
+['財布(さいふ)をなくしました。','J’ai perdu mon portefeuille.',''],
+['警察(けいさつ)を呼(よ)んでください。','Appelez la police, s’il vous plaît.','Au Japon : 110 = police.'],
+['パスポートを盗(ぬす)まれました。','On m’a volé mon passeport.',''],
+['道(みち)に迷(まよ)いました。','Je me suis perdu.','']]},
+{id:'ren',n:'Rencontres',e:'🤝',p:[
+['はじめまして。フランスから来(き)ました。','Enchanté. Je viens de France.',''],
+['サーフィンが好(す)きで、日本(にほん)に来(き)ました。','J’aime le surf, et c’est pour ça que je suis venu au Japon.',''],
+['日本語(にほんご)はまだ下手(へた)ですが、よろしくお願(ねが)いします。','Mon japonais est encore faible, mais je compte sur vous.','「よろしくお願いします」 : formule de politesse pour clore une présentation.'],
+['もう一度(いちど)言(い)っていただけますか。','Pourriez-vous répéter, s’il vous plaît ?',''],
+['ゆっくり話(はな)していただけますか。','Pourriez-vous parler plus lentement ?',''],
+['これは日本語(にほんご)でなんと言(い)いますか。','Comment dit-on ceci en japonais ?',''],
+['一緒(いっしょ)に波(なみ)に乗(の)りませんか。','Voulez-vous surfer avec moi ?','波に乗る = surfer, « monter sur la vague ».'],
+['ありがとうございます。助(たす)かりました。','Merci. Vous m’avez beaucoup aidé.',''],
+['また今度(こんど)、ぜひ。','Avec plaisir, une prochaine fois.','Réponse polie à une invitation.']]},
+{id:'off',n:'Japonais parlé (familier)',e:'💬',p:[
+['マジで？','Sérieux ?','Familier : entre amis, jamais avec un supérieur.'],
+['やばい！','Dingue ! / Trop fort ! / Aïe !','Familier. Le sens dépend du contexte : très bien ou très mauvais.'],
+['めっちゃいい波(なみ)だね。','Quelle super vague !','「めっちゃ」 = très (familier).'],
+['疲(つか)れた。','Je suis crevé.','Familier.'],
+['お疲(つか)れ。','Salut, bien joué.','Entre collègues ou amis. En situation polite : お疲(つか)れさまです.'],
+['ちょっと待(ま)って。','Attends un peu.','Familier. Poli : ちょっと待(ま)ってください.'],
+['いいね！','Super ! / Bien !','Familier.'],
+['大丈夫(だいじょうぶ)？','Ça va ? Tout va bien ?','Familier : on monte l’intonation.'],
+['そうなんだ。','Ah d’accord. / Ah bon.','Familier : on réagit à une information nouvelle.'],
+['いい波(なみ)じゃない？','Elle est belle, cette vague, non ?','Familier : 「〜じゃない？」 cherche l’accord de l’autre.']]}];
+const vjAll=()=>{const a=[];VJ.forEach(c=>c.p.forEach((q,i)=>a.push({id:c.id+i,cat:c.id,k:q[0],fr:q[1],note:q[2]})));return a};
+const vjFav=id=>{const f=(S.vf||{})[id];return !!f&&(f.a||0)>(f.x||0)};
+function vjToggle(id){S.vf=S.vf||{};const f=S.vf[id]||(S.vf[id]={a:0,x:0}),n=Date.now();if(vjFav(id))f.x=Math.max(n,(f.a||0)+1);else f.a=Math.max(n,(f.x||0)+1);sv();vjList()}
+const vjNorm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let VJC='all',VJQ='';
+function vjScreen(){mode='vj';stopAudio();bar.innerHTML='<span>Vie au Japon</span><span></span>';pg.style.width='0';
+ card.innerHTML=`<p class="h1">Vie au Japon</p><p class="sm" style="margin:-6px 0 10px">Les phrases utiles pour vivre, travailler et surfer au Japon. Touche ▶ pour écouter, ★ pour garder une phrase, « ＋ Mes mots » pour la réviser. Tout fonctionne sans connexion.</p>
+<div class="mwch" id="vjc"></div><input id="vjq" type="search" placeholder="Chercher (français ou kana)" aria-label="Chercher une phrase" oninput="VJQ=this.value;vjList()" style="width:100%;box-sizing:border-box;margin:0 0 8px"><div id="vjl"></div>
+<div class="act"><button onclick="S.hf=S.hf||{};S.hf.src='life';sv();flip(hfScreen)">🚗 Écouter en mode voiture</button><button onclick="flip(home)">Retour</button></div>
+<p class="sm">Phrases rédigées pour cette appli : fais-les relire par un japonophone avant de t’en servir pour une démarche importante. Le registre (poli ou familier) est indiqué quand c’est utile.</p>`;
+ vjList()}
+function vjList(){const ch=$('vjc'),L=$('vjl');if(!ch||!L)return;const cats=[['all','Tout'],['fav','★ Favoris'],...VJ.map(c=>[c.id,c.e+' '+c.n])];
+ ch.innerHTML=cats.map(([id,n])=>`<button class="${VJC===id?'on':''}" onclick="VJC='${id}';vjList()">${n}</button>`).join('');
+ const q=vjNorm(VJQ).trim();let a=vjAll().filter(x=>VJC==='all'||(VJC==='fav'?vjFav(x.id):x.cat===VJC));if(q)a=a.filter(x=>vjNorm(x.fr).includes(q)||vjNorm(x.note).includes(q)||hfKana(x.k).includes(VJQ.trim()));
+ L.innerHTML=a.length?a.map(x=>`<div class="vjp"><p class="jp" style="font-size:20px;margin:4px 0 2px">${txEsc(x.k)}</p><p class="vjf">${txEsc(x.fr)}</p>${x.note?`<p class="sm" style="margin:2px 0 4px">${txEsc(x.note)}</p>`:''}<div class="act" style="margin:4px 0 8px"><button onclick="vjToggle('${x.id}')" aria-pressed="${vjFav(x.id)}" aria-label="Favori">${vjFav(x.id)?'★':'☆'}</button><button onclick="vjMot('${x.id}',this)">＋ Mes mots</button></div></div>`).join(''):`<p class="sm">${VJC==='fav'?'Aucun favori pour l’instant : touche ☆ sur une phrase.':'Aucune phrase trouvée.'}</p>`;
+ enhance()}
+function vjMot(id,b){const x=vjAll().find(y=>y.id===id);if(!x)return;mwPut({k:x.k,r:hfKana(x.k),s:x.fr});sv();b.textContent='✓ Dans mes mots';b.classList.add('on2')}
+
 /* ===================== Mode voiture : kit main libre (audio seul, gros boutons, touches multimédia) ===================== */
-const HFD={src:'mix',dir:'alt',pause:5,rep:2,len:25,wake:1,voice:'auto',th:''};
+const HFD={vth:'',src:'mix',dir:'alt',pause:5,rep:2,len:25,wake:1,voice:'auto',th:''};
 let HF=null,HFTS=1;
 const hfCfg=()=>({...HFD,...(S.hf||{})});
 const hfKana=f=>String(f||'').replace(/[\u4e00-\u9fff々]+\(([^)]*)\)/g,'$1').replace(/[()（）]/g,'').replace(/\s+/g,' ').trim();
@@ -4506,7 +4609,7 @@ const hfFr=t=>String(t||'').replace(/\s*;\s*/g,', ').replace(/[«»"]/g,'').repl
 const hfShuf=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 function hfItems(c){const W=()=>{try{const t=mwDay();return hfShuf(mwList()).sort((a,b)=>((a.d||0)<=t?0:1)-((b.d||0)<=t?0:1)).map(w=>({k:w.k,jp:hfKana(w.k),fr:hfFr(w.s),kind:'w'})).filter(x=>x.jp&&x.fr)}catch(e){return[]}};
  const Sn=()=>{const ths=c.th&&U[c.th]?[c.th]:Object.keys(U),a=[];ths.forEach(t=>U[t].forEach(u=>{try{const f=plain(u[2]);a.push({k:f,jp:hfKana(f),fr:hfFr(u[3]),kind:'s'})}catch(e){}}));return hfShuf(a).filter(x=>x.jp&&x.fr)};
- let L;if(c.src==='words')L=W();else if(c.src==='sent')L=Sn();else{const w=W(),s=Sn();L=[];const n=Math.max(w.length,s.length);for(let i=0;i<n;i++){if(w[i])L.push(w[i]);if(s[i])L.push(s[i])}}
+ const Lf=()=>hfShuf(vjAll().filter(x=>!c.vth||x.cat===c.vth).map(x=>({k:x.k,jp:hfKana(x.k),fr:hfFr(x.fr),kind:'s'})));let L;if(c.src==='life')L=Lf();else if(c.src==='words')L=W();else if(c.src==='sent')L=Sn();else{const w=W(),s=Sn();L=[];const n=Math.max(w.length,s.length);for(let i=0;i<n;i++){if(w[i])L.push(w[i]);if(s[i])L.push(s[i])}}
  return L}
 /* ---------- voix : appareil d'abord, voix en ligne en secours ---------- */
 function hfVoice(lang){try{const p=lang==='ja'?'ja':'fr';const vs=speechSynthesis.getVoices();return vs.find(x=>x.lang&&x.lang.replace('_','-').toLowerCase().startsWith(p)&&x.localService)||vs.find(x=>x.lang&&x.lang.replace('_','-').toLowerCase().startsWith(p))||null}catch(e){return null}}
@@ -4587,8 +4690,9 @@ function hfScreen(){mode='hf';stopAudio();bar.innerHTML='<span>Mode voiture</spa
  card.innerHTML=`<p class="h1">Mode voiture · main libre</p>
 <p class="sm" style="margin:-6px 0 10px">Une séance qui se déroule toute seule, sans rien toucher : une question à voix haute, un temps pour répondre à voix haute, puis la réponse. Les gros boutons et les touches du volant (suivant, précédent, pause) commandent la séance.</p>
 <div class="sec" style="border-left:4px solid var(--ac,#b5382a)"><p class="sm" style="margin:0"><b>Sécurité :</b> prépare la séance à l’arrêt, pose le téléphone sur son support, puis lance. Ne regarde pas l’écran en conduisant.</p></div>
-<div class="sec"><h3>Contenu</h3>${hfChips('src',[['mix','Mots + phrases'],['words','Mes mots ('+nw+')'],['sent','Phrases']])}
-${c.src!=='words'?`<label class="sm" style="display:flex;flex-direction:column;gap:4px;margin-top:6px">Thème des phrases<select onchange="hfSet('th',this.value)"><option value="">Tous les thèmes</option>${Object.keys(U).map(t=>`<option value="${t}"${c.th===t?' selected':''}>${TN[t]||t}</option>`).join('')}</select></label>`:''}</div>
+<div class="sec"><h3>Contenu</h3>${hfChips('src',[['mix','Mots + phrases'],['words','Mes mots ('+nw+')'],['sent','Phrases'],['life','Vie au Japon']])}
+${c.src==='life'?`<label class="sm" style="display:flex;flex-direction:column;gap:4px;margin-top:6px">Catégorie<select onchange="hfSet('vth',this.value)"><option value="">Toutes les catégories</option>${VJ.map(v=>`<option value="${v.id}"${c.vth===v.id?' selected':''}>${v.e} ${v.n}</option>`).join('')}</select></label>`:''}
+${c.src!=='words'&&c.src!=='life'?`<label class="sm" style="display:flex;flex-direction:column;gap:4px;margin-top:6px">Thème des phrases<select onchange="hfSet('th',this.value)"><option value="">Tous les thèmes</option>${Object.keys(U).map(t=>`<option value="${t}"${c.th===t?' selected':''}>${TN[t]||t}</option>`).join('')}</select></label>`:''}</div>
 <div class="sec"><h3>Sens</h3>${hfChips('dir',[['alt','Alterné'],['fj','Français → japonais'],['jf','Japonais → français']])}</div>
 <div class="sec"><h3>Temps pour répondre</h3>${hfChips('pause',[[3,'3 s'],[5,'5 s'],[8,'8 s'],[12,'12 s']])}<h3 style="margin-top:12px">Répétitions du japonais</h3>${hfChips('rep',[[1,'1 fois'],[2,'2 fois'],[3,'3 fois']])}<h3 style="margin-top:12px">Durée de la séance</h3>${hfChips('len',[[10,'10'],[25,'25'],[50,'50'],[0,'Sans fin']])}</div>
 <div class="sec"><h3>Son et écran</h3><p class="sm" style="margin:0 0 6px">Voix</p>${hfChips('voice',[['auto','Automatique'],['device','Appareil'],['online','En ligne']])}<p class="sm" style="margin:10px 0 6px">Garder l’écran allumé</p>${hfChips('wake',[[1,'Oui'],[0,'Non']])}<div class="act" style="margin-top:10px"><button onclick="hfTest(this)">🔊 Tester le son</button></div><p class="sm" id="hft" style="margin:6px 0 0"></p></div>
