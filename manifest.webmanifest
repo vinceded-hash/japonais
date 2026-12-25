@@ -28,5 +28,20 @@
    "type": "image/png",
    "purpose": "maskable"
   }
+ ],
+ "shortcuts": [
+  {
+   "name": "Mode voiture (main libre)",
+   "short_name": "Voiture",
+   "description": "Séance d’apprentissage à écouter sans toucher le téléphone",
+   "url": "./#voiture",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
  ]
 }
