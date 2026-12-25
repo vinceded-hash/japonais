@@ -322,14 +322,16 @@ table.ext{width:100%;border-collapse:collapse;margin:12px 0}table.ext td{padding
 #hfo .hft{display:flex;justify-content:space-between;align-items:center;font-size:20px;color:#cfd3dc}
 #hfo .hfx{font:inherit;font-size:18px;color:#fff;background:#262c3a;border:2px solid #4a5268;border-radius:14px;padding:12px 18px;min-height:52px}
 #hfo .hfm{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:20px;padding:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#hfo .hfjp{font-size:clamp(34px,10vw,64px);line-height:1.5;font-weight:600}#hfo .hfjp rt{font-size:.38em;color:#ffd25a}
-#hfo .hffr{font-size:clamp(24px,7vw,42px);line-height:1.3;color:#f2f3f6}#hfo .hfs{font-size:20px;color:#ffd25a;min-height:28px}
+#hfo .hfjp{font-size:calc(clamp(34px,10vw,64px)*var(--z,1));line-height:1.5;font-weight:600}#hfo .hfjp rt{font-size:.38em;color:#ffd25a}
+#hfo .hffr{font-size:calc(clamp(24px,7vw,42px)*var(--z,1));line-height:1.3;color:#f2f3f6}#hfo .hfs{font-size:20px;color:#ffd25a;min-height:28px}
 #hfo .hfb{display:grid;grid-template-columns:1fr 1fr 1.6fr 1fr;gap:10px}
 #hfo .hfb button{font:inherit;font-size:34px;color:#fff;background:#262c3a;border:2px solid #4a5268;border-radius:20px;min-height:96px}#hfo .hfb .hfbig{background:#ffd25a;color:#0e1014;border-color:#ffd25a;font-size:44px}
 #hfo .hfend{margin:auto;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;font-size:22px}#hfo .hfend b{font-size:34px}#hfo .hfend button{font:inherit;font-size:22px;color:#fff;background:#262c3a;border:2px solid #4a5268;border-radius:16px;padding:16px 28px;min-width:240px}
 body.hfon{overflow:hidden}
 .vjp{border-top:1px solid var(--bd,rgba(128,128,128,.25));padding-top:6px}.vjf{margin:0 0 2px;font-size:15px}
 #card input[type=search]{font:inherit;font-size:15px;color:var(--t1);background:var(--inb);border:1px solid var(--bd,rgba(128,128,128,.4));border-radius:12px;padding:9px 12px;min-height:40px}
+#hfo .hfb2{display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px;margin-top:10px}#hfo .hfb2 button{font:inherit;font-size:22px;color:#fff;background:#262c3a;border:2px solid #4a5268;border-radius:18px;min-height:68px}
+#hfo .hfh{font-size:18px;color:#9fe3b0;min-height:24px}#hfo .hfhard{display:flex;flex-direction:column;gap:8px;text-align:left;max-width:90%}#hfo .hfhard small{display:block;color:#cfd3dc;font-size:15px}#hfo .hfend .jp{font-size:24px}
 
 /* thèmes (générés par themes.py) */
 :root{--bg:#f5f1e8;--s2:#fffdf9;--bd:#e8e0cf;--bd2:#c9bda4;--t1:#2a2622;--t2:#645c50;--okb:#e4efdf;--okt:#2a5925;--kob:#f8e3de;--kot:#8a2a1e;--inb:#e8edf5;--int:#264a7c;--ac:#b3382a;--ac2:#9a2f23;--acs:#f7e4e0;--onac:#ffffff;--gold:#b8860b;--sh:0 1px 2px rgba(50,35,10,.06),0 8px 24px rgba(50,35,10,.07);--seal:#c23b2b}
@@ -4432,7 +4434,7 @@ function plCfg(){S.pl=S.pl||{};const p=S.pl,ses=plSessions();let lv=p.lv;
  if(!lv){const j=jlpt();lv=[5,4,3].find(l=>j[l][0]<(p.tgt||PLDEF.tgt))||3}
  let ex=p.ex;if(ex===undefined||ex===null){const f=ses.find(s=>plDN(s.d)-plDN(today())>=30);ex=f?f.d:''}
  return{dep:p.dep||PLDEF.dep,job:p.job||PLDEF.job,lv,ex,tgt:p.tgt||PLDEF.tgt}}
-function plSet(k,v){S.pl=S.pl||{};const c=plCfg();S.pl.lv=c.lv;S.pl.ex=c.ex;S.pl.tgt=c.tgt;S.pl.dep=c.dep;S.pl.job=c.job;S.pl[k]=(k==='lv'||k==='tgt')?+v:v;sv();plScreen()}
+function plSet(k,v){S.pl=S.pl||{};const c=plCfg();S.pl.lv=c.lv;S.pl.ex=c.ex;S.pl.tgt=c.tgt;S.pl.dep=c.dep;S.pl.job=c.job;S.pl[k]=(k==='lv'||k==='tgt')?+v:v;S.pl._t=Date.now();sv();plScreen()}
 /* rythme observé : points de couverture gagnés par semaine sur les 28 derniers jours (ou tout l'historique) */
 function plPace(lv){const col={5:1,4:2,3:3}[lv],cv=(S.cv||[]).filter(r=>r&&r[0]);if(cv.length<2)return null;const t=plDN(today());let w=cv.filter(r=>t-plDN(r[0])<=28);if(w.length<2)w=cv;
  const a=w[0],b=w[w.length-1],days=plDN(b[0])-plDN(a[0]);if(days<5)return null;const pts=b[col]-a[col];
@@ -4600,106 +4602,172 @@ function vjList(){const ch=$('vjc'),L=$('vjl');if(!ch||!L)return;const cats=[['a
  enhance()}
 function vjMot(id,b){const x=vjAll().find(y=>y.id===id);if(!x)return;mwPut({k:x.k,r:hfKana(x.k),s:x.fr});sv();b.textContent='✓ Dans mes mots';b.classList.add('on2')}
 
-/* ===================== Mode voiture : kit main libre (audio seul, gros boutons, touches multimédia) ===================== */
-const HFD={vth:'',src:'mix',dir:'alt',pause:5,rep:2,len:25,wake:1,voice:'auto',th:''};
+/* ===================== Mode voiture : kit main libre (audio seul, gros boutons, commandes vocales, méthodes d'apprentissage) ===================== */
+const HFD={src:'mix',vth:'',th:'',dir:'alt',method:'fast',pause:0,rep:2,len:0,timer:20,wake:1,voice:'auto',note:0,ann:1,tz:1,vc:0};
 let HF=null,HFTS=1;
 const hfCfg=()=>({...HFD,...(S.hf||{})});
 const hfKana=f=>String(f||'').replace(/[\u4e00-\u9fff々]+\(([^)]*)\)/g,'$1').replace(/[()（）]/g,'').replace(/\s+/g,' ').trim();
 const hfFr=t=>String(t||'').replace(/\s*;\s*/g,', ').replace(/[«»"]/g,'').replace(/\s+/g,' ').trim();
 const hfShuf=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
-function hfItems(c){const W=()=>{try{const t=mwDay();return hfShuf(mwList()).sort((a,b)=>((a.d||0)<=t?0:1)-((b.d||0)<=t?0:1)).map(w=>({k:w.k,jp:hfKana(w.k),fr:hfFr(w.s),kind:'w'})).filter(x=>x.jp&&x.fr)}catch(e){return[]}};
- const Sn=()=>{const ths=c.th&&U[c.th]?[c.th]:Object.keys(U),a=[];ths.forEach(t=>U[t].forEach(u=>{try{const f=plain(u[2]);a.push({k:f,jp:hfKana(f),fr:hfFr(u[3]),kind:'s'})}catch(e){}}));return hfShuf(a).filter(x=>x.jp&&x.fr)};
- const Lf=()=>hfShuf(vjAll().filter(x=>!c.vth||x.cat===c.vth).map(x=>({k:x.k,jp:hfKana(x.k),fr:hfFr(x.fr),kind:'s'})));let L;if(c.src==='life')L=Lf();else if(c.src==='words')L=W();else if(c.src==='sent')L=Sn();else{const w=W(),s=Sn();L=[];const n=Math.max(w.length,s.length);for(let i=0;i<n;i++){if(w[i])L.push(w[i]);if(s[i])L.push(s[i])}}
+const hfClamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+/* ---------- contenus ---------- */
+function hfSentItem(u){try{const raw=u[2],f=plain(raw),ch=raw.split('/').map(c=>plain(c)).filter(Boolean);return{k:f,jp:hfKana(f),fr:hfFr(u[3]),kind:'s',chunks:ch.length>1&&ch.join('')===f?ch:null,note:(u[4]&&u[4].n)||''}}catch(e){return null}}
+function hfItems(c){
+ const W=()=>{try{const t=mwDay();return hfShuf(mwList()).sort((a,b)=>((a.d||0)<=t?0:1)-((b.d||0)<=t?0:1)).map(w=>({id:w.id,k:w.k,jp:hfKana(w.k),fr:hfFr(w.s),kind:'w'})).filter(x=>x.jp&&x.fr)}catch(e){return[]}};
+ const sentsOf=ths=>{const a=[];ths.forEach(t=>(U[t]||[]).forEach(u=>{const x=hfSentItem(u);if(x)a.push(x)}));return hfShuf(a).filter(x=>x.jp&&x.fr)};
+ const Sn=()=>sentsOf(c.th&&U[c.th]?[c.th]:Object.keys(U));
+ const Lf=()=>hfShuf(vjAll().filter(x=>!c.vth||x.cat===c.vth).map(x=>({k:x.k,jp:hfKana(x.k),fr:hfFr(x.fr),kind:'s',note:x.note||''})));
+ const Ms=()=>{const out=[],seen=new Set();(S.miss||[]).forEach(m=>{if(m.k!=='u'||seen.has(m.id))return;seen.add(m.id);const u=(U[m.t]||[]).find(z=>z[0]===m.id)||Object.values(U).reduce((r,v)=>r||v.find(z=>z[0]===m.id),null);const x=u&&hfSentItem(u);if(x&&x.jp&&x.fr)out.push(x)});return out};
+ const Wk=()=>{const st=Object.entries(S.st||{}).filter(([k,v])=>v&&v.n>=5&&U[k]).map(([k,v])=>[k,v.ok/v.n]).sort((a,b)=>a[1]-b[1]).slice(0,3).map(x=>x[0]);return st.length?sentsOf(st):[]};
+ let L;if(c.src==='life')L=Lf();else if(c.src==='words')L=W();else if(c.src==='sent')L=Sn();else if(c.src==='miss')L=Ms();else if(c.src==='weak')L=Wk();
+ else{const w=W(),s=Sn();L=[];const n=Math.max(w.length,s.length);for(let i=0;i<n;i++){if(w[i])L.push(w[i]);if(s[i])L.push(s[i])}}
  return L}
+/* texte français contenant du japonais : segments à lire avec la bonne voix */
+function hfSegs(t){const s=String(t||'').replace(/[\u4e00-\u9fff々]+\(([^)]*)\)/g,'$1'),out=[];const re=/([\u3040-\u30ffー々]+)|([^\u3040-\u30ffー々]+)/g;let m;
+ while((m=re.exec(s))){if(m[1])out.push({t:m[1],l:'ja'});else{const x=m[2].replace(/[«»"()]/g,' ').replace(/\s+/g,' ');if(/[A-Za-zÀ-ÿ0-9]/.test(x))out.push({t:x.trim(),l:'fr'});}}
+ return out}
 /* ---------- voix : appareil d'abord, voix en ligne en secours ---------- */
 function hfVoice(lang){try{const p=lang==='ja'?'ja':'fr';const vs=speechSynthesis.getVoices();return vs.find(x=>x.lang&&x.lang.replace('_','-').toLowerCase().startsWith(p)&&x.localService)||vs.find(x=>x.lang&&x.lang.replace('_','-').toLowerCase().startsWith(p))||null}catch(e){return null}}
 const hfUrls=(lang,t)=>['https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='+lang+'&q=','https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl='+lang+'&q='].map(u=>u+encodeURIComponent(t));
 function hfOnline(H,text,lang,rt,done){const segs=text.match(/[\s\S]{1,90}/g)||[text];let k=0,u=0;const urls=()=>hfUrls(lang,segs[k]);
- const play=()=>{if(HF!==H||H.dead)return done();const a=new Audio(urls()[u]);H.au=a;try{a.playbackRate=Math.min(1.2,Math.max(.6,rt))}catch(e){}
+ const play=()=>{if(HF!==H||H.dead)return done();const a=new Audio(urls()[u]);H.au=a;try{a.playbackRate=hfClamp(rt,.6,1.2)}catch(e){}
   a.onended=()=>{k++;u=0;if(k>=segs.length)done();else play()};a.onerror=()=>{if(++u<2)play();else{H.err='Aucun son en ligne : vérifie ta connexion ou choisis « Voix de l’appareil ».';hfStatus();done()}};
   try{const p=a.play();if(p&&p.catch)p.catch(()=>a.onerror())}catch(e){a.onerror()}};play()}
-function hfSay(H,text,lang,rt){return new Promise(res=>{let fin=false,wd=0;const done=()=>{if(fin)return;fin=true;clearTimeout(wd);H.cancel=null;res()};
+function hfSay(H,text,lang,rt){hfListen(H,false);return new Promise(res=>{let fin=false,wd=0;const done=()=>{if(fin)return;fin=true;clearTimeout(wd);H.cancel=null;res()};
  H.cancel=()=>{try{speechSynthesis.cancel()}catch(e){}if(H.au){try{H.au.pause()}catch(e){}H.au=null}done()};
  const mode=H.c.voice,dev=mode!=='online'&&('speechSynthesis' in window);
  if(!dev){hfOnline(H,text,lang,rt,done);return}
- let started=false;const u=new SpeechSynthesisUtterance(text);u.lang=lang==='ja'?'ja-JP':'fr-FR';u.rate=rt;const v=hfVoice(lang);if(v)u.voice=v;window._hfu=u;
+ let started=false;const u=new SpeechSynthesisUtterance(text);u.lang=lang==='ja'?'ja-JP':'fr-FR';u.rate=rt;const v=hfVoice(lang);if(v)u.voice=v;
  u.onstart=()=>{started=true;clearTimeout(wd)};u.onend=u.onerror=()=>{if(HF===H)done()};
- const go=()=>{if(fin||HF!==H)return;try{speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){if(mode==='auto'){hfOnline(H,text,lang,rt,done)}else done();return}
- wd=setTimeout(()=>{if(fin||started)return;let sp=false;try{sp=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}if(sp&&!started){wd=setTimeout(()=>{if(!fin&&!started){try{speechSynthesis.cancel()}catch(e){}if(mode==='auto')hfOnline(H,text,lang,rt,done);else{H.err='Aucun son avec la voix de l’appareil : essaie « En ligne ».';hfStatus();done()}}},1500*HFTS);return}
-  try{speechSynthesis.cancel()}catch(e){}if(mode==='auto')hfOnline(H,text,lang,rt,done);else{H.err='Aucun son avec la voix de l’appareil : essaie « En ligne ».';hfStatus();done()}},2500*HFTS)};setTimeout(go,Math.max(10,110*HFTS))})}
-const hfWait=(H,s)=>new Promise(res=>{const id=setTimeout(()=>{H.cancel=null;res()},s*1000*HFTS);H.cancel=()=>{clearTimeout(id);H.cancel=null;res()}});
-/* ---------- séance ---------- */
-function hfDirOf(H,i){const d=H.c.dir;return d==='alt'?(i%2===0?'fj':'jf'):d}
-async function hfItem(H,t){const it=H.items[H.i],dir=hfDirOf(H,H.i),live=()=>HF===H&&H.tok===t,rt=Math.max(.5,Math.min(1.2,rate||.9)),think=H.c.pause+(it.kind==='s'?3:0);H.t0=Date.now();
- hfShow(it,dir==='fj'?'q-fr':'q-jp');hfMeta(it,dir);
- if(dir==='fj'){await hfSay(H,it.fr,'fr',1);if(!live())return;hfStatus('think');await hfWait(H,think);if(!live())return;hfShow(it,'a-jp');
-  for(let r=0;r<H.c.rep;r++){await hfSay(H,it.jp,'ja',r===0?rt:rt*.8);if(!live())return;if(r<H.c.rep-1){await hfWait(H,1);if(!live())return}}}
- else{await hfSay(H,it.jp,'ja',rt);if(!live())return;hfStatus('think');await hfWait(H,think);if(!live())return;hfShow(it,'a-fr');await hfSay(H,it.fr,'fr',1);if(!live())return;
-  for(let r=1;r<H.c.rep;r++){await hfWait(H,1);if(!live())return;await hfSay(H,it.jp,'ja',rt*.8);if(!live())return}}
- hfStatus('gap');await hfWait(H,1.2)}
+ const fail=()=>{try{speechSynthesis.cancel()}catch(e){}if(mode==='auto')hfOnline(H,text,lang,rt,done);else{H.err='Aucun son avec la voix de l’appareil : essaie « En ligne ».';hfStatus();done()}};
+ const go=()=>{if(fin||HF!==H)return;try{speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){fail();return}
+  wd=setTimeout(()=>{if(fin||started)return;let sp=false;try{sp=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}if(sp){wd=setTimeout(()=>{if(!fin&&!started)fail()},1500*HFTS);return}fail()},2500*HFTS)};
+ setTimeout(go,Math.max(10,110*HFTS))})}
+const hfWait=(H,s,st)=>new Promise(res=>{if(st)hfStatus(st);hfListen(H,true);const id=setTimeout(()=>{H.cancel=null;res()},s*1000*HFTS);H.cancel=()=>{clearTimeout(id);H.cancel=null;res()}});
+/* ---------- plan d'un élément (méthode d'apprentissage) ---------- */
+function hfTimes(H,it){const n=it.jp.length,c=H.c;return{think:c.pause>0?c.pause+(it.kind==='s'?3:0):hfClamp(2.5+.28*n,4,14),rep:hfClamp(.8+.22*n,1.5,8)}}
+function hfPlan(H,it,dir){const c=H.c,rt=hfClamp(H.rt,.5,1.2),slow=hfClamp(rt*.8,.5,1.2),T=hfTimes(H,it),P=[];
+ const jp=(txt,r,show)=>P.push({a:'say',t:txt,l:'ja',r,show});const wt=(s,st)=>P.push({a:'wait',s,st});
+ const block=first=>{const m=c.method==='chunk'&&it.chunks&&it.chunks.length>=2?'chunk':(c.method==='fast'?'fast':'repeat');
+  if(m==='fast'){for(let r=first?0:1;r<c.rep;r++){jp(it.jp,r===0?rt:slow);if(r<c.rep-1)wt(1)}}
+  else if(m==='repeat'){for(let r=first?0:1;r<c.rep;r++){jp(it.jp,r===0?rt:slow);wt(T.rep,'say')}}
+  else{if(first)jp(it.jp,rt);const n=it.chunks.length;for(let k=n-1;k>=0;k--){const part=it.chunks.slice(k),kana=hfKana(part.join(''));P.push({a:'show',ph:'chunk',part});jp(kana,slow);wt(hfClamp(.8+.22*kana.length,1.5,8),'say')}
+   if(c.rep>1){P.push({a:'show',ph:'a-jp'});jp(it.jp,rt);wt(T.rep,'say')}}};
+ if(dir==='fj'){P.push({a:'show',ph:'q-fr'});P.push({a:'say',t:it.fr,l:'fr',r:1});wt(T.think,'think');P.push({a:'show',ph:'a-jp'});block(true)}
+ else{P.push({a:'show',ph:'q-jp'});jp(it.jp,rt);wt(T.think,'think');P.push({a:'show',ph:'a-fr'});P.push({a:'say',t:it.fr,l:'fr',r:1});if(c.method==='fast'){block(false)}else{P.push({a:'show',ph:'a-jp'});block(false);if(c.rep<2||c.method==='chunk'&&!(it.chunks&&it.chunks.length>=2)){jp(it.jp,slow);wt(T.rep,'say')}}}
+ if(c.note&&it.note){P.push({a:'status',st:'note'});hfSegs(it.note).forEach(s=>P.push({a:'say',t:s.t,l:s.l,r:s.l==='ja'?slow:1}))}
+ P.push({a:'wait',s:1.2,st:'gap'});return P}
+const hfDirOf=(H,i)=>{const d=H.c.dir;return d==='alt'?(i%2===0?'fj':'jf'):d};
+async function hfItem(H,t){const it=H.items[H.i],dir=hfDirOf(H,H.i),live=()=>HF===H&&H.tok===t;H.t0=Date.now();hfMeta(it);
+ for(const s of hfPlan(H,it,dir)){if(!live())return;
+  if(s.a==='show')hfShow(it,s.ph,s.part);else if(s.a==='status')hfStatus(s.st);
+  else if(s.a==='say'){if(s.show)hfShow(it,s.show);await hfSay(H,s.t,s.l,s.r)}
+  else await hfWait(H,s.s,s.st)}}
 async function hfLoop(H){while(HF===H){while(H.paused&&HF===H)await new Promise(r=>{H.resume=r});if(HF!==H)return;
-  if(H.i>=H.items.length){if(H.c.len===0){H.items=hfItems(H.c);H.i=0;if(!H.items.length)break}else break}
-  const t=H.tok;await hfItem(H,t);if(HF!==H)return;if(H.tok===t){H.done++;H.i++}}
+  if(H.over)break;
+  if(H.i>=H.items.length){if(H.c.len===0){const seen=new Set(H.items.map(x=>x.jp));let n=hfItems(H.c).filter(x=>!seen.has(x.jp)||H.items.length<12);if(!n.length)n=hfItems(H.c);H.items=n;H.i=0;if(!H.items.length)break}else break}
+  const t=H.tok;await hfItem(H,t);if(HF!==H)return;
+  if(H.tok===t){H.done++;H.i++;
+   if(H.c.timer>0&&hfActive(H)>=H.c.timer*60){H.why='timer';break}
+   if(H.c.ann&&H.done%10===0&&H.i<H.items.length+1){await hfSay(H,H.done+' éléments faits.','fr',1);if(HF!==H)return}}}
  if(HF===H)hfEnd(H)}
-function hfStart(){const c=hfCfg();let items=hfItems(c);if(!items.length){toast(c.src==='words'?'Ta liste « Mes mots » est vide : ajoute des mots ou choisis des phrases.':'Aucun contenu disponible.');return}
- if(c.len)items=items.slice(0,c.len);stopAudio();try{HF&&hfCleanup()}catch(e){}
- HF={c,items,i:0,tok:0,paused:false,done:0,cancel:null,au:null,wl:null,ka:null,t0:0,act:0,at:Date.now(),dead:0,err:''};
- hfOverlay();hfKeep();hfMedia();hfLoop(HF)}
+const hfActive=H=>(H.act+(H.paused?0:Date.now()-H.at))/1000;
+function hfStart(items){const c=hfCfg();let L=Array.isArray(items)?items:hfItems(c);if(!L.length){toast(c.src==='words'?'Ta liste « Mes mots » est vide : ajoute des mots ou choisis des phrases.':c.src==='miss'?'Aucune erreur enregistrée pour l’instant : choisis un autre contenu.':'Aucun contenu disponible.');return}
+ if(c.len)L=L.slice(0,c.len);stopAudio();try{HF&&hfCleanup()}catch(e){}
+ HF={c,items:L.map(x=>({...x})),i:0,tok:0,paused:false,done:0,cancel:null,au:null,wl:null,ka:null,t0:0,act:0,at:Date.now(),dead:0,err:'',rt:hfClamp(rate||.9,.5,1.2),hard:[],why:'',rec:null,listen:false};
+ hfOverlay();hfKeep();hfMedia();HF.tick=setInterval(hfTick,1000);hfLoop(HF)}
 function hfBump(){const H=HF;if(!H)return;H.tok++;if(H.cancel)H.cancel()}
-function hfPause(){const H=HF;if(!H||H.paused)return;H.act+=Date.now()-H.at;H.paused=true;hfBump();hfUi();try{navigator.mediaSession.playbackState='paused'}catch(e){}}
-function hfResume(){const H=HF;if(!H||!H.paused)return;H.paused=false;H.at=Date.now();H.tok++;hfUi();try{navigator.mediaSession.playbackState='playing'}catch(e){}if(H.resume){const r=H.resume;H.resume=null;r()}}
+function hfPause(){const H=HF;if(!H||H.paused)return;H.act+=Date.now()-H.at;H.paused=true;hfBump();hfUi();hfListen(H,true);try{navigator.mediaSession.playbackState='paused'}catch(e){}}
+function hfResume(){const H=HF;if(!H||!H.paused)return;H.paused=false;H.at=Date.now();H.tok++;hfUi();hfListen(H,false);try{navigator.mediaSession.playbackState='playing'}catch(e){}if(H.resume){const r=H.resume;H.resume=null;r()}}
 function hfToggle(){HF&&(HF.paused?hfResume():hfPause())}
 function hfNext(){const H=HF;if(!H)return;if(H.i<H.items.length-1||H.c.len===0)H.i++;else{hfEnd(H);return}H.tok++;if(H.cancel)H.cancel();if(H.paused)hfResume()}
-function hfRepeat(){const H=HF;if(!H)return;H.tok++;if(H.cancel)H.cancel();if(H.paused)hfResume()}
+function hfRepeat(){const H=HF;if(!H)return;const it=H.items[H.i];if(it&&!H.paused){it._rp=(it._rp||0)+1;if(it._rp>=2)hfMarkHard(it)}H.tok++;if(H.cancel)H.cancel();if(H.paused)hfResume()}
 function hfPrev(){const H=HF;if(!H)return;H.i=Math.max(0,H.i-1);H.tok++;if(H.cancel)H.cancel();if(H.paused)hfResume()}
-function hfEnd(H){if(HF!==H)return;H.act+=H.paused?0:Date.now()-H.at;const n=H.done,sec=Math.round(H.act/1000);hfLog(sec);const o=$('hfo');hfCleanup(true);
- if(o){o.innerHTML=`<div class="hfend"><b>Séance terminée</b><span>${n} élément${n>1?'s':''} · ${Math.max(1,Math.round(sec/60))} min d’écoute</span><button onclick="hfClose()">Fermer</button><button onclick="hfStart()">Recommencer</button></div>`}
- try{const u=new SpeechSynthesisUtterance('Séance terminée. Bravo !');u.lang='fr-FR';speechSynthesis.speak(u)}catch(e){}}
+function hfSpeed(d){const H=HF;if(!H)return;H.rt=hfClamp(Math.round((H.rt+d)*100)/100,.5,1.2);hfHeard((d<0?'🐢 ':'🐇 ')+'vitesse '+H.rt.toFixed(2))}
+function hfFlag(){const H=HF;if(!H)return;const it=H.items[H.i];if(it)hfMarkHard(it,true)}
+function hfMarkHard(it,say){const H=HF;if(!H||!it)return;if(!it._hard){it._hard=1;if(!it._again)H.hard.push(it);
+  if(!it._q){it._q=1;const pos=Math.min(H.items.length,H.i+1+4);H.items.splice(pos,0,{...it,_hard:0,_q:1,_rp:0,_again:1})}
+  if(it.id&&S.mw&&S.mw[it.id]){S.mw[it.id].b=0;S.mw[it.id].d=mwDay();try{sv()}catch(e){}}}
+ if(say)hfHeard('⚑ À revoir : je le repasserai tout à l’heure');hfUi()}
+function hfEnd(H){if(HF!==H)return;H.act+=H.paused?0:Date.now()-H.at;const n=H.done,sec=Math.round(H.act/1000),hard=H.hard.slice();hfLog(sec);const o=$('hfo');hfCleanup(true);HF=null;window._hfLast={hard,n,sec};
+ if(o){o.innerHTML=`<div class="hfend"><b>${H.why==='timer'?'Minuterie terminée':'Séance terminée'}</b><span>${n} élément${n>1?'s':''} · ${Math.max(1,Math.round(sec/60))} min d’écoute</span>${hard.length?`<span>⚑ ${hard.length} à revoir :</span><div class="hfhard">${hard.slice(0,6).map(x=>'<div><span class="jp">'+rb(txEsc(x.k))+'</span><small>'+txEsc(x.fr)+'</small></div>').join('')}${hard.length>6?'<small>…</small>':''}</div><button onclick="hfReplayHard()">Rejouer les difficiles</button><button onclick="hfHardToWords(this)">＋ Les ajouter à Mes mots</button>`:'<span>Aucun élément marqué à revoir.</span>'}<button onclick="hfStart()">Recommencer</button><button onclick="hfClose()">Fermer</button></div>`}
+ try{const u=new SpeechSynthesisUtterance(hard.length?'Séance terminée. '+hard.length+' à revoir.':'Séance terminée. Bravo !');u.lang='fr-FR';speechSynthesis.speak(u)}catch(e){}}
+function hfReplayHard(){const L=(window._hfLast&&window._hfLast.hard)||[];if(!L.length)return;hfStart(L.map(x=>({...x,_hard:0,_q:0,_rp:0,_again:0})))}
+function hfHardToWords(b){const L=(window._hfLast&&window._hfLast.hard)||[];let n=0;L.forEach(x=>{if(x.id&&S.mw&&S.mw[x.id]){S.mw[x.id].b=0;S.mw[x.id].d=mwDay()}else if(mwPut({k:x.k,r:hfKana(x.k),s:x.fr}))n++});sv();b.textContent='✓ Ajouté'+(L.length>1?'s':'')+' à Mes mots'}
 function hfLog(sec){if(sec>=10){S.hm=S.hm||{};const d=today();S.hm[d]=(S.hm[d]||0)+sec;const ks=Object.keys(S.hm);if(ks.length>140)ks.sort().slice(0,ks.length-120).forEach(k=>delete S.hm[k]);sv()}}
 function hfStop(){const H=HF;if(H&&!H.paused)H.act+=Date.now()-H.at;if(H)hfLog(Math.round(H.act/1000));hfCleanup();hfClose()}
-function hfCleanup(keepUi){const H=HF;if(!H)return;H.dead=1;HF=null;H.tok++;try{if(H.cancel)H.cancel()}catch(e){}try{speechSynthesis.cancel()}catch(e){}if(H.au){try{H.au.pause()}catch(e){}}
+function hfCleanup(keepUi){const H=HF;if(!H)return;H.dead=1;if(!keepUi)HF=null;H.tok++;clearInterval(H.tick);hfListen(H,false);try{if(H.cancel)H.cancel()}catch(e){}try{speechSynthesis.cancel()}catch(e){}if(H.au){try{H.au.pause()}catch(e){}}
  try{H.wl&&H.wl.release()}catch(e){}if(H.ka){try{H.ka.pause()}catch(e){}if(H.kau){try{URL.revokeObjectURL(H.kau)}catch(e){}}}
  try{['play','pause','nexttrack','previoustrack','stop'].forEach(a=>navigator.mediaSession.setActionHandler(a,null));navigator.mediaSession.playbackState='none';navigator.mediaSession.metadata=null}catch(e){}
  if(H.resume){try{H.resume()}catch(e){}}}
 function hfClose(){const o=$('hfo');if(o)o.remove();document.body.classList.remove('hfon');if(mode==='hf')hfScreen()}
+/* ---------- commandes vocales (expérimental) : on n'écoute que pendant les silences ---------- */
+const hfSR=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
+const hfNormC=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const HFCMD=[[/\b(plus lent|ralentis|lentement)\b/,'slow'],[/\b(plus vite|accelere|rapide)\b/,'fast'],[/\b(a revoir|pas su|difficile|marque)\b|\bne savais pas\b/,'flag'],[/\b(suivant|suivante|prochain|passe)\b/,'next'],[/\b(repete|repeter|encore|redis)\b/,'repeat'],[/\b(precedent|precedente|reviens|retour)\b/,'prev'],[/\b(pause|stop|attends|silence|arrete)\b/,'pause'],[/\b(reprends|reprendre|continue|lecture|play|vas y)\b/,'resume'],[/\b(quitte|quitter|termine|fin)\b/,'quit']];
+function hfCmd(t){const n=hfNormC(t).replace(/\b(s il (te|vous) plait|allez|bon|alors|maintenant|merci|svp|stp|s il te plait)\b/g,' ').replace(/\s+/g,' ').trim();if(!n||n.split(' ').length>4)return null;for(const [re,a] of HFCMD)if(re.test(n))return a;return null}
+function hfDo(a,txt){const m={next:hfNext,repeat:hfRepeat,prev:hfPrev,pause:hfPause,resume:hfResume,flag:hfFlag,slow:()=>hfSpeed(-.1),fast:()=>hfSpeed(.1),quit:hfStop};if(!m[a])return;hfHeard('🎙 « '+txt+' »');m[a]()}
+function hfListen(H,on){if(!H||!H.c.vc)return;if(!on){H.listen=false;if(H.rec){const r=H.rec;H.rec=null;try{r.onend=null;r.abort()}catch(e){}}return}
+ const SR=hfSR();if(!SR||H.listen||H.dead||H.vcOff)return;H.listen=true;const start=()=>{if(!H.listen||HF!==H||H.dead)return;const r=new SR();r.lang='fr-FR';r.continuous=false;r.interimResults=false;r.maxAlternatives=3;H.rec=r;
+  r.onresult=ev=>{try{const res=ev.results[ev.results.length-1];for(let i=0;i<res.length;i++){const tx=res[i].transcript,a=hfCmd(tx);if(a){hfDo(a,tx.trim());return}}}catch(e){}};
+  r.onerror=ev=>{if(ev&&(ev.error==='not-allowed'||ev.error==='service-not-allowed')){H.vcOff=1;H.listen=false;H.err='Micro refusé : les commandes vocales sont désactivées.';hfStatus()}};
+  r.onend=()=>{H.rec=null;if(H.listen&&HF===H&&!H.dead&&!H.vcOff)setTimeout(start,250)};try{r.start()}catch(e){H.rec=null}};start()}
+let hfHT=0;function hfHeard(t){const e=$('hfh');if(!e)return;e.textContent=t;clearTimeout(hfHT);hfHT=setTimeout(()=>{const x=$('hfh');if(x)x.textContent=''},2500)}
 /* ---------- écran maintenu allumé + touches multimédia (volant, Bluetooth, notification) ---------- */
 async function hfKeep(){const H=HF;if(!H||!H.c.wake)return;try{if(navigator.wakeLock){H.wl=await navigator.wakeLock.request('screen')}}catch(e){}}
 function hfWav(){const n=8000,b=new Uint8Array(44+n),w=(o,s)=>{for(let i=0;i<s.length;i++)b[o+i]=s.charCodeAt(i)},d=new DataView(b.buffer);w(0,'RIFF');d.setUint32(4,36+n,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,'data');d.setUint32(40,n,true);b.fill(128,44);return new Blob([b],{type:'audio/wav'})}
 function hfMedia(){const H=HF;if(!H)return;try{H.kau=URL.createObjectURL(hfWav());const a=new Audio(H.kau);a.loop=true;a.volume=.02;H.ka=a;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}
  try{const ms=navigator.mediaSession;ms.metadata=new MediaMetadata({title:'Mode voiture',artist:'ヴィンセントの日本語',album:'Main libre'});ms.playbackState='playing';
   ms.setActionHandler('play',()=>hfResume());ms.setActionHandler('pause',()=>hfPause());ms.setActionHandler('nexttrack',()=>hfNext());ms.setActionHandler('previoustrack',()=>hfRepeat());ms.setActionHandler('stop',()=>hfStop())}catch(e){}}
-function hfMeta(it,dir){try{navigator.mediaSession.metadata=new MediaMetadata({title:it.fr,artist:'ヴィンセントの日本語',album:'Mode voiture · '+(HF.i+1)+' / '+HF.items.length})}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(HF&&!document.hidden){hfKeep();if(!HF.paused&&!HF.dead){try{if(!speechSynthesis.speaking&&!(HF.au&&!HF.au.paused))hfRepeat()}catch(e){}}}});
+function hfMeta(it){try{navigator.mediaSession.metadata=new MediaMetadata({title:it.fr,artist:'ヴィンセントの日本語',album:'Mode voiture · '+(HF.i+1)+' / '+(HF.c.len===0?'∞':HF.items.length)})}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(HF&&!document.hidden){hfKeep();if(!HF.paused&&!HF.dead){try{if(!speechSynthesis.speaking&&!(HF.au&&!HF.au.paused)&&!HF.cancel)hfRepeat()}catch(e){}}}});
 /* ---------- affichage plein écran ---------- */
-function hfOverlay(){let o=$('hfo');if(o)o.remove();o=document.createElement('div');o.id='hfo';o.setAttribute('role','dialog');o.setAttribute('aria-label','Mode voiture, main libre');document.body.classList.add('hfon');
+function hfOverlay(){let o=$('hfo');if(o)o.remove();o=document.createElement('div');o.id='hfo';o.setAttribute('role','dialog');o.setAttribute('aria-label','Mode voiture, main libre');o.style.setProperty('--z',HF.c.tz||1);document.body.classList.add('hfon');
  o.innerHTML=`<div class="hft"><span id="hfp"></span><button class="hfx" onclick="hfStop()" aria-label="Quitter le mode voiture">✕ Quitter</button></div>
-<div class="hfm" onclick="hfToggle()" role="button" aria-label="Toucher pour mettre en pause ou reprendre"><div id="hfj" class="hfj"></div><div id="hff" class="hff"></div><div id="hfs" class="hfs"></div></div>
-<div class="hfb"><button onclick="hfPrev()" aria-label="Élément précédent">⏮</button><button onclick="hfRepeat()" aria-label="Répéter">🔁</button><button id="hfpp" class="hfbig" onclick="hfToggle()" aria-label="Pause ou reprise">⏸</button><button onclick="hfNext()" aria-label="Élément suivant">⏭</button></div>`;
- document.body.appendChild(o);hfUi()}
-function hfShow(it,ph){const j=$('hfj'),f=$('hff');if(!j||!HF)return;$('hfp').textContent=(HF.i+1)+' / '+(HF.c.len===0?'∞':HF.items.length);
+<div class="hfm" onclick="hfToggle()" role="button" aria-label="Toucher pour mettre en pause ou reprendre"><div id="hfj" class="hfj"></div><div id="hff" class="hff"></div><div id="hfs" class="hfs"></div><div id="hfh" class="hfh" aria-live="polite"></div></div>
+<div class="hfb"><button onclick="hfPrev()" aria-label="Élément précédent">⏮</button><button onclick="hfRepeat()" aria-label="Répéter">🔁</button><button id="hfpp" class="hfbig" onclick="hfToggle()" aria-label="Pause ou reprise">⏸</button><button onclick="hfNext()" aria-label="Élément suivant">⏭</button></div>
+<div class="hfb2"><button onclick="hfSpeed(-.1)" aria-label="Plus lent">🐢</button><button id="hfflag" onclick="hfFlag()" aria-label="Marquer à revoir">⚑ À revoir</button><button onclick="hfSpeed(.1)" aria-label="Plus rapide">🐇</button></div>`;
+ document.body.appendChild(o);hfUi();hfTick()}
+function hfTick(){const H=HF,e=$('hfp');if(!H||!e)return;let r='';if(H.c.timer>0){const left=Math.max(0,H.c.timer*60-hfActive(H));r=' · '+Math.floor(left/60)+':'+String(Math.floor(left%60)).padStart(2,'0')}e.textContent=(H.i+1)+' / '+(H.c.len===0?'∞':H.items.length)+r}
+function hfShow(it,ph,part){const j=$('hfj'),f=$('hff');if(!j||!HF)return;hfTick();
  const jp=`<span class="hfjp">${rb(txEsc(it.k))}</span>`,fr=`<span class="hffr">${txEsc(it.fr)}</span>`;
- if(ph==='q-fr'){j.innerHTML='';f.innerHTML=fr}else if(ph==='q-jp'){j.innerHTML=jp;f.innerHTML=''}else if(ph==='a-jp'){j.innerHTML=jp;f.innerHTML=fr}else{j.innerHTML=jp;f.innerHTML=fr}
- hfStatus(ph.startsWith('q')?'ask':'ans')}
+ if(ph==='q-fr'){j.innerHTML='';f.innerHTML=fr}else if(ph==='q-jp'){j.innerHTML=jp;f.innerHTML=''}
+ else if(ph==='chunk'){j.innerHTML=`<span class="hfjp">${rb(txEsc(part.join('')))}</span>`;f.innerHTML=fr}
+ else{j.innerHTML=jp;f.innerHTML=fr}
+ hfStatus(ph.startsWith('q')?'ask':ph==='chunk'?'say':'ans')}
 function hfStatus(k){const s=$('hfs');if(!s||!HF)return;if(HF.err){s.textContent='⚠ '+HF.err;return}if(HF.paused){s.textContent='⏸ En pause : touche l’écran pour reprendre';return}
- const m={ask:'🔊 Écoute…',think:'🤔 À toi de répondre à voix haute…',ans:'🔊 Réponse',gap:'…'};if(k)HF.st=k;s.textContent=m[HF.st]||''}
-function hfUi(){const b=$('hfpp');if(b)b.textContent=HF&&HF.paused?'▶':'⏸';hfStatus()}
+ const m={ask:'🔊 Écoute…',think:'🤔 À toi de répondre à voix haute…',ans:'🔊 Réponse',say:'🗣 Répète à voix haute…',note:'💡 Explication',gap:'…'};if(k)HF.st=k;s.textContent=m[HF.st]||''}
+function hfUi(){const b=$('hfpp');if(b)b.textContent=HF&&HF.paused?'▶':'⏸';const f=$('hfflag');if(f&&HF)f.textContent='⚑ À revoir'+(HF.hard.length?' ('+HF.hard.length+')':'');hfStatus()}
 /* ---------- écran de réglages ---------- */
 function hfChips(k,opts){const c=hfCfg();return `<div class="mwch">${opts.map(([v,l])=>`<button class="${String(c[k])===String(v)?'on':''}" onclick="hfSet('${k}','${v}')" aria-pressed="${String(c[k])===String(v)}">${l}</button>`).join('')}</div>`}
 function hfSet(k,v){S.hf=S.hf||{};S.hf[k]=(typeof HFD[k]==='number')?+v:v;sv();hfScreen()}
-function hfScreen(){mode='hf';stopAudio();bar.innerHTML='<span>Mode voiture</span><span></span>';pg.style.width='0';const c=hfCfg(),nw=(()=>{try{return mwList().length}catch(e){return 0}})();
+function hfEst(c){try{const L=hfItems(c).slice(0,12);if(!L.length)return 0;const H={c,rt:.9};let tot=0;L.forEach((it,i)=>{hfPlan(H,it,hfDirOf({c},i)).forEach(s=>{if(s.a==='say')tot+=.5+s.t.length*(s.l==='ja'?.2:.065)/(s.r||1);else if(s.a==='wait')tot+=s.s})});return tot/L.length}catch(e){return 0}}
+const hfSrcN={mix:'Mots + phrases',words:'Mes mots',sent:'Phrases',life:'Vie au Japon',miss:'Mes erreurs',weak:'Points faibles'};
+function hfUrl(){try{return location.origin+location.pathname+'#voiture'}catch(e){return''}}
+function hfScreen(){mode='hf';stopAudio();bar.innerHTML='<span>Mode voiture</span><span></span>';pg.style.width='0';const c=hfCfg(),nw=(()=>{try{return mwList().length}catch(e){return 0}})(),nm=(()=>{try{return new Set((S.miss||[]).filter(m=>m.k==='u').map(m=>m.id)).size}catch(e){return 0}})(),est=hfEst(c);
  card.innerHTML=`<p class="h1">Mode voiture · main libre</p>
-<p class="sm" style="margin:-6px 0 10px">Une séance qui se déroule toute seule, sans rien toucher : une question à voix haute, un temps pour répondre à voix haute, puis la réponse. Les gros boutons et les touches du volant (suivant, précédent, pause) commandent la séance.</p>
-<div class="sec" style="border-left:4px solid var(--ac,#b5382a)"><p class="sm" style="margin:0"><b>Sécurité :</b> prépare la séance à l’arrêt, pose le téléphone sur son support, puis lance. Ne regarde pas l’écran en conduisant.</p></div>
-<div class="sec"><h3>Contenu</h3>${hfChips('src',[['mix','Mots + phrases'],['words','Mes mots ('+nw+')'],['sent','Phrases'],['life','Vie au Japon']])}
+<div class="act" style="margin:0 0 6px"><button class="on" style="font-size:22px;padding:16px 26px;width:100%" onclick="hfStart()">▶ Démarrer</button></div>
+<p class="sm" style="margin:0 0 10px">${hfSrcN[c.src]||''} · ${{alt:'alterné',fj:'français → japonais',jf:'japonais → français'}[c.dir]} · ${{fast:'rapide',repeat:'écoute-répète',chunk:'phrase décomposée'}[c.method]}${c.timer?' · '+c.timer+' min':' · sans fin'}${est?` · environ ${Math.max(1,Math.round((c.timer||20)*60/est))} éléments en ${c.timer||20} min`:''}</p>
+<div class="sec" style="border-left:4px solid var(--ac,#b5382a)"><p class="sm" style="margin:0"><b>Sécurité :</b> prépare la séance à l’arrêt, pose le téléphone sur son support, puis lance. Ne regarde pas l’écran en conduisant. Une séance sert à écouter et à répondre à voix haute, rien d’autre.</p></div>
+<div class="sec"><h3>Contenu</h3>${hfChips('src',[['mix','Mots + phrases'],['words','Mes mots ('+nw+')'],['sent','Phrases'],['life','Vie au Japon'],['miss','Mes erreurs ('+nm+')'],['weak','Points faibles']])}
 ${c.src==='life'?`<label class="sm" style="display:flex;flex-direction:column;gap:4px;margin-top:6px">Catégorie<select onchange="hfSet('vth',this.value)"><option value="">Toutes les catégories</option>${VJ.map(v=>`<option value="${v.id}"${c.vth===v.id?' selected':''}>${v.e} ${v.n}</option>`).join('')}</select></label>`:''}
-${c.src!=='words'&&c.src!=='life'?`<label class="sm" style="display:flex;flex-direction:column;gap:4px;margin-top:6px">Thème des phrases<select onchange="hfSet('th',this.value)"><option value="">Tous les thèmes</option>${Object.keys(U).map(t=>`<option value="${t}"${c.th===t?' selected':''}>${TN[t]||t}</option>`).join('')}</select></label>`:''}</div>
-<div class="sec"><h3>Sens</h3>${hfChips('dir',[['alt','Alterné'],['fj','Français → japonais'],['jf','Japonais → français']])}</div>
-<div class="sec"><h3>Temps pour répondre</h3>${hfChips('pause',[[3,'3 s'],[5,'5 s'],[8,'8 s'],[12,'12 s']])}<h3 style="margin-top:12px">Répétitions du japonais</h3>${hfChips('rep',[[1,'1 fois'],[2,'2 fois'],[3,'3 fois']])}<h3 style="margin-top:12px">Durée de la séance</h3>${hfChips('len',[[10,'10'],[25,'25'],[50,'50'],[0,'Sans fin']])}</div>
+${c.src==='mix'||c.src==='sent'?`<label class="sm" style="display:flex;flex-direction:column;gap:4px;margin-top:6px">Thème des phrases<select onchange="hfSet('th',this.value)"><option value="">Tous les thèmes</option>${Object.keys(U).map(t=>`<option value="${t}"${c.th===t?' selected':''}>${TN[t]||t}</option>`).join('')}</select></label>`:''}</div>
+<div class="sec"><h3>Méthode</h3>${hfChips('method',[['fast','Rapide'],['repeat','Écoute-répète'],['chunk','Phrase décomposée']])}<p class="sm" style="margin:6px 0 0">${{fast:'Question, temps de réponse, réponse répétée.',repeat:'Après chaque réponse, un silence pour répéter à voix haute (plus long pour les longues phrases).',chunk:'Les phrases sont reconstruites de la fin vers le début, morceau par morceau : la meilleure méthode pour la prononciation et le rythme.'}[c.method]}</p>
+<h3 style="margin-top:12px">Explications parlées</h3>${hfChips('note',[[0,'Non'],[1,'Oui']])}<p class="sm" style="margin:6px 0 0">Après la réponse, une courte explication en français (grammaire, usage).</p></div>
+<div class="sec"><h3>Sens</h3>${hfChips('dir',[['alt','Alterné'],['fj','Français → japonais'],['jf','Japonais → français']])}
+<h3 style="margin-top:12px">Temps pour répondre</h3>${hfChips('pause',[[0,'Auto'],[3,'3 s'],[5,'5 s'],[8,'8 s'],[12,'12 s']])}<h3 style="margin-top:12px">Répétitions du japonais</h3>${hfChips('rep',[[1,'1 fois'],[2,'2 fois'],[3,'3 fois']])}
+<h3 style="margin-top:12px">Durée</h3>${hfChips('timer',[[10,'10 min'],[20,'20 min'],[30,'30 min'],[45,'45 min'],[0,'Sans fin']])}</div>
+<div class="sec"><h3>Confort</h3><p class="sm" style="margin:0 0 6px">Annonces de progression (« 10 éléments faits »)</p>${hfChips('ann',[[1,'Oui'],[0,'Non']])}<p class="sm" style="margin:10px 0 6px">Taille du texte</p>${hfChips('tz',[[1,'Normale'],[1.25,'Grande'],[1.5,'Très grande']])}
+<p class="sm" style="margin:10px 0 6px">Commandes vocales (expérimental)</p>${hfChips('vc',[[0,'Non'],[1,'Oui']])}<p class="sm" style="margin:6px 0 0">Dis « suivant », « répète », « précédent », « pause », « reprends », « à revoir », « plus lent », « plus vite » ou « quitte » pendant les silences. Le micro n’écoute que quand le téléphone ne parle pas ; selon ton téléphone, cela peut demander une connexion et l’autorisation du micro.</p></div>
 <div class="sec"><h3>Son et écran</h3><p class="sm" style="margin:0 0 6px">Voix</p>${hfChips('voice',[['auto','Automatique'],['device','Appareil'],['online','En ligne']])}<p class="sm" style="margin:10px 0 6px">Garder l’écran allumé</p>${hfChips('wake',[[1,'Oui'],[0,'Non']])}<div class="act" style="margin-top:10px"><button onclick="hfTest(this)">🔊 Tester le son</button></div><p class="sm" id="hft" style="margin:6px 0 0"></p></div>
+<div class="sec"><h3>Lancer automatiquement</h3><p class="sm" style="margin:0 0 6px">Dans l’appli d’automatisation de ton téléphone (routines, Tasker, assistant…), crée une règle « quand le Bluetooth de la voiture se connecte, ouvre ce lien » : l’appli s’ouvre sur cet écran, il ne reste qu’à toucher « Démarrer ». Sur Android, tu peux aussi maintenir le doigt sur l’icône installée de l’appli : un raccourci « Mode voiture » apparaît.</p><p class="sm" style="margin:0;word-break:break-all"><b>${txEsc(hfUrl())}</b></p><div class="act" style="margin-top:6px"><button onclick="navigator.clipboard&&navigator.clipboard.writeText(hfUrl()).then(()=>{this.textContent='✓ Copié'})">Copier le lien</button></div></div>
 <div class="act"><button class="on" style="font-size:20px;padding:14px 22px" onclick="hfStart()">▶ Démarrer</button><button onclick="flip(home)">Retour</button></div>
-<p class="sm">Bluetooth : si ton téléphone est connecté à la voiture, la séance apparaît comme un morceau et les boutons du volant fonctionnent. Sur certains téléphones, la voix s’arrête quand l’écran se verrouille : garde l’écran allumé et branche le chargeur. Les mots écoutés ne comptent pas dans ton objectif de temps actif.</p>`}
-async function hfTest(b){const o=$('hft');o.textContent='Test en cours…';const H={c:hfCfg(),au:null,cancel:null};HF=HF||null;const T={c:{...hfCfg()},tok:0};try{stopAudio()}catch(e){}
- const saved=HF;HF=T;try{await hfSay(T,'Test du son.','fr',1);await hfSay(T,'テスト。こんにちは。','ja',rate||.9);o.textContent=T.err?('⚠ '+T.err):'Si tu as entendu le français puis le japonais, tout est prêt.'}catch(e){o.textContent='Le test a échoué.'}HF=saved}
+<p class="sm">Bluetooth : si ton téléphone est connecté à la voiture, la séance apparaît comme un morceau et les boutons du volant fonctionnent (suivant, répéter, pause). Sur certains téléphones, la voix s’arrête quand l’écran se verrouille : garde l’écran allumé et branche le chargeur. Les mots écoutés ne comptent pas dans ton objectif de temps actif.</p>`}
+async function hfTest(b){const o=$('hft');o.textContent='Test en cours…';try{stopAudio()}catch(e){}const T={c:{...hfCfg()},tok:0,rt:.9,au:null,cancel:null,err:''},saved=HF;HF=T;
+ try{await hfSay(T,'Test du son.','fr',1);await hfSay(T,'テスト。こんにちは。','ja',rate||.9);o.textContent=T.err?('⚠ '+T.err):'Si tu as entendu le français puis le japonais, tout est prêt.'}catch(e){o.textContent='Le test a échoué.'}HF=saved}
+/* ---------- ouverture par lien (#voiture) : routines Android, raccourci d'écran d'accueil ---------- */
+function hfHash(){if(/^#voiture/.test(location.hash)&&!HF)flip(hfScreen)}
+try{if(typeof window.addEventListener==='function'){window.addEventListener('hashchange',hfHash);window.addEventListener('load',()=>setTimeout(hfHash,700))}}catch(e){}
 
 /* ===================== Rappel quotidien : fichier calendrier (.ics) et lien Google Agenda ===================== */
 const RMD=[['MO','Lun'],['TU','Mar'],['WE','Mer'],['TH','Jeu'],['FR','Ven'],['SA','Sam'],['SU','Dim']];
@@ -4921,7 +4989,7 @@ new MutationObserver(()=>{try{document.documentElement.setAttribute('data-m',mod
 
 /* ===================== Synchronisation entre appareils : fusion + GitHub (gist privé) + code de progression ===================== */
 const SYK='jp-sync',SYF='jp-progress.json',SYD='Progression du japonais (ne pas modifier à la main)';
-const SY_LOCAL=['eng','fh','menu','km','mute','set','ap'];
+const SY_LOCAL=['eng','fh','menu','km','mute','set','ap','hf','mwl'];
 const SY_CAP={seenG:4000,ban:4000,miss:40,h:600,ex:300,rep:200,cv:200,d:3,err:50,patches:50};
 let syBusy=0,syTimer=0,syDirty=0;
 
@@ -4937,6 +5005,7 @@ function mergeProg(L,R){if((L.fx1||0)!==(R.fx1||0)){const o=(L.fx1||0)<(R.fx1||0
 SY_LOCAL.forEach(k=>{if(L[k]!==undefined)m[k]=L[k];else delete m[k]});
 const gl=L.g||{},gr=R.g||{},gp=((gl.day||'')>(gr.day||'')||((gl.day||'')===(gr.day||'')&&(gl.dq||0)>=(gr.dq||0)))?gl:gr;
 if(m.g)['day','streak','dq','goal'].forEach(k=>{if(gp[k]!==undefined)m.g[k]=gp[k]});
+{const a=L.pl,b=R.pl,w=((a&&a._t)||0)>=((b&&b._t)||0)?a:b;if(w)m.pl={...w};else delete m.pl}
 m.mt=Math.max(L.mt||0,R.mt||0);return m}
 function applyMerged(m){Object.keys(S).forEach(k=>{delete S[k]});Object.assign(S,m);boot()}
 function persistRaw(){try{localStorage.setItem('jp-ent',JSON.stringify(S))}catch(e){}}
