@@ -316,7 +316,7 @@ table.ext{width:100%;border-collapse:collapse;margin:12px 0}table.ext td{padding
 .drw{display:flex;justify-content:center}.drw canvas{width:100%;max-width:340px;aspect-ratio:1/1;background:var(--inb);border:1px solid var(--bd,rgba(128,128,128,.4));border-radius:16px;touch-action:none;cursor:crosshair}
 .krg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.krb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:14px;min-height:72px}.krb .jpx{font-size:28px;line-height:1.1}.krb .sm{font-size:11px;text-align:center;line-height:1.2}
 .plc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.plc div{display:flex;flex-direction:column;gap:2px;padding:8px 4px;border-radius:14px;background:var(--inb)}.plc b{font-size:20px}
-.plg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.plg label{display:flex;flex-direction:column;gap:4px}.plg select,.plg input{width:100%;box-sizing:border-box}
+.plg{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}.plg label,.plg select,.plg input{min-width:0}.plg label{display:flex;flex-direction:column;gap:4px}.plg select,.plg input{width:100%;box-sizing:border-box}
 #card input[type=date]{font:inherit;font-size:14px;color:var(--t1);background:var(--inb);border:1px solid var(--bd,rgba(128,128,128,.4));border-radius:12px;padding:7px 10px;min-height:36px}
 #hfo{position:fixed;inset:0;z-index:9999;background:#0e1014;color:#fff;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));box-sizing:border-box;font-family:var(--jf),var(--ff)}
 #hfo .hft{display:flex;justify-content:space-between;align-items:center;font-size:20px;color:#cfd3dc}
@@ -332,6 +332,7 @@ body.hfon{overflow:hidden}
 #card input[type=search]{font:inherit;font-size:15px;color:var(--t1);background:var(--inb);border:1px solid var(--bd,rgba(128,128,128,.4));border-radius:12px;padding:9px 12px;min-height:40px}
 #hfo .hfb2{display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px;margin-top:10px}#hfo .hfb2 button{font:inherit;font-size:22px;color:#fff;background:#262c3a;border:2px solid #4a5268;border-radius:18px;min-height:68px}
 #hfo .hfh{font-size:18px;color:#9fe3b0;min-height:24px}#hfo .hfhard{display:flex;flex-direction:column;gap:8px;text-align:left;max-width:90%}#hfo .hfhard small{display:block;color:#cfd3dc;font-size:15px}#hfo .hfend .jp{font-size:24px}
+.kt{display:block;max-width:100%;overflow-x:auto}
 
 /* thèmes (générés par themes.py) */
 :root{--bg:#f5f1e8;--s2:#fffdf9;--bd:#e8e0cf;--bd2:#c9bda4;--t1:#2a2622;--t2:#645c50;--okb:#e4efdf;--okt:#2a5925;--kob:#f8e3de;--kot:#8a2a1e;--inb:#e8edf5;--int:#264a7c;--ac:#b3382a;--ac2:#9a2f23;--acs:#f7e4e0;--onac:#ffffff;--gold:#b8860b;--sh:0 1px 2px rgba(50,35,10,.06),0 8px 24px rgba(50,35,10,.07);--seal:#c23b2b}
@@ -386,6 +387,22 @@ function share(){const u=location.href.split('#')[0].split('?')[0];if(navigator.
 
 let S={st:{},ls:{},fs:{},seenU:{},miss:[],alt:{},h:[],set:{t:[],n:15,l:2,m:'mix',f:[]},g:{xp:0,streak:0,day:'',dq:0,goal:10},patches:[],mute:false,err:[],seen:{}};
 try{const x=JSON.parse(localStorage.getItem('jp-ent')||'null');if(x)S={...S,...x}}catch(e){}
+/* réparateur : ramène les données enregistrées à une forme valide (synchro partielle, code importé abîmé…) */
+function fixShape(){try{if(!S||typeof S!=='object'||Array.isArray(S))S={};const isO=x=>x&&typeof x==='object'&&!Array.isArray(x);
+ ['st','ls','fs','seenU','alt','seen','tg','tc','gm','act','ap','mw','vf','wk','hm','hf','pl','g','set'].forEach(k=>{if(!isO(S[k]))S[k]={}});
+ ['miss','h','patches','err','ban','cv','ex','rep'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
+ if(typeof S.mt!=='number')S.mt=0;if(typeof S.fx1!=='number'&&S.fx1!==undefined)S.fx1=0;
+ S.set={t:[],n:15,l:2,m:'mix',f:[],...S.set};if(!Array.isArray(S.set.t))S.set.t=[];if(!Array.isArray(S.set.f))S.set.f=[];
+ S.g={xp:0,streak:0,day:'',dq:0,goal:10,...S.g};
+ const keep=(a,fn)=>{for(let i=a.length-1;i>=0;i--)if(!fn(a[i]))a.splice(i,1)};
+ keep(S.miss,m=>isO(m)&&typeof m.k==='string');keep(S.ex,e=>isO(e)&&e.d!==undefined&&e.d!==null);keep(S.rep,e=>isO(e));keep(S.cv,r=>Array.isArray(r)&&r.length>=4&&typeof r[0]==='string');
+ keep(S.h,x=>x!==null&&x!==undefined);keep(S.ban,x=>x!==null&&x!==undefined);keep(S.err,x=>x!==null&&x!==undefined);keep(S.patches,x=>x!==null&&x!==undefined);
+ ['st','ls','fs','tg','tc','seen','seenU','alt','gm'].forEach(k=>Object.keys(S[k]).forEach(i=>{if(S[k][i]===null||S[k][i]===undefined)delete S[k][i]}));
+ ['mw','vf'].forEach(k=>Object.keys(S[k]).forEach(i=>{if(!isO(S[k][i]))delete S[k][i]}));
+ Object.keys(S.wk).forEach(d=>{const e=S.wk[d];if(!isO(e)||typeof e.n!=='number')delete S.wk[d]});
+ ['hm','act'].forEach(k=>Object.keys(S[k]).forEach(d=>{if(typeof S[k][d]!=='number'||!isFinite(S[k][d]))delete S[k][d]}));
+}catch(e){}}
+fixShape();
 function sv(){try{localStorage.setItem('jp-ent',JSON.stringify(S))}catch(e){}}
 
 /* Unités : [id, niveau, japonais (/ = morceaux, [a|b] = trou), français, extras]
@@ -3291,7 +3308,7 @@ card.innerHTML=`${tgBlock()}${typeof rmChip==='function'?rmChip():''}${typeof sm
 <div class="sec" style="margin-top:34px"><h3>Ma couverture du programme JLPT</h3>${jlptBlock()}${curve()}<p class="sm" style="margin-top:10px">Un élément (mot, structure, point de grammaire) compte comme acquis quand tu le réussis de façon régulière (environ 85 % de réussite récente) sur au moins 3 jours différents ; une erreur fait reculer la maîtrise. Simple ≈ N5, Moyen ≈ N4, Difficile et Japonais ≈ N3. Ce pourcentage est une couverture : la part du contenu de l’appli que tu maîtrises, sur un total qui ne change jamais. Un exercice simplifié (tiré d’un niveau plus haut) rapporte moitié moins et ne compte pas pour les 3 jours. Seul l’examen blanc dit si tu serais reçu.</p></div>
 <div class="sec"><details><summary>Détails par niveau, format et thème</summary><div style="margin-top:10px">${prog()}</div></details></div>
 <div class="sec"><h3>Dernières séries</h3>${S.h.length?S.h.slice(0,6).map(h=>`<p class="sm" style="margin:0 0 6px">${new Date(h.d).toLocaleDateString('fr-FR')} · ${h.ok} sur ${h.n}</p>`).join(''):'<p class="sm">Aucune série terminée pour le moment.</p>'}</div>`;upAv();hdr()}
-function boot(){S.st=S.st||{};S.ls=S.ls||{};S.fs=S.fs||{};S.seenU=S.seenU||{};S.miss=S.miss||[];S.alt=S.alt||{};S.h=S.h||[];S.patches=S.patches||[];S.seen=S.seen||{};S.err=S.err||[];S.tg=S.tg||{};S.tc=S.tc||{};S.ban=S.ban||[];S.cv=S.cv||[];S.gm=S.gm||{};
+function boot(){fixShape();S.st=S.st||{};S.ls=S.ls||{};S.fs=S.fs||{};S.seenU=S.seenU||{};S.miss=S.miss||[];S.alt=S.alt||{};S.h=S.h||[];S.patches=S.patches||[];S.seen=S.seen||{};S.err=S.err||[];S.tg=S.tg||{};S.tc=S.tc||{};S.ban=S.ban||[];S.cv=S.cv||[];S.gm=S.gm||{};
 S.g={xp:0,streak:0,day:'',dq:0,goal:10,...S.g};S.set=S.set||{};KM=S.km||0;
 S.patches.forEach(p=>{try{applyPatch(p)}catch(e){}});Object.keys(TN).forEach(t=>{if(!U[t])U[t]=[]});buildUni();
 S.set.t=(S.set.t||[]).filter(t=>TN[t]);if(!S.set.t.length)S.set.t=Object.keys(TN);
