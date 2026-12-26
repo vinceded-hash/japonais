@@ -4284,7 +4284,7 @@ card.innerHTML=`<p class="h1">Mes mots</p>
 ${used.length?`<div class="mwch"><button class="${MWF?'':'on'}" onclick="MWF=0;mwScreen()">Toutes</button>${used.map(l=>`<button class="${MWF===l?'on':''}" onclick="MWF=${l};mwScreen()">L${l}</button>`).join('')}</div>`:''}
 ${L.length?L.map((w,i)=>`<div class="mwr"><div class="mwt"><b class="jpx">${rb(w.k)}</b><span class="sm">${mwEsc(w.s)}</span></div><div class="mwa"><select aria-label="Leçon du mot" onchange="mwSetL(${i},this.value)">${mwLes(w.l||0)}</select><button aria-label="Écouter" onclick="playKana('${mwEsc(w.r).replace(/'/g,'')}')">▶</button><button aria-label="Retirer de mes mots" onclick="mwDel(${i})">🗑</button></div></div>`).join(''):`<p class="sm">Ta liste est vide. Touche un mot dans une question ou une correction pour ouvrir sa fiche, puis appuie sur « ＋ Mes mots ». Tu peux aussi chercher un mot dans le dico.</p>`}
 ${L.length>80?`<p class="sm">Les 80 plus récents sont affichés (${L.length} au total).</p>`:''}</div>
-<div class="act"><button onclick="flip(dicoScreen)">Ouvrir le dico</button><button onclick="flip(home)">Retour</button></div>`}
+<div class="act"><button onclick="flip(pqScreen)">📦 Paquets de mots par thème</button><button onclick="flip(dicoScreen)">Ouvrir le dico</button><button onclick="flip(home)">Retour</button></div>`}
 function mwSetL(i,v){const id=MWV[i];if(!id||!S.mw[id])return;S.mw[id].l=+v;sv();if(MWF)mwScreen()}
 function mwDel(i){const id=MWV[i];if(!id||!S.mw[id])return;S.mw[id].x=Math.max(Date.now(),(S.mw[id].a||0)+1);sv();mwScreen()}
 /* ---------- séance de révision ---------- */
@@ -4316,6 +4316,26 @@ card.innerHTML=`<p class="h1">${stopped?'Séance arrêtée':'Séance terminée �
 <div class="sec"><div class="smr"><b>${done} réponse${done>1?'s':''}</b><span class="sm">✓ ${m.ok} su${m.ok>1?'s':''} · ≈ ${m.mid} presque · ✗ ${m.ko} à revoir</span></div>
 <p class="sm" style="margin:10px 0 0">${due?'Il reste '+due+' mot'+(due>1?'s':'')+' à réviser aujourd’hui.':'Plus rien à réviser aujourd’hui : les mots ratés reviennent vite, les mots sus reviennent plus tard.'}</p></div>
 <div class="act">${due?'<button class="on" onclick="mwStart(MWF)">Continuer</button>':''}<button onclick="mwScreen()">Ma liste</button><button onclick="flip(home)">Accueil</button></div>`;MW=null}
+
+/* ===================== Paquets de vocabulaire par thème (mots des phrases de chaque thème) ===================== */
+let PQC={};const PQX=new Set(['です','この','その','あの','ありますか','います','ますか']);
+function pqWords(t){if(PQC[t])return PQC[t];const seen=new Set(),out=[];
+ (U[t]||[]).forEach(u=>{let pl;try{pl=plain(u[2]).replace(/\([^)]*\)/g,'')}catch(e){return}
+  for(let i=0;i<pl.length;){let hit=0;for(let L=Math.min(8,pl.length-i);L>=1&&!hit;L--){let d=null;try{d=dxLook0(pl.slice(i,i+L))}catch(e){}
+    if(d&&d.e&&!d.p){const e=d.e,r=hfKana(e.k);if(!seen.has(e.s)&&!PQX.has(e.s)&&r.length>=2&&e.fr){seen.add(e.s);out.push({k:e.k,r:hfKana(e.k),s:hfFr(e.fr),t:e.t})}hit=L}}
+   i+=hit||1}});
+ return PQC[t]=out}
+function pqScreen(){mode='pq';stopAudio();bar.innerHTML='<span>Paquets de mots</span><span></span>';pg.style.width='0';S.mw=S.mw||{};
+ const th=Object.keys(TN).filter(t=>U[t]),rows=th.map(t=>{const w=pqWords(t),have=w.filter(x=>{const o=S.mw[mwKey(x.k,x.r)];return o&&mwAct(o)}).length;return{t,n:w.length,have}}).filter(x=>x.n>0);
+ card.innerHTML=`<p class="h1">Paquets de mots</p><p class="sm" style="margin:-6px 0 10px">Les mots qui apparaissent dans les phrases de chaque thème. Ajoute un paquet à « Mes mots » : il entre dans ta révision espacée et dans le mode voiture.</p>
+<div class="sec">${rows.map(r=>`<div class="smr" style="cursor:pointer" onclick="pqOpen('${r.t}')" role="button" tabindex="0"><b>${txEsc(TN[r.t])}</b><span class="sm">${r.have}/${r.n} dans mes mots</span></div>`).join('')}</div>
+<div class="act"><button onclick="flip(mwScreen)">Mes mots</button><button onclick="flip(home)">Retour</button></div>`}
+let PQT='';
+function pqOpen(t){PQT=t;mode='pq';const w=pqWords(t),todo=w.filter(x=>{const o=(S.mw||{})[mwKey(x.k,x.r)];return !(o&&mwAct(o))});
+ card.innerHTML=`<p class="h1">${txEsc(TN[t]||t)}</p><p class="sm" style="margin:-6px 0 8px">${w.length} mots · ${todo.length} pas encore dans « Mes mots ». Leçon en cours : ${S.mwl?'Leçon '+S.mwl:'aucune'}.</p>
+<div class="act" style="margin:0 0 6px"><button class="on" onclick="pqAddAll(this)"${todo.length?'':' disabled'}>＋ Tout ajouter (${todo.length})</button><button onclick="flip(pqScreen)">Retour</button></div>
+${w.map((x,i)=>`<div class="mwr"><div class="mwt"><b class="jpx">${rb(txEsc(x.k))}</b><span class="sm">${txEsc(x.s)}</span></div><div class="mwa"><button aria-label="Écouter" onclick="playKana('${txEsc(x.r).replace(/'/g,'')}')">▶</button>${mwBtn(x.k,x.r,x.s)}</div></div>`).join('')}`}
+function pqAddAll(b){let n=0;pqWords(PQT).forEach(x=>{if(mwPut({k:x.k,r:x.r,s:x.s}))n++});sv();b.textContent='✓ '+n+' mot'+(n>1?'s':'')+' ajouté'+(n>1?'s':'');b.disabled=true;document.querySelectorAll('#card .mwb').forEach(x=>{x.textContent='✓ Dans mes mots';x.classList.add('on2')})}
 
 /* ===================== Lire un texte : furigana automatiques + mot à mot + audio + mots à retenir ===================== */
 const TXK=/[\u4e00-\u9fff々]/,TXP=/[\s、。！？!?「」『』（）()・,.:：;；…―]/;
@@ -4640,7 +4660,7 @@ function hfItems(c){
  else{const w=W(),s=Sn();L=[];const n=Math.max(w.length,s.length);for(let i=0;i<n;i++){if(w[i])L.push(w[i]);if(s[i])L.push(s[i])}}
  return L}
 /* texte français contenant du japonais : segments à lire avec la bonne voix */
-function hfSegs(t){const s=String(t||'').replace(/[\u4e00-\u9fff々]+\(([^)]*)\)/g,'$1'),out=[];const re=/([\u3040-\u30ffー々]+)|([^\u3040-\u30ffー々]+)/g;let m;
+function hfSegs(t){const s=String(t||'').replace(/[\u4e00-\u9fff々]+\(([^)]*)\)/g,'$1'),out=[];const re=/([\u3040-\u30ffー々\u4e00-\u9fff]+)|([^\u3040-\u30ffー々\u4e00-\u9fff]+)/g;let m;
  while((m=re.exec(s))){if(m[1])out.push({t:m[1],l:'ja'});else{const x=m[2].replace(/[«»"()]/g,' ').replace(/\s+/g,' ');if(/[A-Za-zÀ-ÿ0-9]/.test(x))out.push({t:x.trim(),l:'fr'});}}
  return out}
 /* ---------- voix : appareil d'abord, voix en ligne en secours ---------- */
