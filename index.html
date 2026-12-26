@@ -4712,7 +4712,7 @@ const hfActive=H=>(H.act+(H.paused?0:Date.now()-H.at))/1000;
 function hfStart(items){const c=hfCfg();let L=Array.isArray(items)?items:hfItems(c);if(!L.length){toast(c.src==='words'?'Ta liste « Mes mots » est vide : ajoute des mots ou choisis des phrases.':c.src==='miss'?'Aucune erreur enregistrée pour l’instant : choisis un autre contenu.':'Aucun contenu disponible.');return}
  if(c.len)L=L.slice(0,c.len);stopAudio();try{HF&&hfCleanup()}catch(e){}
  HF={c,items:L.map(x=>({...x})),i:0,tok:0,paused:false,done:0,cancel:null,au:null,wl:null,ka:null,t0:0,act:0,at:Date.now(),dead:0,err:'',rt:hfClamp(rate||.9,.5,1.2),hard:[],why:'',rec:null,listen:false};
- hfOverlay();hfKeep();hfMedia();HF.tick=setInterval(hfTick,1000);hfLoop(HF)}
+ hfOverlay();hfKeep();hfMedia();try{history.pushState({hf:1},'')}catch(e){}HF.tick=setInterval(hfTick,1000);hfLoop(HF)}
 function hfBump(){const H=HF;if(!H)return;H.tok++;if(H.cancel)H.cancel()}
 function hfPause(){const H=HF;if(!H||H.paused)return;H.act+=Date.now()-H.at;H.paused=true;hfBump();hfUi();hfListen(H,true);try{navigator.mediaSession.playbackState='paused'}catch(e){}}
 function hfResume(){const H=HF;if(!H||!H.paused)return;H.paused=false;H.at=Date.now();H.tok++;hfUi();hfListen(H,false);try{navigator.mediaSession.playbackState='playing'}catch(e){}if(H.resume){const r=H.resume;H.resume=null;r()}}
@@ -4804,7 +4804,7 @@ async function hfTest(b){const o=$('hft');o.textContent='Test en cours…';try{s
  try{await hfSay(T,'Test du son.','fr',1);await hfSay(T,'テスト。こんにちは。','ja',rate||.9);o.textContent=T.err?('⚠ '+T.err):'Si tu as entendu le français puis le japonais, tout est prêt.'}catch(e){o.textContent='Le test a échoué.'}HF=saved}
 /* ---------- ouverture par lien (#voiture) : routines Android, raccourci d'écran d'accueil ---------- */
 function hfHash(){if(/^#voiture/.test(location.hash)&&!HF)flip(hfScreen)}
-try{if(typeof window.addEventListener==='function'){window.addEventListener('hashchange',hfHash);window.addEventListener('load',()=>setTimeout(hfHash,700))}}catch(e){}
+try{if(typeof window.addEventListener==='function'){window.addEventListener('popstate',()=>{if(HF&&!HF.dead){hfPause();try{history.pushState({hf:1},'')}catch(e){}}});window.addEventListener('hashchange',hfHash);window.addEventListener('load',()=>setTimeout(hfHash,700))}}catch(e){}
 
 /* ===================== Rappel quotidien : fichier calendrier (.ics) et lien Google Agenda ===================== */
 const RMD=[['MO','Lun'],['TU','Mar'],['WE','Mer'],['TH','Jeu'],['FR','Ven'],['SA','Sam'],['SU','Dim']];
